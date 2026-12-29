@@ -1,47 +1,47 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/2zmkqchhbq3du.js"
+2:"/_next/static/chunks/325lk-ek96g4q.js"
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/1lya7yp9dm5sg.js"
-7:"/_next/static/chunks/2m4bj6cn5ph5u.js"
+6:"/_next/static/chunks/3dxg-zig544u3.js"
+7:"/_next/static/chunks/3n9i01emirgmy.js"
 8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/3y2pr7i5qtuh9.js"
-a:"/_next/static/chunks/2kagsvljmpygq.js"
+9:"/_next/static/chunks/0f4ekj97-kqa8.js"
+a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
 b:I[22016,["$2","$6","$7","$9","$a"],""]
 c:I[8745,["$2","$6","$7"],"SiteFooter"]
 d:I[33362,["$2","$6","$7"],"SmoothDetails"]
 e:I[68872,["$2"],"UmamiTracker"]
 14:I[65773,["$2","$6","$7","$9"],"default"]
-25:"ViewportBoundary"
-26:I[97367,["$2"],"$25"]
-27:"MetadataBoundary"
-28:I[97367,["$2"],"$27"]
-29:"$Sreact.suspense"
-:HL["/_next/static/chunks/22rmiozo3zn-o.css","style"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
 :HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/3592us050eatx.css","style"]
+:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
 10:X
 18:X
 18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Keeping a chatbot answering when the model runs out of quota\",\"description\":\"A chatbot answer needs about 15 model calls, and one 429 can lose the whole answer. Which errors should fall back to a second deployment, how a small circuit breaker stops paying for a primary that keeps failing, and what I would add next.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, mlops\",\"url\":\"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f",["$L20"]]}],["$L21","$L22"],"$L23"]}],"p":"$@24","v":null,"s":"$10"}}]]
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Keeping a chatbot answering when the model runs out of quota\",\"description\":\"One 429 in the 15 model calls behind a chatbot answer loses the whole answer. A second deployment and a small circuit breaker keep the chatbot answering.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, mlops\",\"url\":\"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",["$L1f"]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$10"}}]]
 16:[["children",{"s":{"n":"slug","t":"d","k":"llm-quota-fallback-circuit-breaker","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3y2pr7i5qtuh9.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1lya7yp9dm5sg.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2m4bj6cn5ph5u.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/22rmiozo3zn-o.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2zmkqchhbq3du.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Keeping a chatbot answering when the model runs out of quota · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"A chatbot answer needs about 15 model calls, and one 429 can lose the whole answer. Which errors should fall back to a second deployment, how a small circuit brea..."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Keeping a chatbot answering when the model runs out of quota"}],["$","meta","10",{"property":"og:description","content":"A chatbot answer needs about 15 model calls, and one 429 can lose the whole answer. Which errors should fall back to a second deployment, how a small circuit brea..."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$10"}},"a":"$@3c","u":"$@3d","b":"QDmRJ250pplaJXfZaMTyX"}
-3e:I[78881,["$2","$6","$7","$9","$a"],"default"]
-40:I[79520,["$2","$6","$7","$9","$a"],""]
-41:I[97367,["$2"],"OutletBoundary"]
-43:I[27201,["$2"],"IconMark"]
+13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Keeping a chatbot answering when the model runs out of quota · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"One 429 in the 15 model calls behind a chatbot answer loses the whole answer. A second deployment and a small circuit breaker keep the chatbot answering."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Keeping a chatbot answering when the model runs out of quota"}],["$","meta","10",{"property":"og:description","content":"One 429 in the 15 model calls behind a chatbot answer loses the whole answer. A second deployment and a small circuit breaker keep the chatbot answering."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38"]}]}],null]}],"$L39"]}],"p":"$@3a","v":null,"s":"$10"}},"u":"$@3b","b":"2AcWf_Afm4WpUTQH5Kzlr"}
+3c:I[78881,["$2","$6","$7","$9","$a"],"default"]
+3e:I[79520,["$2","$6","$7","$9","$a"],""]
+3f:I[97367,["$2"],"OutletBoundary"]
+41:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
 1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",14," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3e",null,{"title":"Keeping a chatbot answering when the model runs out of quota","url":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}]]}],["$","p",null,{"className":"series-line","children":["$","$Lb",null,{"href":"/posts/#series-agentic-chatbot","children":["Part ",8," of ",10," · ","Building an agentic chatbot"]}]}],["$","h1",null,{"children":"Keeping a chatbot answering when the model runs out of quota"}],["$","p",null,{"className":"standfirst","children":"A chatbot answer needs about 15 model calls, and one 429 can lose the whole answer. Which errors should fall back to a second deployment, how a small circuit breaker stops paying for a primary that keeps failing, and what I would add next."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents & LLMs"}],["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}]]}]]}]
-3f:T7320,<p>A user asks our chatbot a question. Before the answer appears, the backend makes about 15 model calls. It detects the language, classifies the question, rewrites it for search, filters what the search returned, and finally writes the answer. Most of these calls run one after another, and the chat window gives up after 60 seconds.</p>
-<p>After launch, some of those calls started to fail with HTTP 429, <em>Too Many Requests</em>. Our own traffic was lower than we had planned for. However, the quota for a model is shared by every deployment of that model in the same subscription and region, and other deployments were using it too. When one of the 15 calls fails, the user gets no answer at all.</p>
-<p>Two things helped. The first is a second deployment to fall back to. The second is a <strong>circuit breaker</strong>: a small piece of state that stops calling a deployment for a while when it keeps failing. This post goes through both, with the choices I made and the ones I would change. I’ll leave out quota sizes and traffic numbers, which aren’t mine to share.</p>
+1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",14," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3c",null,{"title":"Keeping a chatbot answering when the model runs out of quota","url":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"}]]}],["$","h1",null,{"children":"Keeping a chatbot answering when the model runs out of quota"}],["$","p",null,{"className":"standfirst","children":"One 429 in the 15 model calls behind a chatbot answer loses the whole answer. A second deployment and a small circuit breaker keep the chatbot answering."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents & LLMs"}],["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}]]}]]}]
+3d:T7a51,<p>After launch, some model calls in our chatbot started to fail with HTTP 429, <em>Too Many Requests</em>. Our own traffic was lower than we had planned for. However, the quota for a model is shared by every deployment of that model in the same subscription and region, and other deployments were using it too.</p>
+<p>Before an answer appears, the backend makes about 15 model calls. It detects the language, classifies the question, rewrites it for search, filters what the search returned, and finally writes the answer. Most of these calls run one after another, and the chat window gives up after 60 seconds. When one of the 15 calls fails, the user gets no answer at all.</p>
+<p>Two things helped. The first is a second deployment to fall back to. The second is a <strong>circuit breaker</strong>: a small piece of state that stops calling a deployment for a while when it keeps failing. I’ll leave out quota sizes and traffic numbers, which aren’t mine to share.</p>
 <h2>Why a 429 is not always your fault</h2>
 <p>On Azure OpenAI, quota is counted in tokens per minute (TPM). It is given to a subscription per region, per model and per deployment type. Every deployment you create takes a part of that quota. So two teams that deploy the same model in the same subscription and region share one budget, even if their apps have nothing to do with each other.</p>
 <p>The rate limit is also stricter than “tokens per minute” sounds. The quota documentation has two details that matter here [6]:</p>
@@ -55,6 +55,44 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>For us, retrying alone had two problems.</p>
 <p>The first is time. A 429 often comes with a <code>retry-after</code> value of several seconds. The API Management documentation warns that it can be as large as a day [7]. With 15 calls in 60 seconds, each call has a few seconds to spare at most. Waiting for the same deployment to recover uses up the time the rest of the answer needs.</p>
 <p>The second is that retries multiply. If the SDK retries twice and your own code retries twice around it, one failing call becomes nine requests. Google’s SRE book recommends retrying at one layer only, and keeping a retry budget per client [5]. A deployment that is out of quota also counts the rejected requests against its limit [6], so more retries make the throttling worse.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 210" role="img" aria-labelledby="cb-mult-t cb-mult-d">
+  <title id="cb-mult-t">Two retry layers turn one call into nine</title>
+  <desc id="cb-mult-d">One failing call. Your code tries it three times. For each of those, the SDK sends three requests. The deployment receives nine requests.</desc>
+  <defs><marker id="cb-mult-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="80" width="120" height="50" rx="6"></rect>
+  <text class="t" x="22" y="102">1 call</text>
+  <text class="m" x="22" y="119">needs an answer</text>
+  <rect class="box" x="230" y="20" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="42">your try 1</text>
+  <path class="ln" fill="none" d="M130,105 L228,42" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="47">SDK</text>
+  <rect class="fb" x="450" y="32" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="32" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="32" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,42 L446,42"></path>
+  <rect class="box" x="230" y="82" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="104">your try 2</text>
+  <path class="ln" fill="none" d="M130,105 L228,104" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="109">SDK</text>
+  <rect class="fb" x="450" y="94" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="94" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="94" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,104 L446,104"></path>
+  <rect class="box" x="230" y="144" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="166">your try 3</text>
+  <path class="ln" fill="none" d="M130,105 L228,166" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="171">SDK</text>
+  <rect class="fb" x="450" y="156" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="156" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="156" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,166 L446,166"></path>
+  <text class="tb" x="550" y="100">9 requests</text>
+  <text class="m" x="550" y="118">all count against</text>
+  <text class="m" x="550" y="135">the limit</text>
+</svg>
+<figcaption>Two retries in your code and two in the SDK sound harmless. Together they send nine requests to a deployment that is already out of quota.</figcaption>
+</figure>
 <p>So I stopped retrying the primary. Its SDK retries are set to zero, and a different deployment takes the retry instead. A comment in the code says it in one line: <em>the fallback is the retry</em>.</p>
 <h2>A second deployment to fall back to</h2>
 <p>The fallback is a deployment of an older model that we already had quota for. Because quota is counted per model, it does not share a budget with the primary. Each kind of call has a primary and an optional fallback, set in configuration. If the fallback is empty, the primary runs alone with a longer timeout.</p>
@@ -100,7 +138,7 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li>any 5xx</li>
 </ul>
 <p>A 400 does not fall back. A content filter rejection, for example, is about the input. The fallback would see the same input and reject it too, and we would have spent time for nothing. A bad output from the model does not fall back either, because the call succeeded. That is a quality problem, and it belongs to evaluation, not to this layer.</p>
-<p>Here is the shape of it. This is a simplified sketch, not our exact code:</p>
+<p>Simplified, the wrapper looks like this:</p>
 <pre><code class="hljs language-python">FALLBACK_STATUS = {<span class="hljs-number">404</span>, <span class="hljs-number">408</span>, <span class="hljs-number">409</span>, <span class="hljs-number">429</span>}
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">should_fall_back</span>(<span class="hljs-params">exc: Exception</span>) -> <span class="hljs-built_in">bool</span>:
@@ -158,7 +196,7 @@ e:I[68872,["$2"],"UmamiTracker"]
 </code></pre>
 <p>Two failures within 30 seconds open it for 60 seconds. One failure only sends that one call to the fallback. So a single slow answer that times out on a healthy deployment does not move all the traffic away.</p>
 <p>There is one breaker for each primary deployment and each kind of call. A slow answer-writing call should not divert the quick classification calls, even when they use the same deployment.</p>
-<p>The check in <code>record_success</code> is easy to miss. Calls overlap. A call can start on the primary, take 15 seconds, and succeed after the breaker has already opened because of other calls. Without the check, that late success would close the breaker right after it opened. So only a call that started after the trip can close it.</p>
+<p>The check in <code>record_success</code> is there because calls overlap. A call can start on the primary, take 15 seconds, and succeed after the breaker has already opened because of other calls. Without the check, that late success would close the breaker right after it opened. So only a call that started after the trip can close it.</p>
 <p>Try it below. Make the primary run out of quota, then switch the breaker off and compare how much time goes to failed attempts. Each dot is one call, one per simulated second. In this simulation the calls run one after another. Real calls overlap, so a slow failure would also hold up the calls behind it.</p>
 <style>
 .cb-lab { margin:32px 0; padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
@@ -268,16 +306,10 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>When the primary fails, the span also gets one <code>llm.primary_failed</code> event with the error. The span status stays OK, because the call recovered.</p>
 <p>My first version did more. It added a child span for every attempt, so a healthy call had two spans instead of one. That added a cost to every healthy call, to show something that only matters when things go wrong. Attributes and one event on the existing span were enough. Now a healthy call adds nothing.</p>
 <p>Grouping by <code>llm.fallback.reason</code> tells you what kind of problem you have. Timeouts and 5xx point to an outage, 429 to quota, and 404 to a wrong configuration. An alert on the fallback share, for example more than 5% of model calls in 15 minutes, tells you when the fallback is doing too much work.</p>
-<h2>Things to watch</h2>
-<ul>
-<li><strong>Retries at two layers.</strong> The SDK retries by default. If you add your own retry or a fallback, set the SDK’s retries for the primary to zero, or one failure turns into many requests.</li>
-<li><strong>Same region, same problem.</strong> A capacity 429 is about the region, not your quota. A fallback in the same region can be throttled at the same moment. A second region or a global deployment type helps here, but data residency may decide whether you can use it.</li>
-<li><strong>A fallback that doesn’t fit.</strong> Measure the fallback with the primary switched off, end to end. Ours was too slow at first.</li>
-<li><strong>Falling back on the wrong errors.</strong> A 400 or a content filter error will fail on the fallback too.</li>
-<li><strong>A quiet fallback.</strong> Without an alert, a broken primary can stay broken for weeks.</li>
-</ul>
-<h2>What I would try next</h2>
-<p>Reading about how others do this showed me a few things ours doesn’t do yet.</p>
+<h2>A fallback in the same region</h2>
+<p>A capacity 429 is about the region, not your quota. So a fallback in the same region can be throttled at the same moment. A second region or a global deployment type helps here, but data residency may decide whether you can use it.</p>
+<h2>Next: use <code>retry-after</code>, and slow down before the 429</h2>
+<p>Ours doesn’t do any of these yet.</p>
 <ul>
 <li><strong>Use <code>retry-after</code> for the cooldown.</strong> Our cooldown is always 60 seconds. A 429 tells you how long to wait. API Management’s breaker can take that value as its trip duration [7].</li>
 <li><strong>Different limits for different errors.</strong> The Azure pattern page suggests that timeouts may need more failures to trip than a clear “unavailable” [3]. LiteLLM’s router, for example, cools a deployment down on the first 429 and allows a few other failures before it does [8].</li>
@@ -285,7 +317,7 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li><strong>Slow down before the 429.</strong> Azure returns <code>x-ratelimit-remaining-tokens</code> on every response [6]. A client could lower its pace when that gets small instead of waiting to be rejected.</li>
 <li><strong>A gateway instead of code.</strong> If several services share the same quota, a gateway puts the routing in one place for all of them. API Management with a priority pool and the LiteLLM proxy both do this [7, 8]. Doing it in the app has one advantage for us. The app also picks the prompt file and the reasoning effort for the fallback, and a gateway does not know about those.</li>
 </ul>
-<p>If you call a hosted model from a service with a time limit, start with a short list of errors that may fall back and one retry layer. Give each attempt a timeout that fits the budget, and add a breaker that stops paying for a deployment that keeps failing. Then put the fallback in your traces, so you can see when it is doing the work.</p>
+<p>For a service with a time limit, I’d build this in order: a short list of errors that may fall back, one retry layer, a timeout per attempt that fits the budget, and then the breaker. Put the fallback in your traces from the start, so you can see when it is doing the work.</p>
 <h2>References</h2>
 <ol>
 <li>Martin Fowler, <a href="https://martinfowler.com/bliki/CircuitBreaker.html">“CircuitBreaker”</a>, 2014. The closed, open and half-open states, and credit to Michael Nygard’s <em>Release It!</em> for the pattern.</li>
@@ -296,39 +328,37 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/quota">“Manage Azure OpenAI quota”</a>, Microsoft Learn. Quota per subscription, region and model; how the rate limit is estimated; the different kinds of 429; rate-limit headers; the SDK’s default retries.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/api-management/backends">“Backends in API Management”</a>, Microsoft Learn. Backend circuit breaker with <code>acceptRetryAfter</code>, priority pools, and breaker state that is not shared between gateway instances.</li>
 <li>LiteLLM, <a href="https://docs.litellm.ai/docs/routing">“Router: load balancing, fallbacks and cooldowns”</a>. <code>allowed_fails</code>, <code>cooldown_time</code>, and an immediate cooldown on 429.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3f"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents"}],["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination series-pagination","aria-label":"Building an agentic chatbot","children":[["$","small",null,{"className":"series-pagination__label","children":["Building an agentic chatbot"," · part ",8," of ",10]}],["$","$Lb",null,{"className":"prev","href":"/posts/circuit-breakers-from-the-fuse-box/","children":[["$","small",null,{"children":["← part ",7]}],"Circuit breakers, from the fuse box to a Go service"]}],["$","$Lb",null,{"className":"next","href":"/posts/deploying-agents-on-kubernetes/","children":[["$","small",null,{"children":["part ",9," →"]}],"Running an agentic chatbot on Kubernetes when a request takes a minute"]}]]}]
-1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/running-several-models-in-one-llm-app/","children":[["$","small",null,{"children":"← older"}],"Running several models in one LLM app, each with its own prompt"]}],["$","$Lb",null,{"className":"next","href":"/posts/hybrid-search-for-rag/","children":[["$","small",null,{"children":"newer →"}],"Keyword search, vector search, and the filter that runs first"]}]]}]
-20:["$","$L40","/assets/posts/widgets/cb-playground.js",{"src":"/assets/posts/widgets/cb-playground.js","strategy":"afterInteractive"}]
-21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-22:["$","script","script-0",{"src":"/_next/static/chunks/2kagsvljmpygq.js","async":true}]
-23:["$","$L41",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2d:["$","meta","18",{"property":"og:type","content":"article"}]
-2e:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
-2f:["$","meta","20",{"property":"article:tag","content":"agents"}]
-30:["$","meta","21",{"property":"article:tag","content":"mlops"}]
-31:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
-32:["$","meta","23",{"name":"twitter:title","content":"Keeping a chatbot answering when the model runs out of quota"}]
-33:["$","meta","24",{"name":"twitter:description","content":"A chatbot answer needs about 15 model calls, and one 429 can lose the whole answer. Which errors should fall back to a second deployment, how a small circuit brea..."}]
-34:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-35:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
-36:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
-37:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
-38:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
-39:["$","$L43","30",{}]
-3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3d"}}]
+1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents"}],["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}]]]}]]}]
+1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/running-several-models-in-one-llm-app/","children":[["$","small",null,{"children":"← older"}],"Running several models in one LLM app, each with its own prompt"]}],["$","$Lb",null,{"className":"next","href":"/posts/hybrid-search-for-rag/","children":[["$","small",null,{"children":"newer →"}],"Keyword search, vector search, and the filter that runs first"]}]]}]
+1f:["$","$L3e","/assets/posts/widgets/cb-playground.js",{"src":"/assets/posts/widgets/cb-playground.js","strategy":"afterInteractive"}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L3f",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+29:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:type","content":"article"}]
+2d:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
+2e:["$","meta","20",{"property":"article:tag","content":"agents"}]
+2f:["$","meta","21",{"property":"article:tag","content":"mlops"}]
+30:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+31:["$","meta","23",{"name":"twitter:title","content":"Keeping a chatbot answering when the model runs out of quota"}]
+32:["$","meta","24",{"name":"twitter:description","content":"One 429 in the 15 model calls behind a chatbot answer loses the whole answer. A second deployment and a small circuit breaker keep the chatbot answering."}]
+33:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+34:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+35:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+36:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+37:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
+38:["$","$L41","30",{}]
+39:["$","meta",null,{"name":"next-size-adjust","content":""}]
 10:300
-42:null
-3d:true
+40:null
+3b:true
 10:C
-3c:0
 17:"$undefined"
 15:"$undefined"
 12:"$undefined"
 f:"$undefined"
-3b:"$undefined"
-24:"$undefined"
+3a:"$undefined"
+23:"$undefined"

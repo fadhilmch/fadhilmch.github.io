@@ -1,47 +1,47 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/2zmkqchhbq3du.js"
+2:"/_next/static/chunks/325lk-ek96g4q.js"
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/1lya7yp9dm5sg.js"
-7:"/_next/static/chunks/2m4bj6cn5ph5u.js"
+6:"/_next/static/chunks/3dxg-zig544u3.js"
+7:"/_next/static/chunks/3n9i01emirgmy.js"
 8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/3y2pr7i5qtuh9.js"
-a:"/_next/static/chunks/2kagsvljmpygq.js"
+9:"/_next/static/chunks/0f4ekj97-kqa8.js"
+a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
 b:I[22016,["$2","$6","$7","$9","$a"],""]
 c:I[8745,["$2","$6","$7"],"SiteFooter"]
 d:I[33362,["$2","$6","$7"],"SmoothDetails"]
 e:I[68872,["$2"],"UmamiTracker"]
 14:I[65773,["$2","$6","$7","$9"],"default"]
-25:"ViewportBoundary"
-26:I[97367,["$2"],"$25"]
-27:"MetadataBoundary"
-28:I[97367,["$2"],"$27"]
-29:"$Sreact.suspense"
-:HL["/_next/static/chunks/22rmiozo3zn-o.css","style"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
 :HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/3592us050eatx.css","style"]
+:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
 10:X
 18:X
 18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"From a multi-agent group chat to one agent with fixed steps\",\"description\":\"Our chatbot began as three nested group chats of agents. Most of those agents turned out to be fixed steps in a known order. What separates a workflow from an agent, what the group chat cost us, and how we are moving to one agent with fixed steps.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, design\",\"url\":\"https://fadhilmch.github.io/posts/start-with-one-agent/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/start-with-one-agent/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f",["$L20"]]}],["$L21","$L22"],"$L23"]}],"p":"$@24","v":null,"s":"$10"}}]]
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"From a multi-agent group chat to one agent with fixed steps\",\"description\":\"Most agents in our chatbot's three nested group chats were fixed steps in a known order, so we are moving it to one agent with fixed steps.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, design\",\"url\":\"https://fadhilmch.github.io/posts/start-with-one-agent/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/start-with-one-agent/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",["$L1f"]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$10"}}]]
 16:[["children",{"s":{"n":"slug","t":"d","k":"start-with-one-agent","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3y2pr7i5qtuh9.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1lya7yp9dm5sg.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2m4bj6cn5ph5u.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/22rmiozo3zn-o.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2zmkqchhbq3du.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"From a multi-agent group chat to one agent with fixed steps · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Our chatbot began as three nested group chats of agents. Most of those agents turned out to be fixed steps in a known order. What separates a workflow from an age..."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/start-with-one-agent/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"From a multi-agent group chat to one agent with fixed steps"}],["$","meta","10",{"property":"og:description","content":"Our chatbot began as three nested group chats of agents. Most of those agents turned out to be fixed steps in a known order. What separates a workflow from an age..."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/start-with-one-agent/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/start-with-one-agent/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$10"}},"a":"$@3c","u":"$@3d","b":"QDmRJ250pplaJXfZaMTyX"}
-3e:I[78881,["$2","$6","$7","$9","$a"],"default"]
-40:I[79520,["$2","$6","$7","$9","$a"],""]
-41:I[97367,["$2"],"OutletBoundary"]
-43:I[27201,["$2"],"IconMark"]
+13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"From a multi-agent group chat to one agent with fixed steps · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Most agents in our chatbot's three nested group chats were fixed steps in a known order, so we are moving it to one agent with fixed steps."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/start-with-one-agent/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"From a multi-agent group chat to one agent with fixed steps"}],["$","meta","10",{"property":"og:description","content":"Most agents in our chatbot's three nested group chats were fixed steps in a known order, so we are moving it to one agent with fixed steps."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/start-with-one-agent/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/start-with-one-agent/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38"]}]}],null]}],"$L39"]}],"p":"$@3a","v":null,"s":"$10"}},"u":"$@3b","b":"2AcWf_Afm4WpUTQH5Kzlr"}
+3c:I[78881,["$2","$6","$7","$9","$a"],"default"]
+3e:I[79520,["$2","$6","$7","$9","$a"],""]
+3f:I[97367,["$2"],"OutletBoundary"]
+41:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
 1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",11," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3e",null,{"title":"From a multi-agent group chat to one agent with fixed steps","url":"https://fadhilmch.github.io/posts/start-with-one-agent/"}]]}],["$","p",null,{"className":"series-line","children":["$","$Lb",null,{"href":"/posts/#series-agentic-chatbot","children":["Part ",1," of ",10," · ","Building an agentic chatbot"]}]}],["$","h1",null,{"children":"From a multi-agent group chat to one agent with fixed steps"}],["$","p",null,{"className":"standfirst","children":"Our chatbot began as three nested group chats of agents. Most of those agents turned out to be fixed steps in a known order. What separates a workflow from an agent, what the group chat cost us, and how we are moving to one agent with fixed steps."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents & LLMs"}],["$","$Lb","design",{"className":"tag-chip","href":"/posts/","style":{"--lane":"var(--l5)"},"children":"Product design"}]]}]]}]
-3f:T6322,<p>Our chatbot has an agent called the Orchestration Agent. It reads the JSON that the reception agent wrote and copies five fields into a new JSON. Then it adds one more field: the name of the agent that should speak next. That name is always the same. The Orchestration Agent never calls a model.</p>
+1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",11," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3c",null,{"title":"From a multi-agent group chat to one agent with fixed steps","url":"https://fadhilmch.github.io/posts/start-with-one-agent/"}]]}],["$","h1",null,{"children":"From a multi-agent group chat to one agent with fixed steps"}],["$","p",null,{"className":"standfirst","children":"Most agents in our chatbot's three nested group chats were fixed steps in a known order, so we are moving it to one agent with fixed steps."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents & LLMs"}],["$","$Lb","design",{"className":"ui-tag","style":{"--lane":"var(--l5)"},"href":"/posts/","children":"Product design"}]]}]]}]
+3d:T6723,<p>Our chatbot has an agent called the Orchestration Agent. It reads the JSON that the reception agent wrote and copies five fields into a new JSON. Then it adds one more field: the name of the agent that should speak next. That name is always the same. The Orchestration Agent never calls a model.</p>
 <p>It is one of about a dozen agents in three nested group chats. In each group chat, a selector function decides who speaks next. Two of those functions carry the same comment: the selection is deterministic, to avoid LLM calls.</p>
-<p>So we had built a multi-agent system, and then written a lot of code to make sure the agents did not decide anything. This post goes through that gap. It covers the difference between a workflow and an agent, what the group chat cost us, and how we are moving to one agent whose steps are fixed in code. I’ll leave out sizes and numbers that aren’t mine to share.</p>
+<p>So we had built a multi-agent system, and then written a lot of code to make sure the agents did not decide anything.</p>
 <h2>Workflows and agents</h2>
 <p>Anthropic’s post on building effective agents gives each side one sentence [1]. <strong>Workflows</strong> are “systems where LLMs and tools are orchestrated through predefined code paths.” <strong>Agents</strong> are “systems where LLMs dynamically direct their own processes and tool usage.”</p>
 <p>I reduce that to one question: who decides the next step? If your code decides, it is a workflow, even when every step calls a model. If the model decides, it is an agent.</p>
@@ -75,7 +75,7 @@ e:I[68872,["$2"],"UmamiTracker"]
 <h2>How the chatbot was built</h2>
 <p>The chatbot answers questions from internal documents. It was built in 2025 on AutoGen, as three nested group chats. A reception chat works out what the user is asking. If the question is clear, it passes it to a RAG chat that searches and filters documents. The RAG chat passes the documents to a response chat that writes the answer and checks it. Each inner chat is wrapped as a single agent inside the chat above it.</p>
 <p>Each group chat is an AutoGen <code>SelectorGroupChat</code>. By default it asks a model to pick the next speaker. The model reads the conversation and the agents’ descriptions, then names an agent [4]. You can also pass your own <code>selector_func</code>. If it returns a name, that agent speaks. If it returns <code>None</code>, AutoGen falls back to the model [4].</p>
-<p>Here is the shape of our RAG chat’s selector. This is a simplified sketch, not our exact code:</p>
+<p>Our RAG chat’s selector looks roughly like this, simplified:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">select_next</span>(<span class="hljs-params">messages</span>):
     last = messages[-<span class="hljs-number">1</span>]
     <span class="hljs-keyword">if</span> last.source == <span class="hljs-string">"Filter_Agent"</span>:
@@ -156,6 +156,32 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>The group chat worked, and it answered users for a long time. But it made a fixed flow hard to read and hard to change. Here is where that showed.</p>
 <p>The routing was spread out. Each selector also updates counters, such as how many clarifying questions the bot has asked in a row. To answer “why did this user get a fallback?”, you follow the messages through three selectors and the counters they change.</p>
 <p>The limits were easy to get wrong. Each group chat has <code>max_turns=25</code>, but the limits that matter are the counters. One clarifier ran after the answer was written, when the answer scored low on relevance. In one dev session it asked four clarifying questions in a row. The reception chat reset its counter on every reply from the RAG chat, so nothing capped the loop. We removed that clarifier. A low-relevance turn now returns the answer, its source links, and a line that tells the user where to get help from a person.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 200" role="img" aria-labelledby="aw-loop-t aw-loop-d">
+  <title id="aw-loop-t">The clarifying loop that nothing capped</title>
+  <desc id="aw-loop-d">A loop of four steps. The user sends a message. The RAG chat answers. The reception chat resets its counter to zero. The answer scores low on relevance, so the clarifier asks a question, and the user replies. In one session this ran four times.</desc>
+  <defs><marker id="aw-loop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="30" width="140" height="60" rx="6"></rect>
+  <text class="t" x="22" y="52">User</text>
+  <text class="m" x="22" y="69">sends a message</text>
+  <rect class="box" x="183" y="30" width="140" height="60" rx="6"></rect>
+  <text class="t" x="195" y="52">RAG chat</text>
+  <text class="m" x="195" y="69">replies</text>
+  <rect class="box" x="356" y="30" width="140" height="60" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="368" y="52">Reception</text>
+  <text class="m" x="368" y="69">counter = 0</text>
+  <rect class="box" x="529" y="30" width="141" height="60" rx="6"></rect>
+  <text class="t" x="541" y="52">Clarifier</text>
+  <text class="m" x="541" y="69">asks again</text>
+  <path class="ln" fill="none" d="M150,60 L181,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="ln" fill="none" d="M323,60 L354,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="ln" fill="none" d="M496,60 L527,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="sb" fill="none" d="M600,92 L600,150 L80,150 L80,94" marker-end="url(#aw-loop-a)"></path>
+  <text class="tb" x="340" y="142" text-anchor="middle">the user replies, and it starts over</text>
+  <text class="m" x="340" y="172" text-anchor="middle">the limit is never reached, because the count never grows</text>
+</svg>
+<figcaption>The counter existed, but every pass through the loop set it back to 0. In one dev session, the loop ran four times.</figcaption>
+</figure>
 <p>The fallback to a model was invisible. All three selectors are given a small model, and their calls are made outside our LLM spans. Our model router does not trace them, to avoid orphan traces. So if a selector ever fell through to the model, we would pay for a call we could not see.</p>
 <p>Agents passed data as text. Each agent writes JSON into a chat message, and the next agent parses it with <code>json.loads</code>. The Orchestration Agent reads the last message, and if that one is not from reception, it reads the one before. The shape of the data between steps lived in prompts and parsing code, not in a type.</p>
 <p>The framework’s state leaked into ours. At first, the session store kept the raw output of the team’s <code>save_state()</code>. A change of framework would have broken every live conversation.</p>
@@ -200,7 +226,7 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>If you do need an agent, start with one. OpenAI’s guide recommends that you “maximize a single agent’s capabilities first” [2]. It suggests splitting only when prompts fill up with if-then-else branches, or when the agent keeps choosing the wrong tool among overlapping ones.</p>
 <h3>Two sides of the multi-agent debate</h3>
 <p>Two posts from June 2025 are worth reading together. Cognition’s “Don’t Build Multi-Agents” argues from two principles [5]. Share full context between agents, and remember that “actions carry implicit decisions”. In their example, two subagents each build part of a Flappy Bird clone. One builds a background that looks like Super Mario Bros., and the other builds a bird that doesn’t match it. Their advice is a single-threaded linear agent.</p>
-<p>A day later, Anthropic described its multi-agent research system [6]. Parallel subagents search different directions at once, which helps on broad research questions. The post is also clear about where this does not fit: tasks where all agents need the same context, or with many dependencies between agents. I summarized its checklist in a <a href="/notes/multi-agent/">note on multi-agent systems</a>.</p>
+<p>A day later, Anthropic described its multi-agent research system [6]. Parallel subagents search different directions at once, which helps on broad research questions. The post is also clear about where this does not fit: tasks where all agents need the same context, or with many dependencies between agents. I summarized its checklist in a <a href="/notes/workflow-vs-agent/#multi-agent-systems">note on multi-agent systems</a>.</p>
 <p>The two posts agree more than their titles suggest. Split work across agents only when the parts are independent. A chatbot turn is the opposite case, because each step needs what the step before it produced.</p>
 <h2>Questions before you add an agent</h2>
 <ul>
@@ -208,15 +234,6 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li>Is the decision a choice from a fixed list? Use one model call with structured output, and route on the answer in code.</li>
 <li>Does the next step depend on results you can’t predict, like a search that may need several tries? Use one agent with tools and a turn limit.</li>
 <li>Do the parts run in parallel, need separate context, and rarely depend on each other? Then consider several agents, and measure the extra tokens against an eval.</li>
-</ul>
-<h2>Things to watch</h2>
-<ul>
-<li>A class called an agent that never calls a model is a function. Call it one, so readers don’t look for a prompt.</li>
-<li>If a selector can return <code>None</code>, a missing case quietly becomes a model call. In a fixed flow, raise an error instead.</li>
-<li>A turn limit per group chat does not stop a loop that spans several user turns. Count the thing you want to cap, and reset the count only where that thing really ends.</li>
-<li>Don’t store a framework’s internal state in your session store. Store your own schema, with a version number.</li>
-<li>Porting to a new framework and changing behavior in one release makes the eval hard to read. Keep them apart, or label each eval case.</li>
-<li>Measure where the time goes before you rewrite the orchestrator for speed.</li>
 </ul>
 <p>If the flow of your chatbot fits on a whiteboard before any user types a question, write it as a workflow. Use the model for the steps that need language, and keep the decision about what happens next in code you can test.</p>
 <h2>References</h2>
@@ -228,39 +245,37 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li>Walden Yan, <a href="https://cognition.com/blog/dont-build-multi-agents">“Don’t Build Multi-Agents”</a>, Cognition, 2025. Sharing context, implicit decisions in actions, and the single-threaded linear agent.</li>
 <li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">“How we built our multi-agent research system”</a>, 2025. Where parallel subagents help, and where shared context and dependencies make them a poor fit.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/workflows">“Workflow builder and execution”</a>, Microsoft Learn. Executors, edges and the superstep model in MAF workflows.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3f"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination series-pagination","aria-label":"Building an agentic chatbot","children":[["$","small",null,{"className":"series-pagination__label","children":["Building an agentic chatbot"," · part ",1," of ",10]}],["$","span",null,{}],["$","$Lb",null,{"className":"next","href":"/posts/state-in-agents/","children":[["$","small",null,{"children":["part ",2," →"]}],"Where an agentic chatbot keeps its state"]}]]}]
-1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/state-in-agents/","children":[["$","small",null,{"children":"← older"}],"Where an agentic chatbot keeps its state"]}],["$","$Lb",null,{"className":"next","href":"/posts/running-several-models-in-one-llm-app/","children":[["$","small",null,{"children":"newer →"}],"Running several models in one LLM app, each with its own prompt"]}]]}]
-20:["$","$L40","/assets/posts/widgets/aw-turn.js",{"src":"/assets/posts/widgets/aw-turn.js","strategy":"afterInteractive"}]
-21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-22:["$","script","script-0",{"src":"/_next/static/chunks/2kagsvljmpygq.js","async":true}]
-23:["$","$L41",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2d:["$","meta","18",{"property":"og:type","content":"article"}]
-2e:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
-2f:["$","meta","20",{"property":"article:tag","content":"agents"}]
-30:["$","meta","21",{"property":"article:tag","content":"design"}]
-31:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
-32:["$","meta","23",{"name":"twitter:title","content":"From a multi-agent group chat to one agent with fixed steps"}]
-33:["$","meta","24",{"name":"twitter:description","content":"Our chatbot began as three nested group chats of agents. Most of those agents turned out to be fixed steps in a known order. What separates a workflow from an age..."}]
-34:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/start-with-one-agent/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-35:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
-36:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
-37:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
-38:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
-39:["$","$L43","30",{}]
-3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3d"}}]
+1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents"}]]]}]]}]
+1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/state-in-agents/","children":[["$","small",null,{"children":"← older"}],"Where an agentic chatbot keeps its state"]}],["$","$Lb",null,{"className":"next","href":"/posts/running-several-models-in-one-llm-app/","children":[["$","small",null,{"children":"newer →"}],"Running several models in one LLM app, each with its own prompt"]}]]}]
+1f:["$","$L3e","/assets/posts/widgets/aw-turn.js",{"src":"/assets/posts/widgets/aw-turn.js","strategy":"afterInteractive"}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L3f",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+29:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:type","content":"article"}]
+2d:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
+2e:["$","meta","20",{"property":"article:tag","content":"agents"}]
+2f:["$","meta","21",{"property":"article:tag","content":"design"}]
+30:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+31:["$","meta","23",{"name":"twitter:title","content":"From a multi-agent group chat to one agent with fixed steps"}]
+32:["$","meta","24",{"name":"twitter:description","content":"Most agents in our chatbot's three nested group chats were fixed steps in a known order, so we are moving it to one agent with fixed steps."}]
+33:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/start-with-one-agent/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+34:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+35:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+36:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+37:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
+38:["$","$L41","30",{}]
+39:["$","meta",null,{"name":"next-size-adjust","content":""}]
 10:300
-42:null
-3d:true
+40:null
+3b:true
 10:C
-3c:0
 17:"$undefined"
 15:"$undefined"
 12:"$undefined"
 f:"$undefined"
-3b:"$undefined"
-24:"$undefined"
+3a:"$undefined"
+23:"$undefined"

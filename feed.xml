@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><link href="https://fadhilmch.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://fadhilmch.github.io/" rel="alternate" type="text/html" /><updated>2026-11-26T12:56:46+01:00</updated><id>https://fadhilmch.github.io/feed.xml</id><title type="html">Fadhil Mochammad</title><subtitle>Fadhil Mochammad (fadhilmch): Machine Learning & MLOps Engineer in Stockholm. ML platforms, data science, experimentation and AI agents in production.</subtitle><author><name>Fadhil Mochammad</name></author><entry><title type="html">Ship the image you tested: build once, promote, roll back</title><link href="https://fadhilmch.github.io/posts/build-once-promote-everywhere/" rel="alternate" type="text/html" title="Ship the image you tested: build once, promote, roll back" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/build-once-promote-everywhere</id><content type="html" xml:base="https://fadhilmch.github.io/posts/build-once-promote-everywhere/"><![CDATA[<p>In June we moved our chatbot’s production environment to a newer model. The pull request changed two lines in each of two config files: the model deployment name and the model name, for UAT and for production. No Python file changed.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><link href="https://fadhilmch.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://fadhilmch.github.io/" rel="alternate" type="text/html" /><updated>2026-12-29T16:29:14+01:00</updated><id>https://fadhilmch.github.io/feed.xml</id><title type="html">Fadhil Mochammad</title><subtitle>Fadhil Mochammad (fadhilmch): Machine Learning & MLOps Engineer in Stockholm. ML platforms, data science, experimentation and AI agents in production.</subtitle><author><name>Fadhil Mochammad</name></author><entry><title type="html">Ship the image you tested: build once, promote, roll back</title><link href="https://fadhilmch.github.io/posts/build-once-promote-everywhere/" rel="alternate" type="text/html" title="Ship the image you tested: build once, promote, roll back" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/build-once-promote-everywhere</id><content type="html" xml:base="https://fadhilmch.github.io/posts/build-once-promote-everywhere/"><![CDATA[<p>In June we moved our chatbot’s production environment to a newer model. The pull request changed two lines in each of two config files: the model deployment name and the model name, for UAT and for production. No Python file changed.</p>
 <p>It still went to production the same way a code change does. It merged, deployed to UAT, got a version tag and waited for an approval. Then the production deploy copied an image that UAT had already run, and pointed the cluster at it together with the new config. Nothing was built for production.</p>
-<p>This post is about that release model. You build the container image once, name it after the commit, and move that exact image from one environment to the next. Everything that differs between environments stays outside the image. This is usually called <strong>image promotion</strong>, or “build once, deploy many”. To roll back, you point back at an older image. I’ll go through how our pipeline does it, where it still falls short, and what an LLM service adds. I’ll leave out the names of registries, repositories and models, which aren’t mine to share.</p>
+<p>That is our release model. You build the container image once, name it after the commit, and move that exact image from one environment to the next. Everything that differs between environments stays outside the image. This is usually called <strong>image promotion</strong>, or “build once, deploy many”. To roll back, you point back at an older image.</p>
 <h2>A build, a release and a run</h2>
 <p>The Twelve-Factor App splits shipping into three stages [1]. The build turns code into an executable bundle. The release combines that build with the config of one deploy. The run starts the release in its environment. Every release has a unique ID and is never changed after it is created. If you need a change, you make a new release.</p>
 <p>For a container service, the build is the image. The release is the image plus one environment’s config. In our setup, a release is one commit in a Git repo that Argo CD watches. More on that below.</p>
@@ -88,6 +88,31 @@
 <p>A tag is still only a name. The Kubernetes documentation says: “Tags can be moved to point to different images, but digests are fixed” [4]. A <strong>digest</strong> is the SHA-256 hash of the image manifest. If a manifest pins <code>app@sha256:...</code>, the cluster runs the same bytes even if someone pushes a new image under the old tag. We pin tags, and they stay fixed by convention. Nothing in the workflows I read locks them.</p>
 <h2>Config stays outside the image</h2>
 <p>If one image runs everywhere, everything that differs must come from outside: endpoints, model deployment names, index names, log levels and secrets. Twelve-Factor defines config as “everything that is likely to vary between deploys” [1].</p>
+<figure class="fig">
+<svg viewBox="0 0 680 220" role="img" aria-labelledby="bo-cfg-t bo-cfg-d">
+  <title id="bo-cfg-t">Same image, different config</title>
+  <desc id="bo-cfg-d">Two environments, UAT and production. The image row is the same in both. The config row differs: the model deployment name, search index and log level. The secrets row differs too, and comes from each environment's key vault.</desc>
+  <defs><marker id="bo-cfg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="150" y="20">UAT</text>
+  <text class="t" x="420" y="20">production</text>
+  <text class="t" x="10" y="60">image</text>
+  <text class="t" x="10" y="122">config</text>
+  <text class="t" x="10" y="190">secrets</text>
+  <rect class="box" x="150" y="34" width="520" height="42" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="162" y="56">app:a1b2c3d, the same bytes in both</text>
+  <rect class="box" x="150" y="88" width="250" height="62" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="162" y="110">chat-uat</text>
+  <text class="m" x="162" y="127">index: docs-uat</text>
+  <rect class="box" x="420" y="88" width="250" height="62" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="432" y="110">chat-prod</text>
+  <text class="m" x="432" y="127">index: docs-prod</text>
+  <rect class="box" x="150" y="162" width="250" height="42" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="162" y="184">from the UAT key vault</text>
+  <rect class="box" x="420" y="162" width="250" height="42" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="432" y="184">from the prod key vault</text>
+</svg>
+<figcaption>Only the lower rows change between environments. The names and the SHA are made up.</figcaption>
+</figure>
 <p>Ours lives in the app repo, in one plain YAML file per environment:</p>
 <pre><code class="hljs language-yaml"><span class="hljs-comment"># config/uat.yaml (values are placeholders)</span>
 <span class="hljs-attr">ENVIRONMENT:</span> <span class="hljs-string">"uat"</span>
@@ -110,7 +135,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>The annotation is needed because a Deployment doesn’t restart its pods when a ConfigMap changes. Helm’s docs show the usual fix: put a checksum of the ConfigMap in the pod template, so a config change also changes the template [6]. Ours writes a timestamp instead, and only when the config changed.</p>
 <p>Two of our choices differ from the textbook. First, Twelve-Factor says not to group config into named environments, because that “does not scale cleanly” [1]. We do group it, in three files. With three fixed environments, that has been fine so far.</p>
 <p>Second, the config file comes from the same commit as the image. So the image and its config go through review and promotion together. Google’s SRE book describes this option: teams “snapshot and release configuration files alongside their binaries”. It also warns that config read from the head of the main branch “often leads to skew” with what is running [3].</p>
-<p>The cost is that every config change needs a commit, a new SHA and a new release. The model change at the top of this post went through UAT and a version tag like any code change. I think that is right for an LLM service. One config line can change the model, and that changes behaviour as much as code does.</p>
+<p>The cost is that every config change needs a commit, a new SHA and a new release. The June model change went through UAT and a version tag like any code change. I think that is right for an LLM service. One config line can change the model, and that changes behaviour as much as code does.</p>
 <h2>What a version means for an LLM service</h2>
 <p>For a plain web service, the image SHA and the config describe most of what runs. An LLM service has more parts that change.</p>
 <p>Prompts are code. Ours are TOML files in the image, one per model, picked by the model name in config. So a config change that switches the model needs the prompt file for that model to be in the image already. The image has to ship first, or in the same release.</p>
@@ -158,20 +183,19 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>This is also what Argo CD expects. Its docs say “Rollback cannot be performed against an application with automated sync enabled” [7]. Git is the source of truth, so the undo happens in Git. A side effect is a free deploy log: <code>git log -- k8s/prod/deployment.yaml</code> lists every production release.</p>
 <p>A revert only undoes what is in that commit. It doesn’t undo a refreshed knowledge base, or data that the new release wrote in a new shape. If a release changes what the app stores between turns, the older image must still be able to read it, or the rollback breaks open conversations.</p>
 <h2>An LLM step in CI should fail soft</h2>
-<p>One small story. Our promotion PRs used to start with a generated summary. A workflow step sent the commit list to a hosted model and wrote a short summary into the PR body. At some point the model API began to answer with HTTP 410, <em>Gone</em>.</p>
+<p>Our promotion PRs used to start with a generated summary. A workflow step sent the commit list to a hosted model and wrote a short summary into the PR body. At some point the model API began to answer with HTTP 410, <em>Gone</em>.</p>
 <p>The step had been written to degrade. On any status other than 200, it wrote one line instead: “AI summary unavailable (HTTP 410). See raw commits below.” So the promotion PRs still opened and deploys were never blocked. However, that line sat at the top of every promotion PR from late August until 22 October. Then we removed the step and kept the plain commit list.</p>
 <p>A model call in CI is a call to a service you don’t control. Make it optional, as this one was. But a soft failure is also a quiet one. If nothing reports it, it can stay broken for weeks.</p>
-<h2>Things to watch</h2>
+<h2>Where a promotion can still go wrong</h2>
 <ul>
 <li><strong>Environment tags move.</strong> Tags like <code>:uat</code> point somewhere new on every deploy. Never deploy from them.</li>
 <li><strong>Short SHAs can clash.</strong> Our infra build named the tag with <code>git rev-parse --short=7</code>, which adds characters when 7 are ambiguous. The promotion cut the full SHA to exactly 7. In the rare case of a clash, the two would disagree.</li>
 <li><strong>Tagging a commit UAT never built.</strong> Production copies an existing image. On purpose, a merge into <code>main</code> builds nothing unless it comes from <code>development</code> or a hotfix branch. If you tag one of those, there is nothing to copy, and the promotion fails.</li>
 <li><strong>A break-glass path.</strong> We keep a manual workflow that deploys to dev with Helm directly, for when the infra repo or Argo CD is down. That deploy is not in Git. Redeploy through the normal path once it is back.</li>
 <li><strong>Moving workflow references.</strong> Our callers use the shared workflows at <code>@v1</code>, a tag that moves with each release of the shared repo. Until July they used <code>@main</code>. GitHub’s hardening guide recommends a full commit SHA, because “a tag can be moved or deleted” [8]. <code>@v1</code> trades some of that safety for getting fixes without editing every caller.</li>
-<li><strong>Config ahead of the image.</strong> A config value that needs code the image doesn’t have yet fails at runtime, not at build time. Ship the code first.</li>
 </ul>
-<h2>What I would try next</h2>
-<p>Reading how others do this showed me a few things our pipeline doesn’t do yet.</p>
+<h2>Steps our pipeline does not take yet</h2>
+<p>Other teams and guides go further than we do. We haven’t built any of these.</p>
 <ul>
 <li><strong>Promote the dev image to UAT.</strong> If <code>main</code> took the exact commit from <code>development</code> instead of a new merge commit, the SHA would stay the same. Then UAT could copy the dev image. Today the promotion PR is merged with a merge commit, so this needs a change in how we merge.</li>
 <li><strong>Pin by digest.</strong> Record the digest at build time and pin <code>app@sha256:...</code> in the manifests. The SHA tag can stay for people [4].</li>
@@ -179,7 +203,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li><strong>Build provenance.</strong> SLSA provenance is a record of how an artifact was built: which builder, which inputs and which dependencies [9]. With it, production could check that an image came from our pipeline before it runs.</li>
 <li><strong>An eval gate before the tag.</strong> Run the golden set against the frozen index on UAT, and put the scores next to the approval. I wrote about <a href="/posts/golden-datasets-without-the-gold-rush/">golden datasets</a> before.</li>
 </ul>
-<p>If you run an LLM service on Kubernetes, start with two rules. Tag each image with its commit and never build for production. Then make each deploy one commit that pins the image and its config together, so a rollback is one revert.</p>
+<p>Most of this comes down to two rules. Each image is tagged with its commit, and production never builds one. Each deploy is one commit that pins the image and its config together, so a rollback is one revert.</p>
 <h2>References</h2>
 <ol>
 <li><a href="https://12factor.net/">The Twelve-Factor App</a>, sections <a href="https://12factor.net/build-release-run">“Build, release, run”</a> and <a href="https://12factor.net/config">“Config”</a>. The three stages, release IDs, and config as everything that varies between deploys.</li>
@@ -193,7 +217,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li>SLSA, <a href="https://slsa.dev/spec/v1.0/provenance">“Provenance”</a>, specification v1.0. What a build provenance records: builder, external parameters and resolved dependencies.</li>
 </ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="mlops" /><category term="agents" /><summary type="html"><![CDATA[In June we moved our chatbot’s production environment to a newer model. The pull request changed two lines in each of two config files: the model deployment name and the model name, for UAT and for production. No Python file changed.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Circuit breakers, from the fuse box to a Go service</title><link href="https://fadhilmch.github.io/posts/circuit-breakers-from-the-fuse-box/" rel="alternate" type="text/html" title="Circuit breakers, from the fuse box to a Go service" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/circuit-breakers-from-the-fuse-box</id><content type="html" xml:base="https://fadhilmch.github.io/posts/circuit-breakers-from-the-fuse-box/"><![CDATA[<p>A kitchen has one electrical circuit for the sockets on the counter. Someone switches on the kettle, the microwave and a heater at the same time. The wire in the wall now carries more current than it was made for, and it starts to get hot. A few seconds later, the breaker in the fuse box trips and the kitchen goes dark.</p>
 <p>Nothing is wrong with the kettle. The breaker didn’t trip to protect it. It tripped to protect the wire in the wall, which would otherwise overheat behind the plaster where nobody can see it.</p>
-<p>I studied electrical engineering before I moved to software. When I later worked on an experimentation service in Go, a <strong>circuit breaker</strong> in code was one of the patterns that felt familiar right away. It is a small piece of state in front of a call to another service. When that service keeps failing, the breaker stops calling it for a while and uses a fallback instead. This post explains why a busy service needs one, using the electrical version, and then walks through the code we used.</p>
+<p>I studied electrical engineering before I moved to software. When I later worked on an experimentation service in Go, a <strong>circuit breaker</strong> in code was one of the patterns that felt familiar right away. It is a small piece of state in front of a call to another service. When that service keeps failing, the breaker stops calling it for a while and uses a fallback instead.</p>
 <h2>What goes wrong without one</h2>
 <p>The service answered one question per request: which variant of an experiment should this user see? It ran at around 5,000 requests per second on an average day, with a P95 latency under 100 ms. Each pod kept the experiment configuration in memory, with Redis shared between pods and the main config store behind it [8]. The breaker sat in front of the reads from that shared config layer.</p>
 <p>Now picture the config layer having a bad minute. It doesn’t return errors. It just gets slow.</p>
@@ -222,20 +246,41 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>A timeout alone doesn’t solve it. It limits how long one request waits, but every request still waits that long. The breaker is what stops paying that cost again and again.</p>
 <h2>The breaker protects the wire</h2>
 <p>Back to the kitchen. A breaker protects the circuit, not the device plugged into it [3]. The software version has the same split. It protects the caller: its goroutines, its connection pool and its latency budget. It also gives the struggling dependency room to recover, because the caller stops adding load to it.</p>
-<p>That changes how you think about the fallback. While the breaker is open, the caller still has to answer the user. For us, the answer was the last configuration that worked. The previous post on this service describes the same rule: if the config store has a bad minute, assignment keeps working with the last known config [8]. For experiment assignment, a few minutes of old config is a fair price. A paused experiment may keep running a little longer, but no user gets an error.</p>
-<p>Not every service can do that. A payment service can’t approve a payment from a cache. So the first question for any breaker is not the threshold. It is: what do we answer while it’s open?</p>
+<p>While the breaker is open, the caller still has to answer the user. For us, the answer was the last configuration that worked. An earlier post on this service describes the same rule: if the config store has a bad minute, assignment keeps working with the last known config [8]. For experiment assignment, a few minutes of old config is a fair price. A paused experiment may keep running a little longer, but no user gets an error.</p>
+<p>Not every service can do that. A payment service can’t approve a payment from a cache. So before choosing a threshold, decide what you answer while the breaker is open.</p>
 <h2>Two ways to trip</h2>
 <p>A household breaker usually has two trip mechanisms in one box [3]:</p>
 <ul>
 <li>A <strong>bimetallic strip</strong> handles overload. Current heats the strip and it bends slowly. A small overload trips the breaker after a delay. A short surge, such as a motor starting up, passes without a trip.</li>
 <li>An <strong>electromagnet</strong> handles a short circuit. A very large current pulls it at once, with no delay.</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 680 280" role="img" aria-labelledby="hx-trip-t hx-trip-d">
+  <title id="hx-trip-t">The trip curve of a household breaker</title>
+  <desc id="hx-trip-d">A curve of trip time against current. For a small overload the breaker takes a long time to trip. The time gets shorter as the current grows. Past a certain current the curve drops straight down and the breaker trips at once.</desc>
+  <defs><marker id="hx-trip-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <path class="ln" fill="none" d="M70,20 L70,230"></path>
+  <path class="ln" fill="none" d="M70,230 L650,230"></path>
+  <text class="m" x="16" y="16">time to trip</text>
+  <text class="m" x="650" y="252" text-anchor="end">current</text>
+  <path class="sa" fill="none" d="M130,30 C150,130 240,160 400,172 L400,216 L640,216"></path>
+  <path class="ln dash" fill="none" d="M400,30 L400,226"></path>
+  <text class="t" x="190" y="70">overload: bimetallic strip</text>
+  <text class="m" x="190" y="90">in code: the error rate</text>
+  <text class="m" x="190" y="107">over 10 seconds</text>
+  <text class="t" x="415" y="70">short circuit: magnet</text>
+  <text class="m" x="415" y="90">in code: the timeout and</text>
+  <text class="m" x="415" y="107">the concurrency limit</text>
+  <text class="m" x="80" y="252">rated current</text>
+</svg>
+<figcaption>A sketch, not a real datasheet. The left part trips slowly on overload. The right part trips at once on a short circuit.</figcaption>
+</figure>
 <p>The software breaker in hystrix-go has the same two kinds of protection, though the library doesn’t describe them this way.</p>
 <p>The slow one is the error rate over a rolling window. hystrix-go keeps one-second buckets for the last 10 seconds [5]. It opens the circuit only when the window has at least 20 requests and at least 50% of them are errors [4]. One bad second doesn’t trip it, the same way a motor’s start-up surge doesn’t trip the bimetallic strip.</p>
 <p>The fast ones work per call. A call that takes longer than the timeout fails at once. A call that arrives when too many calls are already running is rejected at once, without waiting. That limit is a <strong>bulkhead</strong>: it caps how much of the service one dependency can hold.</p>
 <h2>The recloser is the half-open state</h2>
 <p>A breaker in a house stays off until somebody walks to the fuse box. Power lines outdoors have something smarter: a <strong>recloser</strong>. On overhead lines, most faults are short. Lightning or a branch touching a wire causes a fault that is gone a second later. Of all faults on overhead distribution lines, 80 to 87% are transient like this [2]. So a recloser opens, waits a moment, and closes again by itself. If the fault is still there, it opens again. After a few tries, it stays open and waits for a crew. The standards allow at most four tries [2].</p>
-<p>This is exactly the <strong>half-open</strong> state of a software breaker. After a cooldown, let a test request through. If it succeeds, close the circuit. If it fails, stay open and wait again.</p>
+<p>This is the <strong>half-open</strong> state of a software breaker. After a cooldown, let a test request through. If it succeeds, close the circuit. If it fails, stay open and wait again.</p>
 <figure class="fig">
 <svg viewBox="0 0 680 210" role="img" aria-labelledby="hx2t hx2d">
   <title id="hx2t">The recloser and the software breaker side by side</title>
@@ -263,12 +308,12 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </svg>
 <figcaption>Same idea, one difference: the recloser gives up after a few tries and waits for a person. hystrix-go keeps probing forever.</figcaption>
 </figure>
-<p>The difference at the end is worth a thought. A recloser locks out because a fault that survives several reclosures is probably permanent, and closing again into a permanent fault does damage. hystrix-go never locks out. It sends one probe every sleep window for as long as the dependency is down. For a read from a config store, one probe every 5 seconds is harmless. For something expensive, a limit on retries or an alert after many failed probes would be the recloser’s lesson.</p>
+<p>A recloser locks out because a fault that survives several reclosures is probably permanent, and closing again into a permanent fault does damage. hystrix-go never locks out. It sends one probe every sleep window for as long as the dependency is down. For a read from a config store, one probe every 5 seconds is harmless. For something expensive, a limit on retries or an alert after many failed probes would be the recloser’s lesson.</p>
 <h2>Selectivity: one breaker per circuit</h2>
 <p>A building doesn’t have one breaker for everything. Each circuit has its own, and the main breaker sits above them. They are chosen so that a fault in the kitchen trips the kitchen breaker and leaves the rest of the building on. Electrical engineers call this <strong>selectivity</strong>.</p>
 <p>In hystrix-go, every breaker has a name, the <em>command</em>. Use one command per dependency, and sometimes per kind of call. If one breaker wraps both Redis and the main store, a problem in one cuts traffic to both. The Azure pattern page warns about the same thing: one breaker for several independent resources blocks the healthy ones too [7].</p>
 <h2>The code</h2>
-<p>Here is the shape of what we ran. This is a sketch with simpler names, not the original code. The numbers are the library defaults, not necessarily the values we ran with.</p>
+<p>Below is a sketch of what we ran, with simpler names than the original code. The numbers are the library defaults, not necessarily the values we ran with.</p>
 <pre><code class="hljs language-go"><span class="hljs-keyword">const</span> cmdConfigRead = <span class="hljs-string">"config_read"</span>
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">init</span><span class="hljs-params">()</span></span> {
@@ -315,9 +360,8 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </code></pre>
 <p>The callback is the normal path. It reads the config and, on success, saves a copy as the last good value. The caller handles the fallback after <code>DoC</code> returns an error: a failed read, a timeout, a full concurrency limit or an open circuit [6]. The error keeps the reason, so you can log <code>hystrix: circuit open</code> differently from a real store error.</p>
 <p>The result channel has room for one value. On a timeout, the original callback can still finish and send without blocking, but it cannot overwrite the value returned by the fallback. Do not let the callback and fallback assign to the same captured variable: they can run concurrently. The store and the last-good cache must also be safe for concurrent access.</p>
-<p>Two details in this code are easy to get wrong.</p>
 <p>The fallback must be cheap and must not call the same dependency. Reading from memory is fine. Calling the store again “just once” from the fallback defeats the breaker.</p>
-<p>The fallback needs a value to return. Right after a pod starts, there is no last good config yet. Then the only correct answer is the error. In practice the pod should load the config before it reports ready, so this case is rare.</p>
+<p>It also needs a value to return. Right after a pod starts, there is no last good config yet. Then the only correct answer is the error. In practice the pod should load the config before it reports ready, so this case is rare.</p>
 <h2>Try it</h2>
 <p>The simulation below follows hystrix-go’s rules with the default settings: a 10-second window, 20 requests to judge, 50% errors to trip, and one probe every 5 seconds. Raise the failure rate and watch it trip. Then lower the traffic below 2 requests per second. The window never reaches 20 requests, so the circuit can’t trip at all, even if every call fails.</p>
 <style>
@@ -361,7 +405,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p class="hx-status" id="hx-status" role="status" aria-live="polite">Closed: calls go to the dependency.</p>
 </section>
 <noscript><p>Enable JavaScript to run the hystrix-go simulation. The text above describes the same rules.</p></noscript>
-<h2>Things to watch</h2>
+<h2>Where hystrix-go can surprise you</h2>
 <ul>
 <li><strong>Low traffic never trips.</strong> With a volume threshold of 20 in a 10-second window, a command that gets one call per second can fail completely and stay closed. Set the threshold from the real traffic of each command, not from the defaults.</li>
 <li><strong>A timeout doesn’t stop the work.</strong> When hystrix-go’s timeout fires, it calls the fallback and frees the concurrency slot. The run function keeps running in its goroutine, and its result is thrown away [6]. Pass a context with a deadline to the store client too, so the slow call really ends.</li>
@@ -371,7 +415,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </ul>
 <h2>What carries over</h2>
 <p>I used the same pattern again recently, in front of LLM calls instead of a config store. The details changed: there, the fallback is a second model deployment instead of a cache, and there is no half-open state. I wrote that up in <a href="/posts/llm-quota-fallback-circuit-breaker/">a separate post</a>.</p>
-<p>The questions to answer stay the same as for the breaker in a fuse box. What are you protecting? What happens to the user while it’s open? Can it tell a short surge from a real overload? And who closes it again, a person or a recloser? Once you can answer those four, the thresholds are the easy part.</p>
+<p>Before you pick thresholds, write down what the breaker protects, what the user gets while it’s open, and what closes it again. The thresholds are easier to choose after that.</p>
 <h2>References</h2>
 <ol>
 <li>Michael T. Nygard, <em>Release It! Design and Deploy Production-Ready Software</em>, Pragmatic Bookshelf. The book that named the circuit breaker as a stability pattern.</li>
@@ -385,10 +429,10 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li>Netflix, <a href="https://github.com/Netflix/Hystrix">Hystrix README</a>. Hystrix is in maintenance mode, with resilience4j recommended for new projects.</li>
 <li>Sony, <a href="https://github.com/sony/gobreaker">gobreaker</a>. A maintained Go circuit breaker with closed, open and half-open states.</li>
 <li>Envoy, <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier">“Outlier detection”</a>. Removing failing hosts from a load-balancing pool for a growing time.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="systems" /><category term="mlops" /><summary type="html"><![CDATA[A kitchen has one electrical circuit for the sockets on the counter. Someone switches on the kettle, the microwave and a heater at the same time. The wire in the wall now carries more current than it was made for, and it starts to get hot. A few seconds later, the breaker in the fuse box trips and the kitchen goes dark.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Follow-up questions in a RAG chatbot: from the last message to a search query</title><link href="https://fadhilmch.github.io/posts/contextualizing-follow-up-questions/" rel="alternate" type="text/html" title="Follow-up questions in a RAG chatbot: from the last message to a search query" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/contextualizing-follow-up-questions</id><content type="html" xml:base="https://fadhilmch.github.io/posts/contextualizing-follow-up-questions/"><![CDATA[<p>An employee asks an internal chatbot: “How do I request a new laptop in Sweden?” The bot searches the company documents and answers. Then the employee types: “And in Poland?”</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="systems" /><category term="mlops" /><summary type="html"><![CDATA[A kitchen has one electrical circuit for the sockets on the counter. Someone switches on the kettle, the microwave and a heater at the same time. The wire in the wall now carries more current than it was made for, and it starts to get hot. A few seconds later, the breaker in the fuse box trips and the kitchen goes dark.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Follow-up questions in a RAG chatbot: from the last message to a search query</title><link href="https://fadhilmch.github.io/posts/contextualizing-follow-up-questions/" rel="alternate" type="text/html" title="Follow-up questions in a RAG chatbot: from the last message to a search query" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/contextualizing-follow-up-questions</id><content type="html" xml:base="https://fadhilmch.github.io/posts/contextualizing-follow-up-questions/"><![CDATA[<p>For a few weeks, a branch of our chatbot treated every message as the first message of a conversation. It already had a step that rewrites a follow-up into a full question before search. That step had a prompt, and the prompt had rules for follow-ups. However, after I changed how the conversation history was saved, the history it received was always empty. Nothing failed, and no error was logged. We found it before the change was merged.</p>
+<p>Here is what that does to a follow-up. An employee asks the chatbot: “How do I request a new laptop in Sweden?” The bot searches the company documents and answers. Then the employee types: “And in Poland?”</p>
 <p>A person reads this as “How do I request a new laptop in Poland?”. A search index reads three words. It does not know the subject is a laptop, so it returns the pages that mention Poland the most. The answer is then written from those pages.</p>
-<p>For a few weeks, a branch of our chatbot did exactly this. It already had a step that rewrites a follow-up into a full question before search. That step had a prompt, and the prompt had rules for follow-ups. However, after I changed how the conversation history was saved, the history it received was always empty. So every message was treated as the first message of a conversation. Nothing failed, and no error was logged. We found it before the change was merged.</p>
-<p>Turning the latest message into something search can use is called <strong>query contextualization</strong>. Papers call it question-in-context rewriting [1]. This post goes through five levels of it, from no context at all to a rewrite that first decides what kind of follow-up it is. I moved the examples to an IT helpdesk, and I’ll leave out sizes and numbers that aren’t mine to share.</p>
+<p>Turning the latest message into something search can use is called <strong>query contextualization</strong>. Papers call it question-in-context rewriting [1]. I see five levels of it, from no context at all to a rewrite that first decides what kind of follow-up it is. I moved the examples to an IT helpdesk.</p>
 <h2>Level 1: search the last message</h2>
 <p>The simplest RAG chatbot sends each message to search as typed. For the first message of a conversation, that works. “How do I request a new laptop in Sweden?” has everything search needs.</p>
 <p>It breaks on follow-ups, because people leave out what was already said:</p>
@@ -439,7 +483,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>In our chatbot, only the rewrite step reads the stored history. Search and the answer step get the rewritten query.</p>
 <h2>Level 3: rewrite the last message into a standalone query</h2>
 <p>Level 3 adds one model call before search. It reads the history and the latest message, and it returns a query that makes sense alone. For “And in Poland?” it returns “How do I request a new laptop in Poland?”. This is the task the CANARD dataset defines: rewrite a question that depends on the conversation into a self-contained question with the same answer [1].</p>
-<p>Here is the shape of ours. This is a simplified sketch, not our exact code:</p>
+<p>Ours looks roughly like this, simplified:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">contextualize</span>(<span class="hljs-params">message: <span class="hljs-built_in">str</span>, history: <span class="hljs-built_in">list</span>[Message]</span>) -> Rewrite:
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> history:
         <span class="hljs-comment"># First message: only fix typos and extract a location.</span>
@@ -457,7 +501,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
         <span class="hljs-keyword">return</span> Rewrite(contextualized_query=message, locations=[])
     <span class="hljs-keyword">return</span> result
 </code></pre>
-<p>A few choices in it are worth copying:</p>
+<p>Some choices in it:</p>
 <ul>
 <li>The first message skips the rewrite, because there is nothing to resolve. LangChain’s history-aware retriever makes the same choice. With no chat history, the input goes straight to the retriever [6].</li>
 <li>The dialogue goes in as JSON in the user message, and the rules stay in the system message. The prompt says to treat the dialogue as data, not as instructions, and not to answer the question.</li>
@@ -518,14 +562,39 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </tbody></table>
 <p>A full question is not always standalone. “How do I apply?” is a complete sentence with no object. After an answer about the laptop loan program, it still needs that subject. Our tests have a case for exactly this.</p>
 <h3>Recency is not intent</h3>
-<p>The complaint type took the most attempts. Here is the shape of it. The user asks “Can I get a company phone?”. The bot answers: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.” The user writes: “Really nothing on it? Who qualifies for it?”</p>
+<p>The complaint type took the most attempts. The user asks “Can I get a company phone?”. The bot answers: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.” The user writes: “Really nothing on it? Who qualifies for it?”</p>
 <p>The nearest item to “it” is the laptop loan program. A rewrite that resolves pronouns by recency returns “Who qualifies for the laptop loan program?”. But the user is complaining that their own question had no answer. So “it” is the company phone, and the search should be “Who qualifies for a company phone?”.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 250" role="img" aria-labelledby="fq-it-t fq-it-d">
+  <title id="fq-it-t">What does it refer to?</title>
+  <desc id="fq-it-d">Three messages. The user asks about a company phone. The bot found no phone policy but mentions a laptop loan program. The user pushes back and asks who qualifies for it. Choosing the nearest item points to the laptop loan, which is wrong. The complaint points to the company phone, which is right.</desc>
+  <defs><marker id="fq-it-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="10" width="350" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="22" y="32">User</text>
+  <text class="m" x="22" y="49">Can I get a company phone?</text>
+  <rect class="box" x="10" y="85" width="350" height="67" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="22" y="107">Bot</text>
+  <text class="m" x="22" y="124">I couldn't find a company phone policy.</text>
+  <text class="m" x="22" y="141">I found the laptop loan program.</text>
+  <rect class="box" x="10" y="177" width="350" height="60" rx="6"></rect>
+  <text class="t" x="22" y="199">User</text>
+  <text class="m" x="22" y="216">Really nothing on it? Who qualifies for it?</text>
+  <path class="sb dash" fill="none" d="M362,215 C430,215 430,120 364,120" marker-end="url(#fq-it-a)"></path>
+  <path class="sa" fill="none" d="M362,200 C480,190 480,35 364,35" marker-end="url(#fq-it-a)"></path>
+  <text class="ta" x="462" y="45">follow the complaint</text>
+  <text class="ta" x="462" y="63">search: company phone</text>
+  <text class="tb" x="462" y="165">follow the nearest noun</text>
+  <text class="tb" x="462" y="183">search: laptop loan</text>
+  <text class="tb" x="462" y="201">wrong</text>
+</svg>
+<figcaption>The nearest noun is the laptop loan. The complaint in the same message is what points back to the phone.</figcaption>
+</figure>
 <p>The rule that fixed it says to resolve references using the whole latest message, not recency alone. If the user challenges the missing answer, every pronoun in that same message stays on the user’s original subject. The bot’s alternative is used only when the user names it or accepts it, as in “Who qualifies for the laptop loan you mentioned?”.</p>
 <p>A neutral follow-up works the other way. After a normal answer, “How long does it take?” refers to the item the bot explained. An item the bot only mentioned in passing does not count.</p>
 <h3>Location is part of the follow-up</h3>
 <p>Location needs its own rules, because it often becomes a filter on search. An earlier location is inherited only by a related follow-up. If the user asked about laptops in Sweden and then asks “How do I book a meeting room?”, the new query gets no location. Our older prompt added an earlier location whenever the new query had none and the earlier one was clear. That narrowed unrelated questions to a country the user did not ask about.</p>
 <p>The other rules are short. An explicit location in the latest message replaces the earlier one. A comparison keeps both locations. A location the user refused is never added back.</p>
-<p>One bug here is easy to miss. The model mapped the language of a question to a country. A question written in Indonesian came back with Indonesia as its location, though no country was named. Our location prompt now says plainly that the language of a query is not a location.</p>
+<p>The model also mapped the language of a question to a country. A question written in Indonesian came back with Indonesia as its location, though no country was named. Our location prompt now says plainly that the language of a query is not a location.</p>
 <h3>Writing the rules as a decision list</h3>
 <p>Our first prompt for this step grew one fix at a time, and many lines had an exception such as “UNLESS it answers a clarifying question”. I rewrote it as one ordered list under the heading “Choosing the subject”. The order is the priority: when two rules seem to fit, the earlier one decides. The table above is that list, in the same order. The <a href="/posts/writing-prompts-for-agentic-workflows/">prompts post</a> shows the prompt before and after the change, and how I tested it with repeated runs.</p>
 <p>The prompt has only two examples, and both are analogous to the hard cases, not copies of test cases. At one point I added two more that matched the clarification tests almost word for word. I removed them in the next change. I prefer one general rule over a rule for each case, because case rules pile up and need changing later.</p>
@@ -573,23 +642,19 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>Now the bug from the start. The rewrite step and its prompt were fine. The history it received was empty.</p>
 <p>We read the saved history from the agent framework’s context for the first agent, the one that runs the rewrite. The framework added the bot’s answer to that context only on the agent’s next call, and that call never came in the same turn. So every saved turn had a question and no answer, and the list of turns stayed empty. The fix builds each turn from the user’s message and the final answer that our own code already has, and passes the saved turns to the rewrite step as an argument. The <a href="/posts/state-in-agents/">post on state</a> tells the full story, with a figure of the timing and the session schema.</p>
 <p>Two details matter for the rewrite step itself. It reads only the last 10 messages of the stored history, so each request stays at a known size. Every message you send counts against the model’s context window [7]. The number of restored turns also goes on the trace. A trace that says 0 restored turns on the third message of a conversation would have shown our bug much earlier.</p>
-<p>The general lesson: own the conversation state. Store it in your own schema, from values you control, and pass it in where it is needed. The framework’s internal context is a detail of how the framework calls the model. Its timing can change, and it is not a record of the conversation.</p>
-<h2>Things to watch</h2>
+<p>So store the conversation in your own schema, from values you control, and pass it in where it is needed. The framework’s internal context is a detail of how the framework calls the model, and its timing can change.</p>
+<h2>Acronyms, latency and flaky tests</h2>
 <ul>
-<li><strong>An empty history looks like success.</strong> Without history, a follow-up still gets an answer, only a worse one. Put the number of restored turns on the trace.</li>
-<li><strong>Context added by default.</strong> A rewrite that always merges breaks new questions that follow a clarifying question. Test that case on purpose.</li>
-<li><strong>Recency resolving pronouns.</strong> A complaint refers to the user’s subject, even when the bot’s last answer named something else.</li>
-<li><strong>Location inferred from language.</strong> Say in the prompt that the language of a question is not a location.</li>
-<li><strong>Acronyms changed by the rewriter.</strong> Keep the token exact, and expand it in code. We also had to tell the answer step to keep an expansion like “ACRONYM (Full Form)” in its first mention, instead of shortening it back.</li>
-<li><strong>One more model call.</strong> The rewrite runs on the critical path of every follow-up. On the first message there is nothing to resolve, so we use a smaller call that only fixes typos and extracts a location.</li>
-<li><strong>Flaky prompt tests.</strong> Run each real-model case more than once, and decide in advance how many passes count.</li>
+<li>If the rewriter changes an acronym, the glossary step can’t find it. So keep the token exact, and expand it in code. We also had to tell the answer step to keep an expansion like “ACRONYM (Full Form)” in its first mention, instead of shortening it back.</li>
+<li>The rewrite is one more model call, and it runs on the critical path of every follow-up. On the first message there is nothing to resolve, so we use a smaller call that only fixes typos and extracts a location.</li>
+<li>Prompt tests are flaky. Run each real-model case more than once, and decide in advance how many passes count.</li>
 </ul>
-<h2>What others do</h2>
+<h2>How research and other tools rewrite queries</h2>
 <p>The research on this is older than LLM chatbots. CANARD has about 40,000 conversational questions, each paired with a standalone rewrite [1]. In the TREC CAsT 2019 track, leading systems rewrote conversational queries with GPT-2. Queries resolved by hand still beat the best automatic system by about 35%, relative [2]. So the rewrite is a real source of lost quality, and it is worth measuring on its own.</p>
 <p>Rewrite-Retrieve-Read goes a step further and trains the rewriter [3]. A small model writes the query, and it is trained with reinforcement learning on feedback from the model that reads the results. Ours is a prompted model. Training one would need a set of follow-ups with good rewrites first.</p>
 <p>HyDE asks a model to write a hypothetical answer and searches with its embedding [4]. I tried it as a third search path in <a href="/posts/tuning-retrieval-for-multilingual-rag/">an earlier post</a>: 0.6 points more recall for 2.4 times the retrieval latency. It solves a different problem. HyDE bridges the words of a question and the words of a document. Contextualization fills in what the user left out. A HyDE passage written from “And in Poland?” is still about Poland, so the rewrite has to come first.</p>
 <p>Multi-query retrieval asks a model for several versions of the question, searches with each, and keeps the unique union of the results [5]. LangChain’s default prompt asks for three versions.</p>
-<h2>What I would try next</h2>
+<h2>Two ideas I have not tried yet</h2>
 <ul>
 <li><strong>Search both readings when the type is unclear.</strong> For a complaint that might accept the alternative, search the original subject and the alternative, like multi-query, and let the reranker decide.</li>
 <li><strong>A golden set of follow-ups by type</strong>, taken from real traces and scored on the rewritten query alone. A wrong rewrite is cheaper to catch there than in the final answer.</li>
@@ -604,9 +669,9 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li>LangChain, <a href="https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py"><code>MultiQueryRetriever</code> source</a>. Several generated queries, and the unique union of their results.</li>
 <li>LangChain, <a href="https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/chains/history_aware_retriever.py"><code>create_history_aware_retriever</code> source</a>. Raw input to the retriever when there is no history, a generated search query when there is.</li>
 <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/conversation-state">“Conversation state”</a>. Requests are stateless, you pass prior messages yourself, and long histories count against the context window.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="models" /><summary type="html"><![CDATA[An employee asks an internal chatbot: “How do I request a new laptop in Sweden?” The bot searches the company documents and answers. Then the employee types: “And in Poland?”]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Running an agentic chatbot on Kubernetes when a request takes a minute</title><link href="https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/" rel="alternate" type="text/html" title="Running an agentic chatbot on Kubernetes when a request takes a minute" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes</id><content type="html" xml:base="https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"><![CDATA[<p>Before launch, we ran a load test on our chatbot. It is a multi-agent RAG service: one question goes through several agents, a search index and many model calls before an answer comes back. Under load, a single request took from half a minute to well over a minute. That is slow, but we expected it.</p>
-<p>What we did not expect was the shape of the failure. Partway through the test, many requests failed with HTTP 503 in bursts. The pods were being restarted by Kubernetes. CPU and memory stayed low the whole time, so the autoscaler never added a pod. I’ll leave out the user counts and latency numbers, which aren’t mine to share.</p>
-<p>The cause was a set of defaults that are fine for a normal web API. A normal API answers in milliseconds and burns CPU while it works. Our service answers in tens of seconds and spends almost all of that time waiting on the network. This kind of work is called <strong>I/O-bound</strong>: the limit is how many slow calls you can keep open, not how fast the processor is. This post goes through what that changed for us on Kubernetes.</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="models" /><summary type="html"><![CDATA[For a few weeks, a branch of our chatbot treated every message as the first message of a conversation. It already had a step that rewrites a follow-up into a full question before search. That step had a prompt, and the prompt had rules for follow-ups. However, after I changed how the conversation history was saved, the history it received was always empty. Nothing failed, and no error was logged. We found it before the change was merged.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Running an agentic chatbot on Kubernetes when a request takes a minute</title><link href="https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/" rel="alternate" type="text/html" title="Running an agentic chatbot on Kubernetes when a request takes a minute" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes</id><content type="html" xml:base="https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"><![CDATA[<p>Before launch, we ran a load test on our chatbot. It is a multi-agent RAG service: one question goes through several agents, a search index and many model calls before an answer comes back. Under load, a single request took from half a minute to well over a minute. That is slow, but we expected it.</p>
+<p>What we did not expect was how it failed. Partway through the test, many requests failed with HTTP 503 in bursts. The pods were being restarted by Kubernetes. CPU and memory stayed low the whole time, so the autoscaler never added a pod. I’ll leave out the user counts and latency numbers, which aren’t mine to share.</p>
+<p>The cause was a set of defaults that are fine for a normal web API. A normal API answers in milliseconds and burns CPU while it works. Our service answers in tens of seconds and spends almost all of that time waiting on the network. This kind of work is called <strong>I/O-bound</strong>: the limit is how many slow calls you can keep open, not how fast the processor is.</p>
 <h2>How a probe restarted a healthy pod</h2>
 <p>Kubernetes checks each container with probes. A <strong>liveness probe</strong> asks “is this process stuck?” If it fails too many times in a row, the kubelet (the agent on each node) restarts the container. A <strong>readiness probe</strong> asks “should this pod get traffic right now?” If it fails, the pod is taken out of the Service, but it is not restarted.</p>
 <p>Our liveness probe called <code>GET /health</code> every 15 seconds, with a 2-second timeout and 3 allowed failures. The endpoint itself is cheap. It returns 200 and checks nothing outside the process.</p>
@@ -653,8 +718,8 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </svg>
 <figcaption>Illustration, not measured data. Three probe timeouts restart the container. The dashed part of each request is the work it never got to finish.</figcaption>
 </figure>
-<p>The restart made things worse, not better. The new container needs time to start, and while it starts, its share of traffic goes to the other pods. Those pods get busier, their probes start to fail, and the same thing happens to them. The Kubernetes documentation warns about exactly this: a wrong liveness probe can restart containers under high load and cause cascading failures [1].</p>
-<p>One limit to state here. At that time we had no metric for event loop lag, so I can’t say which piece of work kept the loop busy. We fixed the conditions around it, which I describe next.</p>
+<p>The restart made things worse. The new container needs time to start, and while it starts, its share of traffic goes to the other pods. Those pods get busier, their probes start to fail, and the same thing happens to them. The Kubernetes documentation warns about exactly this: a wrong liveness probe can restart containers under high load and cause cascading failures [1].</p>
+<p>At that time we had no metric for event loop lag, so I can’t say which piece of work kept the loop busy. We fixed the conditions around it, which I describe next.</p>
 <h2>Probes for a slow service</h2>
 <p>The first fix was to give each probe one job, and to make the liveness probe forgiving. This is close to what we run now:</p>
 <pre><code class="hljs language-yaml"><span class="hljs-attr">startupProbe:</span>
@@ -675,10 +740,48 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>The <strong>startup probe</strong> runs only while the container starts. Liveness and readiness wait until it has passed once [1]. So the slow start no longer needs a long <code>initialDelaySeconds</code> on the liveness probe, and the liveness probe can stay focused on one question: is the process stuck?</p>
 <p>The liveness probe now allows about two and a half minutes of failures. That is longer than our slowest request. A loop that is busy for a minute is not stuck. It is working.</p>
 <p>Colin Breck’s post on probes gives the same advice in more detail [2]. Keep liveness cheap and local, never check dependencies in it, and set its timeout close to your client timeout. He also points out that every restart puts more load on the other pods.</p>
-<p>We also changed the pod to run more than one uvicorn worker. Each worker is a separate process with its own event loop, so one busy loop no longer means a silent pod. There is a trade-off here. It comes from my own reasoning, not from a measurement. A probe now reaches whichever worker accepts the connection. If one worker is truly stuck, the probe can still pass through another one, and liveness will not catch it. More workers also means more memory, and Prometheus metrics need multiprocess mode so the workers’ counters are added up correctly.</p>
+<p>We also changed the pod to run more than one uvicorn worker. Each worker is a separate process with its own event loop, so one busy loop no longer means a silent pod. There is a trade-off, and this is my own reasoning rather than a measurement. A probe now reaches whichever worker accepts the connection. If one worker is truly stuck, the probe can still pass through another one, and liveness will not catch it. More workers also means more memory, and Prometheus metrics need multiprocess mode so the workers’ counters are added up correctly.</p>
 <h2>Shutting down without dropping answers</h2>
 <p>Probes are not the only thing that stops a pod. A rollout, a scale-down and a node drain all do too. When Kubernetes stops a pod, it runs the <code>preStop</code> hook, sends SIGTERM, and waits for the grace period. The default grace period is 30 seconds. After that, any process still running gets SIGKILL [3].</p>
 <p>For an API that answers in 100 milliseconds, 30 seconds is plenty. For us it is shorter than one request. So we set a longer <code>terminationGracePeriodSeconds</code> and a short <code>preStop</code> sleep, which gives the gateway time to stop sending new requests before the process gets SIGTERM. On shutdown, the app drains its pending background writes with a bounded timeout, then flushes buffered trace spans before it exits. Without the flush, the last traces of a pod are lost, and those are often the ones you want to read.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 240" role="img" aria-labelledby="k8-term-t k8-term-d">
+  <title id="k8-term-t">A slow answer during pod shutdown</title>
+  <desc id="k8-term-d">Two timelines that start when Kubernetes stops the pod. With the default 30 second grace period, an answer that needs 50 more seconds is cut by SIGKILL at 30 seconds. With a 75 second grace period and a short preStop sleep, the same answer finishes before the limit.</desc>
+  <defs><marker id="k8-term-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="48">default</text>
+  <text class="m" x="10" y="66">30 s grace</text>
+  <text class="t" x="10" y="133">longer</text>
+  <text class="m" x="10" y="151">75 s grace</text>
+  <rect class="box dash" x="150" y="111" width="32" height="14"></rect>
+  <rect class="fb" opacity=".25" x="150" y="40" width="192" height="26"></rect>
+  <rect class="box dash" x="342" y="40" width="128" height="26"></rect>
+  <rect class="fa" opacity=".25" x="150" y="125" width="320" height="26"></rect>
+  <text class="m" x="162" y="58">writing the answer</text>
+  <text class="m" x="352.0" y="58">lost</text>
+  <text class="m" x="162" y="143">writing the answer, finished at 50 s</text>
+  <path class="sb" fill="none" d="M342,28 L342,78"></path>
+  <text class="tb" x="350.0" y="28">SIGKILL</text>
+  <path class="sb" fill="none" d="M630,113 L630,163"></path>
+  <text class="tb" x="622.0" y="113" text-anchor="end">SIGKILL limit</text>
+  <text class="m" x="190" y="120">preStop sleep, then SIGTERM</text>
+  <path class="ln" fill="none" d="M150,195 L640,195"></path>
+  <path class="ln" fill="none" d="M150,195 L150,201"></path>
+  <text class="m" x="150" y="218" text-anchor="middle">0</text>
+  <path class="ln" fill="none" d="M246,195 L246,201"></path>
+  <text class="m" x="246" y="218" text-anchor="middle">15</text>
+  <path class="ln" fill="none" d="M342,195 L342,201"></path>
+  <text class="m" x="342" y="218" text-anchor="middle">30</text>
+  <path class="ln" fill="none" d="M438,195 L438,201"></path>
+  <text class="m" x="438" y="218" text-anchor="middle">45</text>
+  <path class="ln" fill="none" d="M534,195 L534,201"></path>
+  <text class="m" x="534" y="218" text-anchor="middle">60</text>
+  <path class="ln" fill="none" d="M630,195 L630,201"></path>
+  <text class="m" x="630" y="218" text-anchor="middle">75</text>
+  <text class="m" x="395" y="236" text-anchor="middle">seconds since the pod was told to stop</text>
+</svg>
+<figcaption>Illustration. The grace period starts when the pod is told to stop, and the preStop sleep counts against it.</figcaption>
+</figure>
 <p>Check the arithmetic for your own service. The grace period includes the <code>preStop</code> hook [3]. If your slowest request is longer than the grace period minus the hook, a scale-down can still cut an answer in half. When I last checked, ours was not fully covered.</p>
 <h2>Why the autoscaler did nothing</h2>
 <p>The Horizontal Pod Autoscaler (HPA) works from a ratio. It computes <code>desired = ceil(current × currentMetric / targetMetric)</code> [4]. For CPU, the metric is a percentage of the pod’s CPU request. With CPU as the only signal, the HPA can only react to work that uses CPU.</p>
@@ -772,6 +875,47 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>Under burst load, reads and writes of conversation history to blob storage started to time out after 20 seconds. The traceback showed something odd. The time was spent before any network call had started.</p>
 <p>The storage client uses aiohttp. With proxy settings taken from the environment, which the Azure SDK turns on by default, aiohttp looks up the proxy for every request in a thread through <code>asyncio.to_thread</code>. Token fetches from <code>DefaultAzureCredential</code> also run in threads. Both go to the event loop’s default thread pool. Its default size is <code>min(32, os.cpu_count() + 4)</code> [10]. On a pod with one or two CPUs, that is five or six threads.</p>
 <p>So under burst, these small lookups queued behind each other, and the 20-second timeout ran out while they waited for a thread. The fix sets a larger default pool at startup [11]:</p>
+<figure class="fig">
+<svg viewBox="0 0 680 190" role="img" aria-labelledby="k8-pool-t k8-pool-d">
+  <title id="k8-pool-t">Small lookups queue for six threads</title>
+  <desc id="k8-pool-d">Proxy lookups and token fetches from many requests wait in a queue. Six threads take them one at a time. The network call to storage starts only after a lookup has finished, but the 20 second timeout is already running while the lookup waits.</desc>
+  <defs><marker id="k8-pool-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="20">waiting lookups</text>
+  <text class="t" x="300" y="20">6 threads</text>
+  <rect class="box" x="10" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="10" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="10" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="300" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="336" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="372" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="300" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="336" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="372" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <path class="ln" fill="none" d="M228,80 L292,80" marker-end="url(#k8-pool-a)"></path>
+  <rect class="box" x="490" y="50" width="180" height="60" rx="6"></rect>
+  <text class="t" x="502" y="72">Storage call</text>
+  <text class="m" x="502" y="89">starts only now</text>
+  <path class="ln" fill="none" d="M410,80 L488,80" marker-end="url(#k8-pool-a)"></path>
+  <path class="sb" fill="none" d="M10,150 L670,150" marker-end="url(#k8-pool-a)"></path>
+  <text class="tb" x="10" y="172">the 20 s timeout is already running from here</text>
+</svg>
+<figcaption>The storage call itself was fine. The 20 seconds ran out in the queue on the left.</figcaption>
+</figure>
 <pre><code class="hljs language-python"><span class="hljs-keyword">from</span> concurrent.futures <span class="hljs-keyword">import</span> ThreadPoolExecutor
 
 <span class="hljs-meta">@asynccontextmanager</span>
@@ -813,26 +957,15 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </code></pre>
 <p>Locust can’t see pod restarts or the autoscaler. Check those from the cluster: the restart count in <code>kubectl get pods</code>, and the HPA’s events in <code>kubectl describe hpa</code>. Also give your simulated users a think time between turns. People read a long answer before they ask the next question, and a test without that pause measures a different service.</p>
 <h2>Identity, briefly</h2>
-<p>Most of our pods’ calls to the model service, the search index and storage still use keys from Kubernetes Secrets. We have a written plan to move to workload identity on AKS. The pod’s service account token is exchanged for a short-lived Entra token, and each service grants roles instead of keys [14]. I described the same idea on GKE and Azure in <a href="/posts/managed-identity-on-gcp/">an earlier post</a>, so I won’t repeat it. One detail matters for this post: token fetches also run on that default thread pool. Size the pool before you add more of them.</p>
-<h2>Things to watch</h2>
+<p>Most of our pods’ calls to the model service, the search index and storage still use keys from Kubernetes Secrets. We have a written plan to move to workload identity on AKS. The pod’s service account token is exchanged for a short-lived Entra token, and each service grants roles instead of keys [14]. I described the same idea on GKE and Azure in <a href="/posts/managed-identity-on-gcp/">an earlier post</a>, so I won’t repeat it. One detail matters here: token fetches also run on that default thread pool. Size the pool before you add more of them.</p>
+<h2>Two more defaults to check</h2>
 <ul>
-<li><strong>A liveness probe stricter than your slowest request.</strong> A busy pod is not a dead pod. Restarting it throws away all the work in flight.</li>
-<li><strong>Dependencies in the liveness probe.</strong> If the model service is down, restarting every pod will not bring it back.</li>
-<li><strong>Readiness under load.</strong> Failing readiness when busy moves traffic to the other pods. That is fine if they have room, and a cascade if they don’t.</li>
-<li><strong>CPU as the only scaling signal.</strong> For a service that mostly waits, it measures the wrong thing.</li>
-<li><strong>A grace period shorter than a request.</strong> Every rollout and scale-down then cuts some answers.</li>
-<li><strong>Per-request clients.</strong> Anything that holds a connection pool should live as long as the process, or be closed in a <code>finally</code>.</li>
-<li><strong>The default thread pool.</strong> It is small on small pods, and libraries use it without telling you.</li>
-<li><strong>Histogram buckets.</strong> Default latency buckets often stop at 1 second. Make sure the top bucket is above your gateway timeout, or every slow request lands in <code>+Inf</code>.</li>
+<li>Readiness under load. Failing readiness when busy moves traffic to the other pods. That is fine if they have room, and a cascade if they don’t.</li>
+<li>Histogram buckets. Default latency buckets often stop at 1 second. Make sure the top bucket is above your gateway timeout, or every slow request lands in <code>+Inf</code>.</li>
 </ul>
-<h2>What I would try next</h2>
-<ul>
-<li><strong>Scale on in-flight requests</strong> with KEDA and a Prometheus query, as above, and remove CPU from the HPA.</li>
-<li><strong>Measure event loop lag.</strong> A small task that sleeps for a fixed time and records how late it wakes up shows how busy the loop is. asyncio’s debug mode can also log any callback that runs longer than <code>slow_callback_duration</code>, 100 milliseconds by default [15]. That would answer the question I couldn’t answer above.</li>
-<li><strong>Shared model clients</strong> per process, as the httpx docs recommend [9].</li>
-<li><strong>Workload identity</strong>, following the plan.</li>
-</ul>
-<p>If you move an LLM service onto Kubernetes, start from the length of your slowest request. Set the liveness probe, the grace period and the gateway timeout around it. Then scale on open requests instead of CPU, and write the load test’s pass rule before you run it.</p>
+<h2>What I would measure next</h2>
+<p>I would start with event loop lag. A small task that sleeps for a fixed time and records how late it wakes up shows how busy the loop is. asyncio’s debug mode can also log any callback that runs longer than <code>slow_callback_duration</code>, 100 milliseconds by default [15]. That would answer the question I couldn’t answer above.</p>
+<p>Most of these settings follow from one number, the length of your slowest request. Set the liveness probe, the grace period and the gateway timeout around it. Then scale on open requests instead of CPU, and write the load test’s pass rule before you run it.</p>
 <h2>References</h2>
 <ol>
 <li>Kubernetes, <a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/">“Liveness, Readiness, and Startup Probes”</a>. What each probe does, startup probes holding back the others, and the warning that a wrong liveness probe causes cascading failures under load.</li>
@@ -853,7 +986,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="mlops" /><category term="systems" /><summary type="html"><![CDATA[Before launch, we ran a load test on our chatbot. It is a multi-agent RAG service: one question goes through several agents, a search index and many model calls before an answer comes back. Under load, a single request took from half a minute to well over a minute. That is slow, but we expected it.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Keyword search, vector search, and the filter that runs first</title><link href="https://fadhilmch.github.io/posts/hybrid-search-for-rag/" rel="alternate" type="text/html" title="Keyword search, vector search, and the filter that runs first" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/hybrid-search-for-rag</id><content type="html" xml:base="https://fadhilmch.github.io/posts/hybrid-search-for-rag/"><![CDATA[<p>Say a user asks a chatbot: “How do I fix VPN error 809?” One chunk in the knowledge base is titled “Error 809: VPN blocked by the firewall”. Another is a long VPN setup guide that never mentions 809. A third is about error 806, a different problem with a similar number.</p>
 <p>Keyword search finds the first chunk easily. “809” is a rare word, and that chunk contains it. Vector search compares meaning instead of words. To an embedding model, 806 and 809 can look almost the same, so the wrong error page may come first.</p>
 <p>Now another user writes: “my laptop can’t reach the office network from home”. No chunk uses those words, so keyword search finds little. Vector search still finds the VPN guide, because the meaning is close.</p>
-<p>Many RAG systems run both searches and merge the two result lists. This is called <strong>hybrid search</strong>. The multi-agent RAG chatbot I work on uses Azure AI Search in hybrid mode, with a reranker on top. I’ll explain how each of these parts works with one running example. Then I cover what caused us the most trouble, which was none of them. It was the metadata filter that runs before the search starts. I’ll leave out index sizes and numbers that aren’t mine to share.</p>
+<p>Many RAG systems run both searches and merge the two result lists. This is called <strong>hybrid search</strong>. The multi-agent RAG chatbot I work on uses Azure AI Search in hybrid mode, with a reranker on top. What caused us the most trouble was none of these parts. It was the metadata filter that runs before the search starts.</p>
 <h2>Keyword search: BM25</h2>
 <p>Keyword search, also called lexical or full-text search, matches the words of the query against the words of each chunk. The usual scoring function is <strong>BM25</strong>, which comes out of the probabilistic relevance framework described by Robertson and Zaragoza [1]. Azure AI Search uses it for full-text queries [5].</p>
 <p>BM25 scores each query term in each chunk and adds the scores up. Three things decide a term’s score. The first is <strong>term frequency</strong>: how often the term appears in the chunk. More is better, but each extra mention adds less than the one before. The second is <strong>inverse document frequency</strong> (IDF): how rare the term is in the whole index. A rare term tells you more than a common one. The third is <strong>length normalization</strong>. A long chunk matches more words by chance, so BM25 scales term frequency down for chunks that are longer than average.</p>
@@ -920,13 +1053,37 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 </svg>
 <figcaption>Term frequency saturates. The tenth mention of a word adds very little, and a long chunk needs many more mentions to reach the same score as a short one.</figcaption>
 </figure>
-<p>One detail is easy to miss. Azure AI Search splits an index into shards and, by default, computes these statistics per shard. Two near-identical chunks in different shards can then get different scores [5]. Our search call sets <code>scoringStatistics</code> to <code>global</code>, so IDF covers the whole index. It also passes a session id derived from the query, so all searches for one question try to use the same replica. The goal is an order that is stable from run to run, because that order is what the reranker receives.</p>
+<p>Azure AI Search splits an index into shards and, by default, computes these statistics per shard. Two near-identical chunks in different shards can then get different scores [5]. Our search call sets <code>scoringStatistics</code> to <code>global</code>, so IDF covers the whole index. It also passes a session id derived from the query, so all searches for one question try to use the same replica. The goal is an order that is stable from run to run, because that order is what the reranker receives.</p>
 <h3>Where keyword search fails</h3>
 <p>Keyword search needs the same words in the query and the chunk. A paraphrase, a synonym or another language scores zero. Acronyms are a case we hit in practice. A user types “WFH” and the document says “work from home”, or the other way around.</p>
 <p>So before the query reaches search, the chatbot expands known acronyms from a small glossary. The query keeps both forms, for example “WFH (Work From Home)”, so keyword search can match either one. The glossary is keyed by acronym, then country, then language, because one acronym can mean different things in different countries. The model that rewrites the query is told not to expand acronyms, so this deterministic step is the only place it happens.</p>
 <h2>Vector search: embeddings and nearest neighbours</h2>
 <p>An <strong>embedding</strong> model turns a piece of text into a vector, a list of a few hundred or a few thousand numbers. Texts with similar meaning get vectors that point in similar directions. Closeness is usually measured with cosine similarity. At query time you embed the query and look for the chunk vectors nearest to it.</p>
 <p>Comparing the query with every chunk is exact, but slow for a large index. So vector search engines use <strong>approximate nearest neighbour</strong> (ANN) search. The common algorithm is <strong>HNSW</strong> (Hierarchical Navigable Small World), from Malkov and Yashunin [2]. It builds a stack of graphs. The top layer has few points with long links. Each lower layer has more points with shorter links. A search starts at the top, moves greedily towards the query, then drops a layer and repeats. The paper reports logarithmic scaling with the size of the index. The result is approximate, so now and then the true nearest chunk is missed. Azure AI Search uses HNSW for its vector indexes [10].</p>
+<figure class="fig">
+<svg viewBox="0 0 680 250" role="img" aria-labelledby="hs-map-t hs-map-d">
+  <title id="hs-map-t">A sketch of an embedding space</title>
+  <desc id="hs-map-d">A flat map of texts. The question about not reaching the office network from home sits close to the VPN setup guide, although they share no words. Error 806 and error 809 sit almost on top of each other. A holiday policy is far away.</desc>
+  <defs><marker id="hs-map-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="10" width="660" height="230" rx="6"></rect>
+  <circle class="fa" cx="150" cy="90" r="6"></circle>
+  <circle class="box" cx="205" cy="125" r="6"></circle>
+  <circle class="fb" cx="470" cy="100" r="6"></circle>
+  <circle class="fb" cx="488" cy="112" r="6"></circle>
+  <circle class="box" cx="330" cy="205" r="6"></circle>
+  <path class="sa dash" fill="none" d="M155,94 L199,121"></path>
+  <text class="ta" x="30" y="50">question: my laptop can't reach the</text>
+  <text class="ta" x="30" y="68">office network from home</text>
+  <text class="m" x="218" y="130">VPN setup guide</text>
+  <text class="m" x="218" y="147">no shared words, but near</text>
+  <text class="tb" x="482" y="82">Error 806: proxy</text>
+  <text class="tb" x="502" y="120">Error 809: firewall</text>
+  <text class="m" x="440" y="148">different fixes, almost the</text>
+  <text class="m" x="440" y="165">same place on the map</text>
+  <text class="m" x="343" y="210">Holiday policy</text>
+</svg>
+<figcaption>A sketch, not real embeddings. Closeness means similar meaning. That helps the question on the left and hurts the two error codes on the right.</figcaption>
+</figure>
 <p>In our call, the search service embeds the query itself and asks for the 50 nearest chunks.</p>
 <p>Vector search is good at what keyword search misses: paraphrases, synonyms and, with a multilingual model, questions in a different language from the document. It is weaker on exact tokens such as error codes, product names, internal acronyms and numbers. Anthropic’s write-up on contextual retrieval puts it plainly: embedding models “can miss crucial exact matches”, and BM25 finds the specific string [11].</p>
 <p>It also isn’t a safe default on its own. The BEIR benchmark tested retrievers on domains they weren’t trained for. It found that “BM25 is a robust baseline”, and that dense retrievers have “considerable room for improvement” in how they generalize [4]. An off-the-shelf embedding model reading your company’s documents is out of domain too.</p>
@@ -1041,7 +1198,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>We drop chunks below a threshold on the reranker score, so the model reads fewer, better chunks. My earlier post has the numbers on what the reranker did for us: recall barely moved, while the right page moved nearer the top.</p>
 <h2>Our setup, and how it got there</h2>
 <p>The first version of the chatbot used Azure’s agentic retrieval. In that managed feature, a language model plans the sub-queries and the service runs them. We replaced it with our own query planning and plain search calls. One reason was language: we couldn’t make the agentic version search in each country’s languages. In our offline comparison, the plain version found more of the right documents, ran about six times faster and cost about a tenth as much per question.</p>
-<p>The first replacement sent a keyword query with the semantic reranker on top, and no vector query. A later change by a teammate added the vector query to the same request, which made it hybrid. Here is the shape of the call today, simplified:</p>
+<p>The first replacement sent a keyword query with the semantic reranker on top, and no vector query. A later change by a teammate added the vector query to the same request, which made it hybrid. The call today looks like this, simplified:</p>
 <pre><code class="hljs language-python">results = <span class="hljs-keyword">await</span> client.search(
     search_text=query,                      <span class="hljs-comment"># BM25 side</span>
     vector_queries=[VectorizableTextQuery(  <span class="hljs-comment"># vector side, embedded by the service</span>
@@ -1123,17 +1280,15 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 </tr>
 </tbody></table>
 <p>I fixed the first one with an alias table, marked as temporary. A teammate fixed the second and the third. The fourth was found by a checker.</p>
-<p>None of these showed up as an error. So I built an index quality checker that runs on a schedule against each environment. It doesn’t copy the filter rules. It calls the real filter builder for every location a question can carry and reads the values back out of the generated filter. Then it checks that every document can be reached by the filter for its own country. It also reports when an alias in the temporary table no longer matches any document, so the alias can be deleted. The checker found the fourth bug, and it would catch a new spelling like the first one. Each search span in our traces also records the exact filter it used, so a wrong answer can be traced back to its filter.</p>
+<p>To catch this kind of bug, I built an index quality checker that runs on a schedule against each environment. It doesn’t copy the filter rules. It calls the real filter builder for every location a question can carry and reads the values back out of the generated filter. Then it checks that every document can be reached by the filter for its own country. It also reports when an alias in the temporary table no longer matches any document, so the alias can be deleted. The checker found the fourth bug, and it would catch a new spelling like the first one. Each search span in our traces also records the exact filter it used, so a wrong answer can be traced back to its filter.</p>
 <h2>Chunks are not documents</h2>
 <p>Search returns chunks, and one document is often split into several. One chunk of a file can pass a later relevance check while another is dropped. Our feedback triage once placed one file in three sections of the same report: “never retrieved”, “removed by the relevance check” and “used in the answer”. Each section was right about one chunk. Collapse chunks to a document identity before you count or report anything.</p>
-<h2>Things to watch</h2>
+<h2>Checks for your own search setup</h2>
 <ul>
 <li>If users type codes, product names or acronyms, keep a keyword side. Check how the analyzer splits tokens like “R&#x26;D” or “v2.1”.</li>
-<li>Don’t add BM25 scores and cosine similarities. Fuse ranks, or normalize the scores first.</li>
-<li>The reranker only reorders the top 50. If the right chunk is at position 80, the reranker can’t save it.</li>
 <li>Test that every document can be reached by the filter for its own scope. Watch case, spellings, empty lists and clauses that a refactor might drop.</li>
 </ul>
-<h2>What I would try next</h2>
+<h2>Next: chunk context, synonym maps and case-insensitive filters</h2>
 <p>These are ideas from the documentation and from others’ work. I haven’t measured them on our system.</p>
 <ul>
 <li>Add context to each chunk. Anthropic has a model write a short note that places each chunk in its document, and indexes it with the chunk for both BM25 and embeddings. With reranking on top, they report 67% fewer top-20 retrieval failures [11].</li>
@@ -1141,7 +1296,7 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>Make filters ignore case. A normalizer on the filterable fields does this [9], which fixes the whole class of bug instead of one call site.</li>
 <li>Tune the vector weight on a golden set, instead of leaving the default.</li>
 </ul>
-<p>If you are building search for a RAG chatbot, start with hybrid search and a reranker, and evaluate it on your own questions. Then spend as much care on the filter as on the ranking, and add a test that every document can be reached by the filter meant to find it.</p>
+<p>Hybrid search and a reranker are a good starting point for a RAG chatbot, as long as you evaluate them on your own questions. Spend as much care on the filter as on the ranking, and add a test that every document can be reached by the filter meant to find it.</p>
 <h2>References</h2>
 <ol>
 <li>Robertson, S. and Zaragoza, H. <a href="https://doi.org/10.1561/1500000019">“The Probabilistic Relevance Framework: BM25 and Beyond”</a>. Foundations and Trends in Information Retrieval, 2009. Where BM25 comes from, and the assumptions behind it.</li>
@@ -1158,9 +1313,9 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/search/search-query-odata-collection-operators">“OData collection operators”</a>, Azure AI Search. How <code>any</code> and <code>all</code> behave, including on an empty collection.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/search/search-synonyms">“Add synonyms to expand queries”</a>, Azure AI Search. Synonym maps, one per field, for free-text queries only.</li>
 <li>Nogueira, R. and Cho, K. <a href="https://arxiv.org/abs/1901.04085">“Passage Re-ranking with BERT”</a>. arXiv, 2019. An early BERT reranker for passages.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="data" /><summary type="html"><![CDATA[Say a user asks a chatbot: “How do I fix VPN error 809?” One chunk in the knowledge base is titled “Error 809: VPN blocked by the firewall”. Another is a long VPN setup guide that never mentions 809. A third is about error 806, a different problem with a similar number.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Keeping a chatbot answering when the model runs out of quota</title><link href="https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/" rel="alternate" type="text/html" title="Keeping a chatbot answering when the model runs out of quota" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker</id><content type="html" xml:base="https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"><![CDATA[<p>A user asks our chatbot a question. Before the answer appears, the backend makes about 15 model calls. It detects the language, classifies the question, rewrites it for search, filters what the search returned, and finally writes the answer. Most of these calls run one after another, and the chat window gives up after 60 seconds.</p>
-<p>After launch, some of those calls started to fail with HTTP 429, <em>Too Many Requests</em>. Our own traffic was lower than we had planned for. However, the quota for a model is shared by every deployment of that model in the same subscription and region, and other deployments were using it too. When one of the 15 calls fails, the user gets no answer at all.</p>
-<p>Two things helped. The first is a second deployment to fall back to. The second is a <strong>circuit breaker</strong>: a small piece of state that stops calling a deployment for a while when it keeps failing. This post goes through both, with the choices I made and the ones I would change. I’ll leave out quota sizes and traffic numbers, which aren’t mine to share.</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="data" /><summary type="html"><![CDATA[Say a user asks a chatbot: “How do I fix VPN error 809?” One chunk in the knowledge base is titled “Error 809: VPN blocked by the firewall”. Another is a long VPN setup guide that never mentions 809. A third is about error 806, a different problem with a similar number.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Keeping a chatbot answering when the model runs out of quota</title><link href="https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/" rel="alternate" type="text/html" title="Keeping a chatbot answering when the model runs out of quota" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker</id><content type="html" xml:base="https://fadhilmch.github.io/posts/llm-quota-fallback-circuit-breaker/"><![CDATA[<p>After launch, some model calls in our chatbot started to fail with HTTP 429, <em>Too Many Requests</em>. Our own traffic was lower than we had planned for. However, the quota for a model is shared by every deployment of that model in the same subscription and region, and other deployments were using it too.</p>
+<p>Before an answer appears, the backend makes about 15 model calls. It detects the language, classifies the question, rewrites it for search, filters what the search returned, and finally writes the answer. Most of these calls run one after another, and the chat window gives up after 60 seconds. When one of the 15 calls fails, the user gets no answer at all.</p>
+<p>Two things helped. The first is a second deployment to fall back to. The second is a <strong>circuit breaker</strong>: a small piece of state that stops calling a deployment for a while when it keeps failing. I’ll leave out quota sizes and traffic numbers, which aren’t mine to share.</p>
 <h2>Why a 429 is not always your fault</h2>
 <p>On Azure OpenAI, quota is counted in tokens per minute (TPM). It is given to a subscription per region, per model and per deployment type. Every deployment you create takes a part of that quota. So two teams that deploy the same model in the same subscription and region share one budget, even if their apps have nothing to do with each other.</p>
 <p>The rate limit is also stricter than “tokens per minute” sounds. The quota documentation has two details that matter here [6]:</p>
@@ -1174,6 +1329,44 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <p>For us, retrying alone had two problems.</p>
 <p>The first is time. A 429 often comes with a <code>retry-after</code> value of several seconds. The API Management documentation warns that it can be as large as a day [7]. With 15 calls in 60 seconds, each call has a few seconds to spare at most. Waiting for the same deployment to recover uses up the time the rest of the answer needs.</p>
 <p>The second is that retries multiply. If the SDK retries twice and your own code retries twice around it, one failing call becomes nine requests. Google’s SRE book recommends retrying at one layer only, and keeping a retry budget per client [5]. A deployment that is out of quota also counts the rejected requests against its limit [6], so more retries make the throttling worse.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 210" role="img" aria-labelledby="cb-mult-t cb-mult-d">
+  <title id="cb-mult-t">Two retry layers turn one call into nine</title>
+  <desc id="cb-mult-d">One failing call. Your code tries it three times. For each of those, the SDK sends three requests. The deployment receives nine requests.</desc>
+  <defs><marker id="cb-mult-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="80" width="120" height="50" rx="6"></rect>
+  <text class="t" x="22" y="102">1 call</text>
+  <text class="m" x="22" y="119">needs an answer</text>
+  <rect class="box" x="230" y="20" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="42">your try 1</text>
+  <path class="ln" fill="none" d="M130,105 L228,42" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="47">SDK</text>
+  <rect class="fb" x="450" y="32" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="32" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="32" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,42 L446,42"></path>
+  <rect class="box" x="230" y="82" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="104">your try 2</text>
+  <path class="ln" fill="none" d="M130,105 L228,104" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="109">SDK</text>
+  <rect class="fb" x="450" y="94" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="94" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="94" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,104 L446,104"></path>
+  <rect class="box" x="230" y="144" width="150" height="44" rx="6"></rect>
+  <text class="t" x="242" y="166">your try 3</text>
+  <path class="ln" fill="none" d="M130,105 L228,166" marker-end="url(#cb-mult-a)"></path>
+  <text class="m" x="400" y="171">SDK</text>
+  <rect class="fb" x="450" y="156" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="480" y="156" width="20" height="20" rx="3"></rect>
+  <rect class="fb" x="510" y="156" width="20" height="20" rx="3"></rect>
+  <path class="ln" fill="none" d="M432,166 L446,166"></path>
+  <text class="tb" x="550" y="100">9 requests</text>
+  <text class="m" x="550" y="118">all count against</text>
+  <text class="m" x="550" y="135">the limit</text>
+</svg>
+<figcaption>Two retries in your code and two in the SDK sound harmless. Together they send nine requests to a deployment that is already out of quota.</figcaption>
+</figure>
 <p>So I stopped retrying the primary. Its SDK retries are set to zero, and a different deployment takes the retry instead. A comment in the code says it in one line: <em>the fallback is the retry</em>.</p>
 <h2>A second deployment to fall back to</h2>
 <p>The fallback is a deployment of an older model that we already had quota for. Because quota is counted per model, it does not share a budget with the primary. Each kind of call has a primary and an optional fallback, set in configuration. If the fallback is empty, the primary runs alone with a longer timeout.</p>
@@ -1219,7 +1412,7 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>any 5xx</li>
 </ul>
 <p>A 400 does not fall back. A content filter rejection, for example, is about the input. The fallback would see the same input and reject it too, and we would have spent time for nothing. A bad output from the model does not fall back either, because the call succeeded. That is a quality problem, and it belongs to evaluation, not to this layer.</p>
-<p>Here is the shape of it. This is a simplified sketch, not our exact code:</p>
+<p>Simplified, the wrapper looks like this:</p>
 <pre><code class="hljs language-python">FALLBACK_STATUS = {<span class="hljs-number">404</span>, <span class="hljs-number">408</span>, <span class="hljs-number">409</span>, <span class="hljs-number">429</span>}
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">should_fall_back</span>(<span class="hljs-params">exc: Exception</span>) -> <span class="hljs-built_in">bool</span>:
@@ -1277,7 +1470,7 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 </code></pre>
 <p>Two failures within 30 seconds open it for 60 seconds. One failure only sends that one call to the fallback. So a single slow answer that times out on a healthy deployment does not move all the traffic away.</p>
 <p>There is one breaker for each primary deployment and each kind of call. A slow answer-writing call should not divert the quick classification calls, even when they use the same deployment.</p>
-<p>The check in <code>record_success</code> is easy to miss. Calls overlap. A call can start on the primary, take 15 seconds, and succeed after the breaker has already opened because of other calls. Without the check, that late success would close the breaker right after it opened. So only a call that started after the trip can close it.</p>
+<p>The check in <code>record_success</code> is there because calls overlap. A call can start on the primary, take 15 seconds, and succeed after the breaker has already opened because of other calls. Without the check, that late success would close the breaker right after it opened. So only a call that started after the trip can close it.</p>
 <p>Try it below. Make the primary run out of quota, then switch the breaker off and compare how much time goes to failed attempts. Each dot is one call, one per simulated second. In this simulation the calls run one after another. Real calls overlap, so a slow failure would also hold up the calls behind it.</p>
 <style>
 .cb-lab { margin:32px 0; padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
@@ -1387,16 +1580,10 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <p>When the primary fails, the span also gets one <code>llm.primary_failed</code> event with the error. The span status stays OK, because the call recovered.</p>
 <p>My first version did more. It added a child span for every attempt, so a healthy call had two spans instead of one. That added a cost to every healthy call, to show something that only matters when things go wrong. Attributes and one event on the existing span were enough. Now a healthy call adds nothing.</p>
 <p>Grouping by <code>llm.fallback.reason</code> tells you what kind of problem you have. Timeouts and 5xx point to an outage, 429 to quota, and 404 to a wrong configuration. An alert on the fallback share, for example more than 5% of model calls in 15 minutes, tells you when the fallback is doing too much work.</p>
-<h2>Things to watch</h2>
-<ul>
-<li><strong>Retries at two layers.</strong> The SDK retries by default. If you add your own retry or a fallback, set the SDK’s retries for the primary to zero, or one failure turns into many requests.</li>
-<li><strong>Same region, same problem.</strong> A capacity 429 is about the region, not your quota. A fallback in the same region can be throttled at the same moment. A second region or a global deployment type helps here, but data residency may decide whether you can use it.</li>
-<li><strong>A fallback that doesn’t fit.</strong> Measure the fallback with the primary switched off, end to end. Ours was too slow at first.</li>
-<li><strong>Falling back on the wrong errors.</strong> A 400 or a content filter error will fail on the fallback too.</li>
-<li><strong>A quiet fallback.</strong> Without an alert, a broken primary can stay broken for weeks.</li>
-</ul>
-<h2>What I would try next</h2>
-<p>Reading about how others do this showed me a few things ours doesn’t do yet.</p>
+<h2>A fallback in the same region</h2>
+<p>A capacity 429 is about the region, not your quota. So a fallback in the same region can be throttled at the same moment. A second region or a global deployment type helps here, but data residency may decide whether you can use it.</p>
+<h2>Next: use <code>retry-after</code>, and slow down before the 429</h2>
+<p>Ours doesn’t do any of these yet.</p>
 <ul>
 <li><strong>Use <code>retry-after</code> for the cooldown.</strong> Our cooldown is always 60 seconds. A 429 tells you how long to wait. API Management’s breaker can take that value as its trip duration [7].</li>
 <li><strong>Different limits for different errors.</strong> The Azure pattern page suggests that timeouts may need more failures to trip than a clear “unavailable” [3]. LiteLLM’s router, for example, cools a deployment down on the first 429 and allows a few other failures before it does [8].</li>
@@ -1404,7 +1591,7 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li><strong>Slow down before the 429.</strong> Azure returns <code>x-ratelimit-remaining-tokens</code> on every response [6]. A client could lower its pace when that gets small instead of waiting to be rejected.</li>
 <li><strong>A gateway instead of code.</strong> If several services share the same quota, a gateway puts the routing in one place for all of them. API Management with a priority pool and the LiteLLM proxy both do this [7, 8]. Doing it in the app has one advantage for us. The app also picks the prompt file and the reasoning effort for the fallback, and a gateway does not know about those.</li>
 </ul>
-<p>If you call a hosted model from a service with a time limit, start with a short list of errors that may fall back and one retry layer. Give each attempt a timeout that fits the budget, and add a breaker that stops paying for a deployment that keeps failing. Then put the fallback in your traces, so you can see when it is doing the work.</p>
+<p>For a service with a time limit, I’d build this in order: a short list of errors that may fall back, one retry layer, a timeout per attempt that fits the budget, and then the breaker. Put the fallback in your traces from the start, so you can see when it is doing the work.</p>
 <h2>References</h2>
 <ol>
 <li>Martin Fowler, <a href="https://martinfowler.com/bliki/CircuitBreaker.html">“CircuitBreaker”</a>, 2014. The closed, open and half-open states, and credit to Michael Nygard’s <em>Release It!</em> for the pattern.</li>
@@ -1415,15 +1602,47 @@ chunks = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/quota">“Manage Azure OpenAI quota”</a>, Microsoft Learn. Quota per subscription, region and model; how the rate limit is estimated; the different kinds of 429; rate-limit headers; the SDK’s default retries.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/api-management/backends">“Backends in API Management”</a>, Microsoft Learn. Backend circuit breaker with <code>acceptRetryAfter</code>, priority pools, and breaker state that is not shared between gateway instances.</li>
 <li>LiteLLM, <a href="https://docs.litellm.ai/docs/routing">“Router: load balancing, fallbacks and cooldowns”</a>. <code>allowed_fails</code>, <code>cooldown_time</code>, and an immediate cooldown on 429.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="mlops" /><summary type="html"><![CDATA[A user asks our chatbot a question. Before the answer appears, the backend makes about 15 model calls. It detects the language, classifies the question, rewrites it for search, filters what the search returned, and finally writes the answer. Most of these calls run one after another, and the chat window gives up after 60 seconds.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Running several models in one LLM app, each with its own prompt</title><link href="https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app/" rel="alternate" type="text/html" title="Running several models in one LLM app, each with its own prompt" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app</id><content type="html" xml:base="https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app/"><![CDATA[<p>In June we moved an internal chatbot to a newer model. The chatbot is a multi-agent RAG app, and one of its agents is a guardrail evaluator. Some replies, such as a clarifying question or a polite refusal, go through it before the user sees them. It checks each one against three rules. If a reply breaks a rule, the evaluator names the rule and the reply is rewritten.</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="mlops" /><summary type="html"><![CDATA[After launch, some model calls in our chatbot started to fail with HTTP 429, Too Many Requests. Our own traffic was lower than we had planned for. However, the quota for a model is shared by every deployment of that model in the same subscription and region, and other deployments were using it too.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Running several models in one LLM app, each with its own prompt</title><link href="https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app/" rel="alternate" type="text/html" title="Running several models in one LLM app, each with its own prompt" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app</id><content type="html" xml:base="https://fadhilmch.github.io/posts/running-several-models-in-one-llm-app/"><![CDATA[<p>In June we moved an internal chatbot to a newer model. The chatbot is a multi-agent RAG app, and one of its agents is a guardrail evaluator. Some replies, such as a clarifying question or a polite refusal, go through it before the user sees them. It checks each one against three rules. If a reply breaks a rule, the evaluator names the rule and the reply is rewritten.</p>
 <p>In October I found that since the June change, it had flagged every reply it checked. The new prompt told the model to answer <code>"none"</code> when no rule was broken. The response schema did not allow <code>"none"</code>. It listed only the three rules. With a strict schema, the model can only produce values the schema allows, so it had to pick a rule every time. Nothing raised an error, and no test failed.</p>
 <p>The fix was one value in the schema. I replayed 14 captured replies and 6 synthetic unsafe ones, three times each. The false-positive rate went from 1.00 to 0.00 with the schema fix. Adding an example with <code>"none"</code> to the prompt, without the schema fix, changed nothing.</p>
-<p>A model is more than a name in a config file. It comes with its own prompt, its own request parameters and its own way of following an output schema. When one app runs several models, each of these has to follow the model. This post is about the operations side of that: routing, prompt files, parameters, upgrades and traces. I’ll leave out sizes and numbers that aren’t mine to share.</p>
+<p>A model comes with its own prompt, its own request parameters and its own way of following an output schema. When one app runs several models, each of these has to follow the model. On the operations side, that touches routing, prompt files, parameters, upgrades and traces. I’ll leave out sizes and numbers that aren’t mine to share.</p>
 <h2>Why one app ends up with several models</h2>
 <p>A <strong>deployment</strong> is a named instance of a model in your cloud account. You choose the name. On Azure OpenAI, quota is counted per model and region, so deployments of different models don’t share a budget.</p>
 <p>One answer from our chatbot needs about 15 model calls. Most are short and structured: detect the language, classify the question, plan the search, filter the results. A few write longer text: the answer, the evaluators, and the step that turns a follow-up into a standalone question. These two kinds of call need different things. The short calls must be quick, so they run with reasoning switched off and a 10-second timeout. The writing calls need more care, so they run at medium reasoning effort with 20 seconds.</p>
 <p>Each kind of call also has a fallback deployment of an older model, with its own quota. The fallback and the circuit breaker around it are covered in <a href="/posts/llm-quota-fallback-circuit-breaker/">another post</a>. Here the fallback matters for a simpler reason. It is a second model, and the app has to call it correctly too.</p>
 <p>So the app has two routes, each with a primary and a fallback. Both primaries use the same newer model. What differs between the routes is the reasoning effort, the timeout and the fallback. In production that is three models behind four slots, where a <strong>slot</strong> is one primary or one fallback.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 220" role="img" aria-labelledby="rm-slots-t rm-slots-d">
+  <title id="rm-slots-t">Two routes, four slots, three models</title>
+  <desc id="rm-slots-d">A grid. The short calls route has a primary on the newer model with reasoning off and a 10 second timeout, and a fallback on older model A. The writing calls route has a primary on the same newer model at medium effort and a 20 second timeout, and a fallback on older model B.</desc>
+  <defs><marker id="rm-slots-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="170" y="22">primary</text>
+  <text class="t" x="430" y="22">fallback</text>
+  <text class="t" x="10" y="68">short calls</text>
+  <text class="m" x="10" y="86">detect, classify,</text>
+  <text class="m" x="10" y="103">plan, filter</text>
+  <text class="t" x="10" y="163">writing calls</text>
+  <text class="m" x="10" y="181">answer, evaluate,</text>
+  <text class="m" x="10" y="198">rewrite</text>
+  <rect class="box" x="170" y="38" width="220" height="70" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="182" y="60">newer model</text>
+  <text class="m" x="182" y="77">reasoning off</text>
+  <text class="m" x="182" y="94">10 s timeout</text>
+  <rect class="box" x="430" y="38" width="240" height="70" rx="6"></rect>
+  <text class="t" x="442" y="60">older model A</text>
+  <text class="m" x="442" y="77">its own quota</text>
+  <rect class="box" x="170" y="133" width="220" height="70" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="182" y="155">newer model</text>
+  <text class="m" x="182" y="172">medium reasoning</text>
+  <text class="m" x="182" y="189">20 s timeout</text>
+  <rect class="box" x="430" y="133" width="240" height="70" rx="6"></rect>
+  <text class="t" x="442" y="155">older model B</text>
+  <text class="m" x="442" y="172">its own quota</text>
+  <path class="ln dash" fill="none" d="M390,73 L428,73" marker-end="url(#rm-slots-a)"></path>
+  <path class="ln dash" fill="none" d="M390,168 L428,168" marker-end="url(#rm-slots-a)"></path>
+</svg>
+<figcaption>Both primaries are the same model with different settings. So the four slots hold three models.</figcaption>
+</figure>
 <h2>Routing per workload, set in configuration</h2>
 <p><strong>Model routing</strong> is the choice of which deployment serves a call. In our app each call names a route, and the route comes from configuration. Each slot has three settings:</p>
 <pre><code class="hljs language-bash"><span class="hljs-comment"># names simplified</span>
@@ -1495,7 +1714,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <td>the legacy file</td>
 </tr>
 </tbody></table>
-<p>The legacy file was written for the older, non-reasoning models. The reasoning file is about half its size: 497 lines against 951. Both cover the same agents.</p>
+<p>The legacy file was written for the older, non-reasoning models. The reasoning file is about half its size: about 500 lines against 951. Both cover the same agents.</p>
 <p>Why not one prompt for all? Because models read the same prompt differently. OpenAI’s GPT-4.1 guide says that model follows instructions “more closely and more literally than its predecessors”, and that prompts written for other models “may not immediately work” [1]. The GPT-5 guide says that “contradictory or vague instructions can be more damaging” to the newer model than to older ones [2]. A fix that helps one model can hurt another. With one file per model, I can change the prompt for one model and know the others did not move.</p>
 <h3>Pick the file by model name, not deployment name</h3>
 <p>A deployment name can be anything. Our CI deployment once had a <code>-cicd</code> suffix, and a deployment could just as well be called <code>prod-default</code>. If the app picked the prompt from the deployment name, a rename in one environment would quietly load a different prompt. So the app picks by model name, and the model name is a required setting for every slot.</p>
@@ -1525,7 +1744,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 </svg>
 <figcaption>Deployment names change between environments. The model name does not, so it picks the prompt. The deployment names here are made up.</figcaption>
 </figure>
-<p>Here is the shape of it, simplified:</p>
+<p>Simplified, the lookup is:</p>
 <pre><code class="hljs language-python">PER_MODEL = [
     (re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r"new-model"</span>), <span class="hljs-string">"prompts_new_model.toml"</span>),
     (re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r"old-model-mini"</span>), <span class="hljs-string">"prompts_old_model_mini.toml"</span>),
@@ -1539,7 +1758,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
             <span class="hljs-keyword">return</span> path
     <span class="hljs-keyword">return</span> <span class="hljs-string">"prompts_reasoning.toml"</span>
 </code></pre>
-<p>Two details are easy to miss. First, a prompt loaded without a model name gets the default file, which belongs to the primary of the writing route. Two short-call agents loaded their prompt this way. They ran on one model and read the prompt meant for another, until a fix passed the model name explicitly. Second, when a call falls back, it reuses the messages it already built from the primary’s file. So during a fallback, the older model reads the newer model’s prompt. We accept that, and we have run the app with the primary switched off to check it.</p>
+<p>There are two catches. First, a prompt loaded without a model name gets the default file, which belongs to the primary of the writing route. Two short-call agents loaded their prompt this way. They ran on one model and read the prompt meant for another, until a fix passed the model name explicitly. Second, when a call falls back, it reuses the messages it already built from the primary’s file. So during a fallback, the older model reads the newer model’s prompt. We accept that, and we have run the app with the primary switched off to check it.</p>
 <p>A new model’s file starts as a copy of the closest one. The file for our newest model is still that copy, with a comment at the top saying so. That is fine for a start. The point of the separate file is that it can now change without touching the others.</p>
 <h2>Keeping the prompt files in step</h2>
 <p>Several files that should define the same prompts will drift. One file gets a new section, the others don’t, and the code loads a section that is missing for one model. A short test stops that:</p>
@@ -1673,16 +1892,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 </tr>
 </tbody></table>
 <p>With these, you can compare p95 latency by model and by route. The same span also records whether a fallback answered, which the <a href="/posts/llm-quota-fallback-circuit-breaker/">post on quota and fallbacks</a> covers. OpenTelemetry’s GenAI conventions make a distinction that I find useful here. <code>gen_ai.request.model</code> is the model you asked for, and <code>gen_ai.response.model</code> is “the name of the model that generated the response” [5]. Our <code>llm.model_name</code> holds a deployment name, so it can’t show an automatic version upgrade.</p>
-<h2>Things to watch</h2>
-<ul>
-<li><strong>Prompt and schema disagree.</strong> Test that every value the prompt asks for is allowed by the schema. A strict schema overrides the prompt without an error.</li>
-<li><strong>The wrong key for the prompt.</strong> Pick the prompt file by model name. Make the model name a required setting, even when it equals the deployment name today.</li>
-<li><strong>A call site with no model.</strong> A default prompt file is convenient, and it is wrong for every agent on a different model.</li>
-<li><strong>Omitted parameters.</strong> An omitted parameter takes the model’s default, and defaults change between versions. Record what you sent.</li>
-<li><strong>Bad values that don’t fall back.</strong> A 400 from a typo in a setting breaks the whole route. Validate settings when the app starts.</li>
-<li><strong>Tests on a different model.</strong> If CI runs another model, it also loads another prompt file.</li>
-</ul>
-<h2>What others do</h2>
+<h2>Ideas from LiteLLM, Langfuse and others</h2>
 <p>A few ideas from outside that I haven’t built:</p>
 <ul>
 <li><strong>A router library or gateway.</strong> LiteLLM can drop the parameters a model does not support. By default it raises an error instead, and you opt in to dropping with <code>drop_params</code> [6]. Our code drops sampling parameters for reasoning models with only a debug log. One option is to raise in tests and drop in production, so a parameter that someone expects to work fails early.</li>
@@ -1690,7 +1900,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <li><strong>Evals on every change.</strong> OpenAI’s evaluation guide suggests continuous evaluation, which runs evals on every change [8]. A model upgrade is one of those changes, and a prompt edit for one model is another.</li>
 <li><strong>The model that answered, from the response.</strong> Record the response model next to the requested one, as the OpenTelemetry conventions suggest [5]. An automatic upgrade would then show up in traces.</li>
 </ul>
-<p>If your app calls more than one model, give each model its own prompt file and pick it by model name. Test that the files agree with each other and with your schemas. Then treat the next model upgrade as a prompt change with an eval, and keep the old model ready as a fallback until the new one has proven itself.</p>
+<p>For an app like ours, that means each model gets its own prompt file, picked by model name. A test checks that the files agree with each other and with the schemas. The next model upgrade is then a prompt change with an eval, and the old model stays as a fallback until the new one has proven itself.</p>
 <h2>References</h2>
 <ol>
 <li>OpenAI, <a href="https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide">“GPT-4.1 Prompting Guide”</a>, OpenAI Cookbook. More literal instruction following, and why existing prompts may need migration.</li>
@@ -1703,7 +1913,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">“Evaluation best practices”</a>. Continuous evaluation on every change.</li>
 </ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="mlops" /><category term="models" /><summary type="html"><![CDATA[In June we moved an internal chatbot to a newer model. The chatbot is a multi-agent RAG app, and one of its agents is a guardrail evaluator. Some replies, such as a clarifying question or a polite refusal, go through it before the user sees them. It checks each one against three rules. If a reply breaks a rule, the evaluator names the rule and the reply is rewritten.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From a multi-agent group chat to one agent with fixed steps</title><link href="https://fadhilmch.github.io/posts/start-with-one-agent/" rel="alternate" type="text/html" title="From a multi-agent group chat to one agent with fixed steps" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/start-with-one-agent</id><content type="html" xml:base="https://fadhilmch.github.io/posts/start-with-one-agent/"><![CDATA[<p>Our chatbot has an agent called the Orchestration Agent. It reads the JSON that the reception agent wrote and copies five fields into a new JSON. Then it adds one more field: the name of the agent that should speak next. That name is always the same. The Orchestration Agent never calls a model.</p>
 <p>It is one of about a dozen agents in three nested group chats. In each group chat, a selector function decides who speaks next. Two of those functions carry the same comment: the selection is deterministic, to avoid LLM calls.</p>
-<p>So we had built a multi-agent system, and then written a lot of code to make sure the agents did not decide anything. This post goes through that gap. It covers the difference between a workflow and an agent, what the group chat cost us, and how we are moving to one agent whose steps are fixed in code. I’ll leave out sizes and numbers that aren’t mine to share.</p>
+<p>So we had built a multi-agent system, and then written a lot of code to make sure the agents did not decide anything.</p>
 <h2>Workflows and agents</h2>
 <p>Anthropic’s post on building effective agents gives each side one sentence [1]. <strong>Workflows</strong> are “systems where LLMs and tools are orchestrated through predefined code paths.” <strong>Agents</strong> are “systems where LLMs dynamically direct their own processes and tool usage.”</p>
 <p>I reduce that to one question: who decides the next step? If your code decides, it is a workflow, even when every step calls a model. If the model decides, it is an agent.</p>
@@ -1737,7 +1947,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <h2>How the chatbot was built</h2>
 <p>The chatbot answers questions from internal documents. It was built in 2025 on AutoGen, as three nested group chats. A reception chat works out what the user is asking. If the question is clear, it passes it to a RAG chat that searches and filters documents. The RAG chat passes the documents to a response chat that writes the answer and checks it. Each inner chat is wrapped as a single agent inside the chat above it.</p>
 <p>Each group chat is an AutoGen <code>SelectorGroupChat</code>. By default it asks a model to pick the next speaker. The model reads the conversation and the agents’ descriptions, then names an agent [4]. You can also pass your own <code>selector_func</code>. If it returns a name, that agent speaks. If it returns <code>None</code>, AutoGen falls back to the model [4].</p>
-<p>Here is the shape of our RAG chat’s selector. This is a simplified sketch, not our exact code:</p>
+<p>Our RAG chat’s selector looks roughly like this, simplified:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">select_next</span>(<span class="hljs-params">messages</span>):
     last = messages[-<span class="hljs-number">1</span>]
     <span class="hljs-keyword">if</span> last.source == <span class="hljs-string">"Filter_Agent"</span>:
@@ -1818,6 +2028,32 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <p>The group chat worked, and it answered users for a long time. But it made a fixed flow hard to read and hard to change. Here is where that showed.</p>
 <p>The routing was spread out. Each selector also updates counters, such as how many clarifying questions the bot has asked in a row. To answer “why did this user get a fallback?”, you follow the messages through three selectors and the counters they change.</p>
 <p>The limits were easy to get wrong. Each group chat has <code>max_turns=25</code>, but the limits that matter are the counters. One clarifier ran after the answer was written, when the answer scored low on relevance. In one dev session it asked four clarifying questions in a row. The reception chat reset its counter on every reply from the RAG chat, so nothing capped the loop. We removed that clarifier. A low-relevance turn now returns the answer, its source links, and a line that tells the user where to get help from a person.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 200" role="img" aria-labelledby="aw-loop-t aw-loop-d">
+  <title id="aw-loop-t">The clarifying loop that nothing capped</title>
+  <desc id="aw-loop-d">A loop of four steps. The user sends a message. The RAG chat answers. The reception chat resets its counter to zero. The answer scores low on relevance, so the clarifier asks a question, and the user replies. In one session this ran four times.</desc>
+  <defs><marker id="aw-loop-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <rect class="box" x="10" y="30" width="140" height="60" rx="6"></rect>
+  <text class="t" x="22" y="52">User</text>
+  <text class="m" x="22" y="69">sends a message</text>
+  <rect class="box" x="183" y="30" width="140" height="60" rx="6"></rect>
+  <text class="t" x="195" y="52">RAG chat</text>
+  <text class="m" x="195" y="69">replies</text>
+  <rect class="box" x="356" y="30" width="140" height="60" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="368" y="52">Reception</text>
+  <text class="m" x="368" y="69">counter = 0</text>
+  <rect class="box" x="529" y="30" width="141" height="60" rx="6"></rect>
+  <text class="t" x="541" y="52">Clarifier</text>
+  <text class="m" x="541" y="69">asks again</text>
+  <path class="ln" fill="none" d="M150,60 L181,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="ln" fill="none" d="M323,60 L354,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="ln" fill="none" d="M496,60 L527,60" marker-end="url(#aw-loop-a)"></path>
+  <path class="sb" fill="none" d="M600,92 L600,150 L80,150 L80,94" marker-end="url(#aw-loop-a)"></path>
+  <text class="tb" x="340" y="142" text-anchor="middle">the user replies, and it starts over</text>
+  <text class="m" x="340" y="172" text-anchor="middle">the limit is never reached, because the count never grows</text>
+</svg>
+<figcaption>The counter existed, but every pass through the loop set it back to 0. In one dev session, the loop ran four times.</figcaption>
+</figure>
 <p>The fallback to a model was invisible. All three selectors are given a small model, and their calls are made outside our LLM spans. Our model router does not trace them, to avoid orphan traces. So if a selector ever fell through to the model, we would pay for a call we could not see.</p>
 <p>Agents passed data as text. Each agent writes JSON into a chat message, and the next agent parses it with <code>json.loads</code>. The Orchestration Agent reads the last message, and if that one is not from reception, it reads the one before. The shape of the data between steps lived in prompts and parsing code, not in a type.</p>
 <p>The framework’s state leaked into ours. At first, the session store kept the raw output of the team’s <code>save_state()</code>. A change of framework would have broken every live conversation.</p>
@@ -1862,7 +2098,7 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <p>If you do need an agent, start with one. OpenAI’s guide recommends that you “maximize a single agent’s capabilities first” [2]. It suggests splitting only when prompts fill up with if-then-else branches, or when the agent keeps choosing the wrong tool among overlapping ones.</p>
 <h3>Two sides of the multi-agent debate</h3>
 <p>Two posts from June 2025 are worth reading together. Cognition’s “Don’t Build Multi-Agents” argues from two principles [5]. Share full context between agents, and remember that “actions carry implicit decisions”. In their example, two subagents each build part of a Flappy Bird clone. One builds a background that looks like Super Mario Bros., and the other builds a bird that doesn’t match it. Their advice is a single-threaded linear agent.</p>
-<p>A day later, Anthropic described its multi-agent research system [6]. Parallel subagents search different directions at once, which helps on broad research questions. The post is also clear about where this does not fit: tasks where all agents need the same context, or with many dependencies between agents. I summarized its checklist in a <a href="/notes/multi-agent/">note on multi-agent systems</a>.</p>
+<p>A day later, Anthropic described its multi-agent research system [6]. Parallel subagents search different directions at once, which helps on broad research questions. The post is also clear about where this does not fit: tasks where all agents need the same context, or with many dependencies between agents. I summarized its checklist in a <a href="/notes/workflow-vs-agent/#multi-agent-systems">note on multi-agent systems</a>.</p>
 <p>The two posts agree more than their titles suggest. Split work across agents only when the parts are independent. A chatbot turn is the opposite case, because each step needs what the step before it produced.</p>
 <h2>Questions before you add an agent</h2>
 <ul>
@@ -1870,15 +2106,6 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <li>Is the decision a choice from a fixed list? Use one model call with structured output, and route on the answer in code.</li>
 <li>Does the next step depend on results you can’t predict, like a search that may need several tries? Use one agent with tools and a turn limit.</li>
 <li>Do the parts run in parallel, need separate context, and rarely depend on each other? Then consider several agents, and measure the extra tokens against an eval.</li>
-</ul>
-<h2>Things to watch</h2>
-<ul>
-<li>A class called an agent that never calls a model is a function. Call it one, so readers don’t look for a prompt.</li>
-<li>If a selector can return <code>None</code>, a missing case quietly becomes a model call. In a fixed flow, raise an error instead.</li>
-<li>A turn limit per group chat does not stop a loop that spans several user turns. Count the thing you want to cap, and reset the count only where that thing really ends.</li>
-<li>Don’t store a framework’s internal state in your session store. Store your own schema, with a version number.</li>
-<li>Porting to a new framework and changing behavior in one release makes the eval hard to read. Keep them apart, or label each eval case.</li>
-<li>Measure where the time goes before you rewrite the orchestrator for speed.</li>
 </ul>
 <p>If the flow of your chatbot fits on a whiteboard before any user types a question, write it as a workflow. Use the model for the steps that need language, and keep the decision about what happens next in code you can test.</p>
 <h2>References</h2>
@@ -1890,9 +2117,9 @@ WRITING_FALLBACK_REASONING_EFFORT=low
 <li>Walden Yan, <a href="https://cognition.com/blog/dont-build-multi-agents">“Don’t Build Multi-Agents”</a>, Cognition, 2025. Sharing context, implicit decisions in actions, and the single-threaded linear agent.</li>
 <li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">“How we built our multi-agent research system”</a>, 2025. Where parallel subagents help, and where shared context and dependencies make them a poor fit.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/workflows">“Workflow builder and execution”</a>, Microsoft Learn. Executors, edges and the superstep model in MAF workflows.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="design" /><summary type="html"><![CDATA[Our chatbot has an agent called the Orchestration Agent. It reads the JSON that the reception agent wrote and copies five fields into a new JSON. Then it adds one more field: the name of the agent that should speak next. That name is always the same. The Orchestration Agent never calls a model.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Where an agentic chatbot keeps its state</title><link href="https://fadhilmch.github.io/posts/state-in-agents/" rel="alternate" type="text/html" title="Where an agentic chatbot keeps its state" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/state-in-agents</id><content type="html" xml:base="https://fadhilmch.github.io/posts/state-in-agents/"><![CDATA[<p>Say a user asks an internal chatbot how to book a meeting room. The bot explains the steps. The user then types “and for ten people?”. On its own, that question means nothing. The bot needs the previous turn to understand it.</p>
-<p>Our chatbot is a team of agents that pass messages to each other in a group chat. I rewrote how it saves a conversation between turns. The first version of that change saved the history after every turn, and the history was always empty. Every follow-up was handled as if it were the first question of the conversation. Nothing crashed. The counters were saved, the session was written to the store, and only the turns were missing.</p>
-<p>That bug made me think more carefully about what an agent should remember, where it should keep it, and what should never be remembered at all. This post goes through the choices we made and what other frameworks recommend. I’ll leave out sizes and numbers that aren’t mine to share.</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="design" /><summary type="html"><![CDATA[Our chatbot has an agent called the Orchestration Agent. It reads the JSON that the reception agent wrote and copies five fields into a new JSON. Then it adds one more field: the name of the agent that should speak next. That name is always the same. The Orchestration Agent never calls a model.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Where an agentic chatbot keeps its state</title><link href="https://fadhilmch.github.io/posts/state-in-agents/" rel="alternate" type="text/html" title="Where an agentic chatbot keeps its state" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/state-in-agents</id><content type="html" xml:base="https://fadhilmch.github.io/posts/state-in-agents/"><![CDATA[<p>The history our internal chatbot saved after every turn was always empty. That was the first version of my rewrite of how the bot saves a conversation between turns. Every follow-up was handled as if it were the first question of the conversation. Nothing crashed. The counters were saved, the session was written to the store, and only the turns were missing.</p>
+<p>A follow-up often means nothing on its own. A user asks how to book a meeting room, and the bot explains the steps. The user then types “and for ten people?”. The bot needs the previous turn to understand it.</p>
+<p>Our chatbot is a team of agents that pass messages to each other in a group chat. That bug made me think more carefully about what an agent should remember, where it should keep it, and what should never be remembered at all.</p>
 <h2>Three places state can live</h2>
 <p><strong>State</strong> is anything the bot must remember to handle the next step correctly. In an agentic chatbot it lives in three places, and each one has a different lifetime.</p>
 <ul>
@@ -2100,29 +2327,19 @@ REDIS_UNAVAILABLE = (
 <li>Store a derived value only when computing it again is expensive. A summary that needs a model call can be worth storing. A flag you can derive from the stored turns is not.</li>
 </ul>
 <p>One way to decide: if this field had the wrong value, would anything correct it? Data from the request and from config is read fresh every turn, so it corrects itself. A stored copy does not.</p>
-<h2>What others do</h2>
+<h2>LangGraph, Agent Framework and event sourcing</h2>
 <p>Other frameworks make different choices about the same layers.</p>
 <p>LangGraph saves the graph’s state as checkpoints with a <strong>checkpointer</strong> [3]. Checkpoints are scoped to a thread, and you pass a <code>thread_id</code> with each call. Data that should outlive one thread goes into a separate store. The documentation also warns that the in-memory checkpointer loses everything when the process restarts, and that checkpoints pile up in long conversations unless you prune them. That is the same split as ours: a session store for one conversation, and nothing that outlives it.</p>
 <p>Microsoft Agent Framework keeps a session with an id and a state dictionary, and can serialize it with <code>to_dict()</code> [1]. For history growth it offers compaction strategies [2]. A sliding window keeps the most recent messages. Truncation drops the oldest ones once a token budget is passed. Summarization asks a smaller model to replace older messages with a summary. Our 8-turn cap is a sliding window counted in turns.</p>
 <p><strong>Event sourcing</strong> stores every change as an event and rebuilds the current state by replaying them. Snapshots make the rebuild fast [6]. Our session is a single snapshot that is overwritten every turn, and the list of turns is a short event log with the old events cut off. We don’t keep a full log. It would let you replay a conversation after a bug fix, at the cost of more storage for data that expires soon anyway.</p>
-<h2>Things to watch</h2>
-<ul>
-<li>Reading state from the framework. Agent frameworks buffer and route messages in ways that are easy to miss. Build the persisted turn from values your own code returned.</li>
-<li>Unbounded history. Cap the number of turns. A count cap does not bound size, so one very long message can still make the session large.</li>
-<li>No version field. Without one, you can’t tell an old session from a broken one. Add it before the first schema change, not after.</li>
-<li>Counters outside the persisted state. A budget that lives in an object rebuilt every turn resets every turn.</li>
-<li>Saving a failed turn. Commit only after the turn succeeds, or a failure uses up the user’s budget.</li>
-<li>Exception hierarchies. Check what your client raises when the server is completely down. It may not be its usual base class.</li>
-<li>A quiet fallback. Tag degraded reads and writes in traces and metrics. Otherwise a Redis outage only shows up as users repeating themselves.</li>
-</ul>
-<h2>What I would try next</h2>
+<h2>Next: a revision number on every write</h2>
 <p>The first two are in the framework migration I’m working on, which isn’t merged yet. The third is only an idea.</p>
 <ul>
 <li>A revision number on every write. Each write says which revision it was built on. The store rejects it if the session has moved since. That is the same idea as an ETag (<a href="/posts/etags-and-the-lost-update/">an earlier post</a>), and it is meant to close the stale-copy gap above.</li>
 <li>A byte bound as well as a turn bound. Old turns are dropped until the session fits a size limit, and each message is cut to a maximum length.</li>
 <li>Fixtures of old sessions in the tests. Each schema version would keep a few stored sessions as test data. The tests would check that the reset logic still handles them.</li>
 </ul>
-<p>If you build a multi-agent chatbot, start by writing down the session schema. Keep it to a short list of fields you own, with a version number and a cap on history. Then decide what each counter protects against, and what the bot should do when the store is not there.</p>
+<p>The session schema is the part to write down first. Keep it to a short list of fields you own, with a version number and a cap on history. Then decide what each counter protects against, and what the bot should do when the store is not there.</p>
 <h2>References</h2>
 <ol>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/agent-framework/agents/conversations/session">“Session”</a>, Agent Framework documentation. <code>AgentSession</code> fields, <code>to_dict()</code> and <code>from_dict()</code>, and the warning that sessions are agent and service specific.</li>
@@ -2135,10 +2352,10 @@ REDIS_UNAVAILABLE = (
 <li>Adam Wiggins, <a href="https://12factor.net/processes">“VI. Processes”</a>, <em>The Twelve-Factor App</em>. Stateless processes and session state in a store with expiry.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">“Cache-Aside pattern”</a>, Azure Architecture Center. Why private local caches drift apart.</li>
 <li>redis-py, <a href="https://github.com/redis/redis-py/blob/master/redis/exceptions.py"><code>redis/exceptions.py</code></a>. <code>RedisClusterException</code> and <code>RedisError</code> both derive directly from <code>Exception</code>.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="systems" /><summary type="html"><![CDATA[Say a user asks an internal chatbot how to book a meeting room. The bot explains the steps. The user then types “and for ten people?”. On its own, that question means nothing. The bot needs the previous turn to understand it.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Writing prompts for a multi-step chatbot, from basic to advanced</title><link href="https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/" rel="alternate" type="text/html" title="Writing prompts for a multi-step chatbot, from basic to advanced" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows</id><content type="html" xml:base="https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"><![CDATA[<p>A user asks our chatbot: “Can I get a company phone?” The search finds nothing about company phones. It does find a laptop loan program. So the answer says: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.” The user writes back: “Really nothing on it? Who qualifies for it?”</p>
-<p>Before the bot searches again, one step rewrites that message into a standalone search query. It wrote a query about the laptop loan program. The user was clearly still asking about the company phone.</p>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="systems" /><summary type="html"><![CDATA[The history our internal chatbot saved after every turn was always empty. That was the first version of my rewrite of how the bot saves a conversation between turns. Every follow-up was handled as if it were the first question of the conversation. Nothing crashed. The counters were saved, the session was written to the store, and only the turns were missing.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Writing prompts for a multi-step chatbot, from basic to advanced</title><link href="https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/" rel="alternate" type="text/html" title="Writing prompts for a multi-step chatbot, from basic to advanced" /><published>2026-10-27T00:00:00+01:00</published><updated>2026-10-27T00:00:00+01:00</updated><id>https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows</id><content type="html" xml:base="https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"><![CDATA[<p>“Really nothing on it? Who qualifies for it?” That was a user’s reply to our chatbot. They had asked “Can I get a company phone?”, and the search found nothing about company phones. It did find a laptop loan program. So the answer said: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.”</p>
+<p>Before the bot searches again, one step rewrites the user’s reply into a standalone search query. It wrote a query about the laptop loan program. The user was clearly still asking about the company phone.</p>
 <p>The cause was one rule in the rewrite prompt. A few days earlier I had added a rule that “it” points to the item the last answer was about. That rule fixed a different case, where a user asked “who’s eligible for that” right after an answer about the laptop loan program. The two cases pull in opposite directions. I rewrote that rule several times before it held.</p>
-<p>Each step of a multi-step chatbot is a small program, and its prompt is most of the source code. The input format, the output schema and the model are the rest. This post goes through what I learned writing those prompts, as levels. The first levels apply to any prompt. The last ones only matter once you test seriously and run more than one model. I’ll leave out the real prompts and any numbers that aren’t mine to share. The prompt fragments below are paraphrased.</p>
+<p>Each step of a multi-step chatbot is a small program, and its prompt is most of the source code. The input format, the output schema and the model are the rest. What I learned writing those prompts falls into seven levels. The first levels apply to any prompt. The last ones only matter once you test seriously and run more than one model. The prompt fragments below are paraphrased.</p>
 <h2>The pipeline</h2>
 <p>Our chatbot answers one question in several steps. It detects the language, rewrites the last message into a standalone query, and classifies the question. Then it searches, filters each document it found, writes the answer, and checks the answer before it is sent.</p>
 <figure class="fig">
@@ -2229,7 +2446,7 @@ messages = [
 </svg>
 <figcaption>The prompt and the schema are two contracts for the same output. When they disagree, the strict schema wins, and nothing raises an error.</figcaption>
 </figure>
-<p>Constrained decoding cannot produce “none”, so the model had to pick a violation for every reply. The evaluator then replaced safe replies, such as a polite clarifying question, with its own rewrite. Nothing raised an exception or a parse error. The replies just got worse.</p>
+<p>Constrained decoding cannot produce “none”, so the model had to pick a violation for every reply. The evaluator then replaced safe replies, such as a polite clarifying question, with its own rewrite. The replies just got worse.</p>
 <p>The fix was one word in the schema. The more useful part is a test that keeps the two contracts in sync:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">test_prompt_verdicts_fit_the_schema</span>():
     prompt = load_prompt(<span class="hljs-string">"reception.evaluator"</span>)
@@ -2272,6 +2489,52 @@ Examples:
   "Really nothing on it? Who qualifies for it?" -> about item A.
   "Who qualifies for the B you mentioned?" -> about item B.
 </code></pre>
+<figure class="fig">
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="pt-list-t pt-list-d">
+  <title id="pt-list-t">The rewrite rules as an ordered list of questions</title>
+  <desc id="pt-list-d">Four questions asked in order. Is it a complete question with its own subject? Then start a new query. Is it a fragment that answers a clarifying question? Then combine the pending subject with the detail. Does it say it or that? Then resolve it from the whole message. Is it yes or no? Then apply or drop the offered option. The first match wins.</desc>
+  <defs><marker id="pt-list-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="18">latest message</text>
+  <rect class="box" x="10" y="30" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="52">1. Complete question with</text>
+  <text class="m" x="46" y="69">its own subject?</text>
+  <rect class="box" x="370" y="30" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="52">start a new query</text>
+  <text class="m" x="382" y="69">copy nothing from before</text>
+  <path class="sa" fill="none" d="M280,55 L368,55" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="48" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,80 L60,95" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="93">no</text>
+  <rect class="box" x="10" y="97" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="119">2. Fragment that answers a</text>
+  <text class="m" x="46" y="136">clarifying question?</text>
+  <rect class="box" x="370" y="97" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="119">pending subject</text>
+  <text class="m" x="382" y="136">plus the new detail</text>
+  <path class="sa" fill="none" d="M280,122 L368,122" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="115" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,147 L60,162" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="160">no</text>
+  <rect class="box" x="10" y="164" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="194">3. Says "it" or "that"?</text>
+  <rect class="box" x="370" y="164" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="186">use the whole message</text>
+  <text class="m" x="382" y="203">a complaint means their subject</text>
+  <path class="sa" fill="none" d="M280,189 L368,189" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="182" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,214 L60,229" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="227">no</text>
+  <rect class="box" x="10" y="231" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="253">4. "Yes" or "no" to an</text>
+  <text class="m" x="46" y="270">offered option?</text>
+  <rect class="box" x="370" y="231" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="253">apply the option</text>
+  <text class="m" x="382" y="270">or drop it</text>
+  <path class="sa" fill="none" d="M280,256 L368,256" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="249" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The same rules, asked in order. The first yes decides, so no rule has to mention another one.</figcaption>
+</figure>
 <p>That change removed 177 lines across the two prompt files and added 38. It was not the last fix. Three small changes followed later the same day. However, each one edited a single line of the list instead of adding another exception. The intent classifier uses the same shape, with a heading that says “apply in order; stop at the first rule that matches.”</p>
 <p>Examples need care, because the model copies them. Our clarifying-question prompt once had a placeholder phrase in it. The model returned that phrase word for word: “Could you provide the specific topic or context of the question?” The example opening line in the old answer prompt had the same effect. So I now write examples that show a decision, not a sentence to reuse. A pair works best: the same setup with two different endings, and the reason it ends that way. Anthropic’s guide asks for examples that are relevant and diverse enough that the model doesn’t pick up unintended patterns [4].</p>
 <h2>Level 5: keep scope wording general</h2>
@@ -2316,22 +2579,15 @@ Examples:
 <p>Two of three samples had to pass, and a failure printed every sample. I took it out again before merging, when I simplified the prompt, so today each test calls the model once.</p>
 <p>Temperature 0 is not a fix for this. The document filter used to run at the default temperature, and near-identical documents got opposite verdicts from run to run. At temperature 0, a replay of 41 documents ten times each cut the wrong keeps from 4 to 0. Still, 4 of the 41 documents got different verdicts across runs. And reasoning models don’t accept a temperature at all, so our client drops it for them. The filter now runs on a reasoning model, where the setting does nothing.</p>
 <h2>Level 7: adjust the prompt to the model</h2>
-<p>When the team moved to a newer model, the prompts got their own file. The legacy file is 951 lines and about 10,500 words. The newer model’s file is 496 lines and about 6,100 words, with less than half as many all-caps words like MUST, NEVER and ONLY. It does the same jobs.</p>
+<p>When the team moved to a newer model, the prompts got their own file. The legacy file is 951 lines and about 10,500 words. The newer model’s file is about 500 lines and about 6,100 words, with less than half as many all-caps words like MUST, NEVER and ONLY. It does the same jobs.</p>
 <p>The model guides explain why shorter can be better. OpenAI’s GPT-4.1 guide says the model follows instructions “more closely and more literally than its predecessors” [2]. The GPT-5 guide says contradictory or vague instructions “can be more damaging to GPT-5 than to other models” [3]. In its Cursor example, an instruction to “be THOROUGH” made the model call search over and over, and softer wording fixed it. Anthropic’s guide gives the same advice for its newer models: where you once wrote “CRITICAL: You MUST use this tool”, write “Use this tool when…” [4]. Defensive rules written for an older model can work against a model that follows each rule literally, including the rules that conflict.</p>
 <p>Our newer file still has some all-caps rules from the legacy one. I haven’t measured whether removing them changes anything.</p>
 <p><strong>Reasoning effort</strong> is part of the prompt too. It sets how much the model thinks before it answers. In our configuration, the answer and the query rewrite run at medium effort by default and their fallback at low. Small calls, such as classification and the document filter, run at none. The same prompt at a different effort is a different program, so test it at the effort you deploy. The GPT-5 guide says many workflows give consistent results at medium or even low effort [3].</p>
 <p>The plumbing stays light. A loader picks the prompt file from the model name, and a test checks that every file defines the same sections. One gap remains. When a call falls back to the second model, it reuses the messages built from the primary’s prompt. So during a fallback, the older model runs on the newer model’s prompt. The <a href="/posts/running-several-models-in-one-llm-app/">post on running several models</a> covers that part.</p>
-<h2>Things to watch</h2>
-<ul>
-<li><strong>A schema that disagrees with the prompt.</strong> A strict schema wins without an error. Test that every value the prompt mentions parses.</li>
-<li><strong>Placeholders that never render.</strong> Our answer prompts once received a literal <code>{language}</code>, because the code filled placeholders only at the top level of the prompt file. Look at the rendered prompt in a trace, not the template.</li>
-<li><strong>Copyable examples.</strong> The model reuses example wording. Show the decision, not the sentence.</li>
-<li><strong>One rule per bug.</strong> Each fix that adds an exception makes the next case harder. Fold it into the decision list instead.</li>
-<li><strong>Single-run tests.</strong> One pass says little. Repeat, and report the pass rate.</li>
-<li><strong>Temperature as determinism.</strong> It reduces variation on older models and does nothing on reasoning models.</li>
-</ul>
-<h2>What I would try next</h2>
-<p>Reading the guides showed me a few things we don’t do yet.</p>
+<h2>Read the rendered prompt</h2>
+<p>Our answer prompts once received a literal <code>{language}</code>, because the code filled placeholders only at the top level of the prompt file. So look at the rendered prompt in a trace, not the template.</p>
+<h2>Next: tagged sources and an adversarial test set</h2>
+<p>We don’t do any of these yet.</p>
 <ul>
 <li><strong>Wrap the sources in tags.</strong> The answer step gets its documents as JSON. The GPT-4.1 guide found that JSON “performed particularly poorly” for large sets of documents, and recommends XML or a simple tagged format [2]. Anthropic’s guide recommends wrapping each document in <code>&#x3C;document></code> tags with its metadata [4]. I haven’t tested this on our data.</li>
 <li><strong>Instructions at both ends.</strong> For long inputs, the GPT-4.1 guide suggests putting the instructions both above and below the context [2]. Our answer prompt has them only at the top.</li>
@@ -2339,7 +2595,7 @@ Examples:
 <li><strong>Bring back sampled assertions,</strong> with a pass threshold, for the tests that run on every pull request.</li>
 <li><strong>A prompt optimizer pass.</strong> OpenAI suggests running prompts through its optimizer to find contradictions [3]. It would be a cheap check on a prompt that grew rule by rule.</li>
 </ul>
-<p>If you write prompts for a multi-step pipeline, start with one job per step and inputs as named data. Add a strict schema, and a test that it matches the prompt. When a case fails, change the decision list rather than adding an exception. Then measure the change with repeated runs on the model and effort you deploy.</p>
+<p>For another pipeline I would keep the order above: one job per step, inputs as named data, and a strict schema with a test that it matches the prompt. When a case fails, change the decision list rather than adding an exception. Then measure the change with repeated runs on the model and effort you deploy.</p>
 <h2>References</h2>
 <ol>
 <li>Erik Schluntz and Barry Zhang, <a href="https://www.anthropic.com/engineering/building-effective-agents">“Building effective agents”</a>, Anthropic, 2024. Prompt chaining, gates between steps, and workflows compared with agents.</li>
@@ -2348,4 +2604,4 @@ Examples:
 <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">“Prompting best practices”</a>, Claude documentation. Examples that are relevant and diverse, XML tags to separate instructions from data, and softening aggressive language for newer models.</li>
 <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/structured-outputs">“Structured model outputs”</a>, OpenAI API documentation. Strict schemas, valid enum values, and refusals.</li>
 <li>OWASP Gen AI Security Project, <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">“LLM01:2025 Prompt Injection”</a>. Direct and indirect injection, and mitigations such as separating untrusted content and adversarial testing.</li>
-</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="models" /><summary type="html"><![CDATA[A user asks our chatbot: “Can I get a company phone?” The search finds nothing about company phones. It does find a laptop loan program. So the answer says: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.” The user writes back: “Really nothing on it? Who qualifies for it?”]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+</ol>]]></content><author><name>Fadhil Mochammad</name></author><category term="agents" /><category term="models" /><summary type="html"><![CDATA[“Really nothing on it? Who qualifies for it?” That was a user’s reply to our chatbot. They had asked “Can I get a company phone?”, and the search found nothing about company phones. It did find a laptop loan program. So the answer said: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.”]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://fadhilmch.github.io/assets/og-default.png" /><media:content medium="image" url="https://fadhilmch.github.io/assets/og-default.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

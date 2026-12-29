@@ -1,47 +1,47 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/2zmkqchhbq3du.js"
+2:"/_next/static/chunks/325lk-ek96g4q.js"
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/1lya7yp9dm5sg.js"
-7:"/_next/static/chunks/2m4bj6cn5ph5u.js"
+6:"/_next/static/chunks/3dxg-zig544u3.js"
+7:"/_next/static/chunks/3n9i01emirgmy.js"
 8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/3y2pr7i5qtuh9.js"
-a:"/_next/static/chunks/2kagsvljmpygq.js"
+9:"/_next/static/chunks/0f4ekj97-kqa8.js"
+a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
 b:I[22016,["$2","$6","$7","$9","$a"],""]
 c:I[8745,["$2","$6","$7"],"SiteFooter"]
 d:I[33362,["$2","$6","$7"],"SmoothDetails"]
 e:I[68872,["$2"],"UmamiTracker"]
 14:I[65773,["$2","$6","$7","$9"],"default"]
-25:"ViewportBoundary"
-26:I[97367,["$2"],"$25"]
-27:"MetadataBoundary"
-28:I[97367,["$2"],"$27"]
-29:"$Sreact.suspense"
-:HL["/_next/static/chunks/22rmiozo3zn-o.css","style"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
 :HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/3592us050eatx.css","style"]
+:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
 10:X
 18:X
 18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Running an agentic chatbot on Kubernetes when a request takes a minute\",\"description\":\"In a load test, our chatbot's pods restarted under load while CPU stayed low and the autoscaler did nothing. What changes on Kubernetes when every request is slow and waits on the network: probes, autoscaling, shutdown, client lifecycle and how to run the load test itself.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, mlops, systems\",\"url\":\"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f",["$L20"]]}],["$L21","$L22"],"$L23"]}],"p":"$@24","v":null,"s":"$10"}}]]
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Running an agentic chatbot on Kubernetes when a request takes a minute\",\"description\":\"Our chatbot's pods restarted in a load test while CPU stayed low, because Kubernetes defaults suit fast APIs, not requests that wait a minute on the network.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, mlops, systems\",\"url\":\"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",["$L1f"]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$10"}}]]
 16:[["children",{"s":{"n":"slug","t":"d","k":"deploying-agents-on-kubernetes","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3y2pr7i5qtuh9.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1lya7yp9dm5sg.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2m4bj6cn5ph5u.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/22rmiozo3zn-o.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2zmkqchhbq3du.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Running an agentic chatbot on Kubernetes when a request takes a minute · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"In a load test, our chatbot's pods restarted under load while CPU stayed low and the autoscaler did nothing. What changes on Kubernetes when every request is slow..."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Running an agentic chatbot on Kubernetes when a request takes a minute"}],["$","meta","10",{"property":"og:description","content":"In a load test, our chatbot's pods restarted under load while CPU stayed low and the autoscaler did nothing. What changes on Kubernetes when every request is slow..."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39","$L3a"]}]}],null]}],"$L3b"]}],"p":"$@3c","v":null,"s":"$10"}},"a":"$@3d","u":"$@3e","b":"QDmRJ250pplaJXfZaMTyX"}
-3f:I[78881,["$2","$6","$7","$9","$a"],"default"]
-41:I[79520,["$2","$6","$7","$9","$a"],""]
-42:I[97367,["$2"],"OutletBoundary"]
-44:I[27201,["$2"],"IconMark"]
+13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Running an agentic chatbot on Kubernetes when a request takes a minute · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Our chatbot's pods restarted in a load test while CPU stayed low, because Kubernetes defaults suit fast APIs, not requests that wait a minute on the network."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Running an agentic chatbot on Kubernetes when a request takes a minute"}],["$","meta","10",{"property":"og:description","content":"Our chatbot's pods restarted in a load test while CPU stayed low, because Kubernetes defaults suit fast APIs, not requests that wait a minute on the network."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$10"}},"u":"$@3c","b":"2AcWf_Afm4WpUTQH5Kzlr"}
+3d:I[78881,["$2","$6","$7","$9","$a"],"default"]
+3f:I[79520,["$2","$6","$7","$9","$a"],""]
+40:I[97367,["$2"],"OutletBoundary"]
+42:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
 1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",14," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3f",null,{"title":"Running an agentic chatbot on Kubernetes when a request takes a minute","url":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}]]}],["$","p",null,{"className":"series-line","children":["$","$Lb",null,{"href":"/posts/#series-agentic-chatbot","children":["Part ",9," of ",10," · ","Building an agentic chatbot"]}]}],["$","h1",null,{"children":"Running an agentic chatbot on Kubernetes when a request takes a minute"}],["$","p",null,{"className":"standfirst","children":"In a load test, our chatbot's pods restarted under load while CPU stayed low and the autoscaler did nothing. What changes on Kubernetes when every request is slow and waits on the network: probes, autoscaling, shutdown, client lifecycle and how to run the load test itself."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents & LLMs"}],["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}],["$","$Lb","systems",{"className":"tag-chip","href":"/posts/?lane=systems","style":{"--lane":"var(--l4)"},"children":"System design"}]]}]]}]
-40:T7790,<p>Before launch, we ran a load test on our chatbot. It is a multi-agent RAG service: one question goes through several agents, a search index and many model calls before an answer comes back. Under load, a single request took from half a minute to well over a minute. That is slow, but we expected it.</p>
-<p>What we did not expect was the shape of the failure. Partway through the test, many requests failed with HTTP 503 in bursts. The pods were being restarted by Kubernetes. CPU and memory stayed low the whole time, so the autoscaler never added a pod. I’ll leave out the user counts and latency numbers, which aren’t mine to share.</p>
-<p>The cause was a set of defaults that are fine for a normal web API. A normal API answers in milliseconds and burns CPU while it works. Our service answers in tens of seconds and spends almost all of that time waiting on the network. This kind of work is called <strong>I/O-bound</strong>: the limit is how many slow calls you can keep open, not how fast the processor is. This post goes through what that changed for us on Kubernetes.</p>
+1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",14," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3d",null,{"title":"Running an agentic chatbot on Kubernetes when a request takes a minute","url":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/"}]]}],["$","h1",null,{"children":"Running an agentic chatbot on Kubernetes when a request takes a minute"}],["$","p",null,{"className":"standfirst","children":"Our chatbot's pods restarted in a load test while CPU stayed low, because Kubernetes defaults suit fast APIs, not requests that wait a minute on the network."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents & LLMs"}],["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}],["$","$Lb","systems",{"className":"ui-tag","style":{"--lane":"var(--l4)"},"href":"/posts/?lane=systems","children":"System design"}]]}]]}]
+3e:T8c2d,<p>Before launch, we ran a load test on our chatbot. It is a multi-agent RAG service: one question goes through several agents, a search index and many model calls before an answer comes back. Under load, a single request took from half a minute to well over a minute. That is slow, but we expected it.</p>
+<p>What we did not expect was how it failed. Partway through the test, many requests failed with HTTP 503 in bursts. The pods were being restarted by Kubernetes. CPU and memory stayed low the whole time, so the autoscaler never added a pod. I’ll leave out the user counts and latency numbers, which aren’t mine to share.</p>
+<p>The cause was a set of defaults that are fine for a normal web API. A normal API answers in milliseconds and burns CPU while it works. Our service answers in tens of seconds and spends almost all of that time waiting on the network. This kind of work is called <strong>I/O-bound</strong>: the limit is how many slow calls you can keep open, not how fast the processor is.</p>
 <h2>How a probe restarted a healthy pod</h2>
 <p>Kubernetes checks each container with probes. A <strong>liveness probe</strong> asks “is this process stuck?” If it fails too many times in a row, the kubelet (the agent on each node) restarts the container. A <strong>readiness probe</strong> asks “should this pod get traffic right now?” If it fails, the pod is taken out of the Service, but it is not restarted.</p>
 <p>Our liveness probe called <code>GET /health</code> every 15 seconds, with a 2-second timeout and 3 allowed failures. The endpoint itself is cheap. It returns 200 and checks nothing outside the process.</p>
@@ -88,8 +88,8 @@ e:I[68872,["$2"],"UmamiTracker"]
 </svg>
 <figcaption>Illustration, not measured data. Three probe timeouts restart the container. The dashed part of each request is the work it never got to finish.</figcaption>
 </figure>
-<p>The restart made things worse, not better. The new container needs time to start, and while it starts, its share of traffic goes to the other pods. Those pods get busier, their probes start to fail, and the same thing happens to them. The Kubernetes documentation warns about exactly this: a wrong liveness probe can restart containers under high load and cause cascading failures [1].</p>
-<p>One limit to state here. At that time we had no metric for event loop lag, so I can’t say which piece of work kept the loop busy. We fixed the conditions around it, which I describe next.</p>
+<p>The restart made things worse. The new container needs time to start, and while it starts, its share of traffic goes to the other pods. Those pods get busier, their probes start to fail, and the same thing happens to them. The Kubernetes documentation warns about exactly this: a wrong liveness probe can restart containers under high load and cause cascading failures [1].</p>
+<p>At that time we had no metric for event loop lag, so I can’t say which piece of work kept the loop busy. We fixed the conditions around it, which I describe next.</p>
 <h2>Probes for a slow service</h2>
 <p>The first fix was to give each probe one job, and to make the liveness probe forgiving. This is close to what we run now:</p>
 <pre><code class="hljs language-yaml"><span class="hljs-attr">startupProbe:</span>
@@ -110,10 +110,48 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>The <strong>startup probe</strong> runs only while the container starts. Liveness and readiness wait until it has passed once [1]. So the slow start no longer needs a long <code>initialDelaySeconds</code> on the liveness probe, and the liveness probe can stay focused on one question: is the process stuck?</p>
 <p>The liveness probe now allows about two and a half minutes of failures. That is longer than our slowest request. A loop that is busy for a minute is not stuck. It is working.</p>
 <p>Colin Breck’s post on probes gives the same advice in more detail [2]. Keep liveness cheap and local, never check dependencies in it, and set its timeout close to your client timeout. He also points out that every restart puts more load on the other pods.</p>
-<p>We also changed the pod to run more than one uvicorn worker. Each worker is a separate process with its own event loop, so one busy loop no longer means a silent pod. There is a trade-off here. It comes from my own reasoning, not from a measurement. A probe now reaches whichever worker accepts the connection. If one worker is truly stuck, the probe can still pass through another one, and liveness will not catch it. More workers also means more memory, and Prometheus metrics need multiprocess mode so the workers’ counters are added up correctly.</p>
+<p>We also changed the pod to run more than one uvicorn worker. Each worker is a separate process with its own event loop, so one busy loop no longer means a silent pod. There is a trade-off, and this is my own reasoning rather than a measurement. A probe now reaches whichever worker accepts the connection. If one worker is truly stuck, the probe can still pass through another one, and liveness will not catch it. More workers also means more memory, and Prometheus metrics need multiprocess mode so the workers’ counters are added up correctly.</p>
 <h2>Shutting down without dropping answers</h2>
 <p>Probes are not the only thing that stops a pod. A rollout, a scale-down and a node drain all do too. When Kubernetes stops a pod, it runs the <code>preStop</code> hook, sends SIGTERM, and waits for the grace period. The default grace period is 30 seconds. After that, any process still running gets SIGKILL [3].</p>
 <p>For an API that answers in 100 milliseconds, 30 seconds is plenty. For us it is shorter than one request. So we set a longer <code>terminationGracePeriodSeconds</code> and a short <code>preStop</code> sleep, which gives the gateway time to stop sending new requests before the process gets SIGTERM. On shutdown, the app drains its pending background writes with a bounded timeout, then flushes buffered trace spans before it exits. Without the flush, the last traces of a pod are lost, and those are often the ones you want to read.</p>
+<figure class="fig">
+<svg viewBox="0 0 680 240" role="img" aria-labelledby="k8-term-t k8-term-d">
+  <title id="k8-term-t">A slow answer during pod shutdown</title>
+  <desc id="k8-term-d">Two timelines that start when Kubernetes stops the pod. With the default 30 second grace period, an answer that needs 50 more seconds is cut by SIGKILL at 30 seconds. With a 75 second grace period and a short preStop sleep, the same answer finishes before the limit.</desc>
+  <defs><marker id="k8-term-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="48">default</text>
+  <text class="m" x="10" y="66">30 s grace</text>
+  <text class="t" x="10" y="133">longer</text>
+  <text class="m" x="10" y="151">75 s grace</text>
+  <rect class="box dash" x="150" y="111" width="32" height="14"></rect>
+  <rect class="fb" opacity=".25" x="150" y="40" width="192" height="26"></rect>
+  <rect class="box dash" x="342" y="40" width="128" height="26"></rect>
+  <rect class="fa" opacity=".25" x="150" y="125" width="320" height="26"></rect>
+  <text class="m" x="162" y="58">writing the answer</text>
+  <text class="m" x="352.0" y="58">lost</text>
+  <text class="m" x="162" y="143">writing the answer, finished at 50 s</text>
+  <path class="sb" fill="none" d="M342,28 L342,78"></path>
+  <text class="tb" x="350.0" y="28">SIGKILL</text>
+  <path class="sb" fill="none" d="M630,113 L630,163"></path>
+  <text class="tb" x="622.0" y="113" text-anchor="end">SIGKILL limit</text>
+  <text class="m" x="190" y="120">preStop sleep, then SIGTERM</text>
+  <path class="ln" fill="none" d="M150,195 L640,195"></path>
+  <path class="ln" fill="none" d="M150,195 L150,201"></path>
+  <text class="m" x="150" y="218" text-anchor="middle">0</text>
+  <path class="ln" fill="none" d="M246,195 L246,201"></path>
+  <text class="m" x="246" y="218" text-anchor="middle">15</text>
+  <path class="ln" fill="none" d="M342,195 L342,201"></path>
+  <text class="m" x="342" y="218" text-anchor="middle">30</text>
+  <path class="ln" fill="none" d="M438,195 L438,201"></path>
+  <text class="m" x="438" y="218" text-anchor="middle">45</text>
+  <path class="ln" fill="none" d="M534,195 L534,201"></path>
+  <text class="m" x="534" y="218" text-anchor="middle">60</text>
+  <path class="ln" fill="none" d="M630,195 L630,201"></path>
+  <text class="m" x="630" y="218" text-anchor="middle">75</text>
+  <text class="m" x="395" y="236" text-anchor="middle">seconds since the pod was told to stop</text>
+</svg>
+<figcaption>Illustration. The grace period starts when the pod is told to stop, and the preStop sleep counts against it.</figcaption>
+</figure>
 <p>Check the arithmetic for your own service. The grace period includes the <code>preStop</code> hook [3]. If your slowest request is longer than the grace period minus the hook, a scale-down can still cut an answer in half. When I last checked, ours was not fully covered.</p>
 <h2>Why the autoscaler did nothing</h2>
 <p>The Horizontal Pod Autoscaler (HPA) works from a ratio. It computes <code>desired = ceil(current × currentMetric / targetMetric)</code> [4]. For CPU, the metric is a percentage of the pod’s CPU request. With CPU as the only signal, the HPA can only react to work that uses CPU.</p>
@@ -207,6 +245,47 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>Under burst load, reads and writes of conversation history to blob storage started to time out after 20 seconds. The traceback showed something odd. The time was spent before any network call had started.</p>
 <p>The storage client uses aiohttp. With proxy settings taken from the environment, which the Azure SDK turns on by default, aiohttp looks up the proxy for every request in a thread through <code>asyncio.to_thread</code>. Token fetches from <code>DefaultAzureCredential</code> also run in threads. Both go to the event loop’s default thread pool. Its default size is <code>min(32, os.cpu_count() + 4)</code> [10]. On a pod with one or two CPUs, that is five or six threads.</p>
 <p>So under burst, these small lookups queued behind each other, and the 20-second timeout ran out while they waited for a thread. The fix sets a larger default pool at startup [11]:</p>
+<figure class="fig">
+<svg viewBox="0 0 680 190" role="img" aria-labelledby="k8-pool-t k8-pool-d">
+  <title id="k8-pool-t">Small lookups queue for six threads</title>
+  <desc id="k8-pool-d">Proxy lookups and token fetches from many requests wait in a queue. Six threads take them one at a time. The network call to storage starts only after a lookup has finished, but the 20 second timeout is already running while the lookup waits.</desc>
+  <defs><marker id="k8-pool-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="20">waiting lookups</text>
+  <text class="t" x="300" y="20">6 threads</text>
+  <rect class="box" x="10" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="36" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="10" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="68" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="10" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="46" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="82" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="118" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="154" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="190" y="100" width="30" height="24" rx="4" style="stroke:var(--fig-b)"></rect>
+  <rect class="box" x="300" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="336" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="372" y="52" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="300" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="336" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <rect class="box" x="372" y="84" width="30" height="24" rx="4" style="stroke:var(--fig-a)"></rect>
+  <path class="ln" fill="none" d="M228,80 L292,80" marker-end="url(#k8-pool-a)"></path>
+  <rect class="box" x="490" y="50" width="180" height="60" rx="6"></rect>
+  <text class="t" x="502" y="72">Storage call</text>
+  <text class="m" x="502" y="89">starts only now</text>
+  <path class="ln" fill="none" d="M410,80 L488,80" marker-end="url(#k8-pool-a)"></path>
+  <path class="sb" fill="none" d="M10,150 L670,150" marker-end="url(#k8-pool-a)"></path>
+  <text class="tb" x="10" y="172">the 20 s timeout is already running from here</text>
+</svg>
+<figcaption>The storage call itself was fine. The 20 seconds ran out in the queue on the left.</figcaption>
+</figure>
 <pre><code class="hljs language-python"><span class="hljs-keyword">from</span> concurrent.futures <span class="hljs-keyword">import</span> ThreadPoolExecutor
 
 <span class="hljs-meta">@asynccontextmanager</span>
@@ -248,26 +327,15 @@ e:I[68872,["$2"],"UmamiTracker"]
 </code></pre>
 <p>Locust can’t see pod restarts or the autoscaler. Check those from the cluster: the restart count in <code>kubectl get pods</code>, and the HPA’s events in <code>kubectl describe hpa</code>. Also give your simulated users a think time between turns. People read a long answer before they ask the next question, and a test without that pause measures a different service.</p>
 <h2>Identity, briefly</h2>
-<p>Most of our pods’ calls to the model service, the search index and storage still use keys from Kubernetes Secrets. We have a written plan to move to workload identity on AKS. The pod’s service account token is exchanged for a short-lived Entra token, and each service grants roles instead of keys [14]. I described the same idea on GKE and Azure in <a href="/posts/managed-identity-on-gcp/">an earlier post</a>, so I won’t repeat it. One detail matters for this post: token fetches also run on that default thread pool. Size the pool before you add more of them.</p>
-<h2>Things to watch</h2>
+<p>Most of our pods’ calls to the model service, the search index and storage still use keys from Kubernetes Secrets. We have a written plan to move to workload identity on AKS. The pod’s service account token is exchanged for a short-lived Entra token, and each service grants roles instead of keys [14]. I described the same idea on GKE and Azure in <a href="/posts/managed-identity-on-gcp/">an earlier post</a>, so I won’t repeat it. One detail matters here: token fetches also run on that default thread pool. Size the pool before you add more of them.</p>
+<h2>Two more defaults to check</h2>
 <ul>
-<li><strong>A liveness probe stricter than your slowest request.</strong> A busy pod is not a dead pod. Restarting it throws away all the work in flight.</li>
-<li><strong>Dependencies in the liveness probe.</strong> If the model service is down, restarting every pod will not bring it back.</li>
-<li><strong>Readiness under load.</strong> Failing readiness when busy moves traffic to the other pods. That is fine if they have room, and a cascade if they don’t.</li>
-<li><strong>CPU as the only scaling signal.</strong> For a service that mostly waits, it measures the wrong thing.</li>
-<li><strong>A grace period shorter than a request.</strong> Every rollout and scale-down then cuts some answers.</li>
-<li><strong>Per-request clients.</strong> Anything that holds a connection pool should live as long as the process, or be closed in a <code>finally</code>.</li>
-<li><strong>The default thread pool.</strong> It is small on small pods, and libraries use it without telling you.</li>
-<li><strong>Histogram buckets.</strong> Default latency buckets often stop at 1 second. Make sure the top bucket is above your gateway timeout, or every slow request lands in <code>+Inf</code>.</li>
+<li>Readiness under load. Failing readiness when busy moves traffic to the other pods. That is fine if they have room, and a cascade if they don’t.</li>
+<li>Histogram buckets. Default latency buckets often stop at 1 second. Make sure the top bucket is above your gateway timeout, or every slow request lands in <code>+Inf</code>.</li>
 </ul>
-<h2>What I would try next</h2>
-<ul>
-<li><strong>Scale on in-flight requests</strong> with KEDA and a Prometheus query, as above, and remove CPU from the HPA.</li>
-<li><strong>Measure event loop lag.</strong> A small task that sleeps for a fixed time and records how late it wakes up shows how busy the loop is. asyncio’s debug mode can also log any callback that runs longer than <code>slow_callback_duration</code>, 100 milliseconds by default [15]. That would answer the question I couldn’t answer above.</li>
-<li><strong>Shared model clients</strong> per process, as the httpx docs recommend [9].</li>
-<li><strong>Workload identity</strong>, following the plan.</li>
-</ul>
-<p>If you move an LLM service onto Kubernetes, start from the length of your slowest request. Set the liveness probe, the grace period and the gateway timeout around it. Then scale on open requests instead of CPU, and write the load test’s pass rule before you run it.</p>
+<h2>What I would measure next</h2>
+<p>I would start with event loop lag. A small task that sleeps for a fixed time and records how late it wakes up shows how busy the loop is. asyncio’s debug mode can also log any callback that runs longer than <code>slow_callback_duration</code>, 100 milliseconds by default [15]. That would answer the question I couldn’t answer above.</p>
+<p>Most of these settings follow from one number, the length of your slowest request. Set the liveness probe, the grace period and the gateway timeout around it. Then scale on open requests instead of CPU, and write the load test’s pass rule before you run it.</p>
 <h2>References</h2>
 <ol>
 <li>Kubernetes, <a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/">“Liveness, Readiness, and Startup Probes”</a>. What each probe does, startup probes holding back the others, and the warning that a wrong liveness probe causes cascading failures under load.</li>
@@ -285,40 +353,38 @@ e:I[68872,["$2"],"UmamiTracker"]
 <li>Locust, <a href="https://docs.locust.io/en/stable/running-without-web-ui.html">“Running without the web UI”</a>. Setting the process exit code from a <code>quitting</code> listener.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview">“Use Microsoft Entra Workload ID with AKS”</a>. Service account token projection, the OIDC issuer, and the token exchange.</li>
 <li>Python, <a href="https://docs.python.org/3/library/asyncio-eventloop.html">“Event Loop: slow_callback_duration”</a>. Debug mode and the 100-millisecond default for slow callbacks.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$40"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents"}],["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}],["$","$Lb","systems",{"className":"tag-chip","href":"/posts/?lane=systems","style":{"--lane":"var(--l4)"},"children":"Systems"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination series-pagination","aria-label":"Building an agentic chatbot","children":[["$","small",null,{"className":"series-pagination__label","children":["Building an agentic chatbot"," · part ",9," of ",10]}],["$","$Lb",null,{"className":"prev","href":"/posts/llm-quota-fallback-circuit-breaker/","children":[["$","small",null,{"children":["← part ",8]}],"Keeping a chatbot answering when the model runs out of quota"]}],["$","$Lb",null,{"className":"next","href":"/posts/build-once-promote-everywhere/","children":[["$","small",null,{"children":["part ",10," →"]}],"Ship the image you tested: build once, promote, roll back"]}]]}]
-1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/hybrid-search-for-rag/","children":[["$","small",null,{"children":"← older"}],"Keyword search, vector search, and the filter that runs first"]}],["$","$Lb",null,{"className":"next","href":"/posts/contextualizing-follow-up-questions/","children":[["$","small",null,{"children":"newer →"}],"Follow-up questions in a RAG chatbot: from the last message to a search query"]}]]}]
-20:["$","$L41","/assets/posts/widgets/k8-inflight.js",{"src":"/assets/posts/widgets/k8-inflight.js","strategy":"afterInteractive"}]
-21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-22:["$","script","script-0",{"src":"/_next/static/chunks/2kagsvljmpygq.js","async":true}]
-23:["$","$L42",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@43"}]}]
-2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2d:["$","meta","18",{"property":"og:type","content":"article"}]
-2e:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
-2f:["$","meta","20",{"property":"article:tag","content":"agents"}]
-30:["$","meta","21",{"property":"article:tag","content":"mlops"}]
-31:["$","meta","22",{"property":"article:tag","content":"systems"}]
-32:["$","meta","23",{"name":"twitter:card","content":"summary_large_image"}]
-33:["$","meta","24",{"name":"twitter:title","content":"Running an agentic chatbot on Kubernetes when a request takes a minute"}]
-34:["$","meta","25",{"name":"twitter:description","content":"In a load test, our chatbot's pods restarted under load while CPU stayed low and the autoscaler did nothing. What changes on Kubernetes when every request is slow..."}]
-35:["$","meta","26",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-36:["$","meta","27",{"name":"twitter:image:type","content":"image/png"}]
-37:["$","meta","28",{"name":"twitter:image:width","content":"1200"}]
-38:["$","meta","29",{"name":"twitter:image:height","content":"630"}]
-39:["$","link","30",{"rel":"icon","href":"/assets/favicon.svg"}]
-3a:["$","$L44","31",{}]
-3b:["$","meta",null,{"name":"next-size-adjust","content":""}]
+</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3e"}}]
+1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents"}],["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}],["$","$Lb","systems",{"className":"ui-tag","style":{"--lane":"var(--l4)"},"href":"/posts/?lane=systems","children":"Systems"}]]]}]]}]
+1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/hybrid-search-for-rag/","children":[["$","small",null,{"children":"← older"}],"Keyword search, vector search, and the filter that runs first"]}],["$","$Lb",null,{"className":"next","href":"/posts/contextualizing-follow-up-questions/","children":[["$","small",null,{"children":"newer →"}],"Follow-up questions in a RAG chatbot: from the last message to a search query"]}]]}]
+1f:["$","$L3f","/assets/posts/widgets/k8-inflight.js",{"src":"/assets/posts/widgets/k8-inflight.js","strategy":"afterInteractive"}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L40",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@41"}]}]
+29:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:type","content":"article"}]
+2d:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
+2e:["$","meta","20",{"property":"article:tag","content":"agents"}]
+2f:["$","meta","21",{"property":"article:tag","content":"mlops"}]
+30:["$","meta","22",{"property":"article:tag","content":"systems"}]
+31:["$","meta","23",{"name":"twitter:card","content":"summary_large_image"}]
+32:["$","meta","24",{"name":"twitter:title","content":"Running an agentic chatbot on Kubernetes when a request takes a minute"}]
+33:["$","meta","25",{"name":"twitter:description","content":"Our chatbot's pods restarted in a load test while CPU stayed low, because Kubernetes defaults suit fast APIs, not requests that wait a minute on the network."}]
+34:["$","meta","26",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/deploying-agents-on-kubernetes/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+35:["$","meta","27",{"name":"twitter:image:type","content":"image/png"}]
+36:["$","meta","28",{"name":"twitter:image:width","content":"1200"}]
+37:["$","meta","29",{"name":"twitter:image:height","content":"630"}]
+38:["$","link","30",{"rel":"icon","href":"/assets/favicon.svg"}]
+39:["$","$L42","31",{}]
+3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
 10:300
-43:null
-3e:true
+41:null
+3c:true
 10:C
-3d:0
 17:"$undefined"
 15:"$undefined"
 12:"$undefined"
 f:"$undefined"
-3c:"$undefined"
-24:"$undefined"
+3b:"$undefined"
+23:"$undefined"

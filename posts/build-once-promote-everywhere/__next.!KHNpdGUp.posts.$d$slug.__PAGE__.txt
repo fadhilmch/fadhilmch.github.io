@@ -1,47 +1,47 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/2zmkqchhbq3du.js"
+2:"/_next/static/chunks/325lk-ek96g4q.js"
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/1lya7yp9dm5sg.js"
-7:"/_next/static/chunks/2m4bj6cn5ph5u.js"
+6:"/_next/static/chunks/3dxg-zig544u3.js"
+7:"/_next/static/chunks/3n9i01emirgmy.js"
 8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/3y2pr7i5qtuh9.js"
-a:"/_next/static/chunks/2kagsvljmpygq.js"
+9:"/_next/static/chunks/0f4ekj97-kqa8.js"
+a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
 b:I[22016,["$2","$6","$7","$9","$a"],""]
 c:I[8745,["$2","$6","$7"],"SiteFooter"]
 d:I[33362,["$2","$6","$7"],"SmoothDetails"]
 e:I[68872,["$2"],"UmamiTracker"]
 14:I[65773,["$2","$6","$7","$9"],"default"]
-25:"ViewportBoundary"
-26:I[97367,["$2"],"$25"]
-27:"MetadataBoundary"
-28:I[97367,["$2"],"$27"]
-29:"$Sreact.suspense"
-:HL["/_next/static/chunks/22rmiozo3zn-o.css","style"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
 :HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/3592us050eatx.css","style"]
+:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
 10:X
 18:X
 18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Ship the image you tested: build once, promote, roll back\",\"description\":\"How we release an LLM chatbot: one image per commit, named after the git SHA, copied to production without a rebuild, with each environment's config kept outside the image. Where our pipeline still rebuilds, what an LLM service adds to a version, and why rollback is a git revert.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"mlops, agents\",\"url\":\"https://fadhilmch.github.io/posts/build-once-promote-everywhere/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/build-once-promote-everywhere/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f",["$L20"]]}],["$L21","$L22"],"$L23"]}],"p":"$@24","v":null,"s":"$10"}}]]
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Ship the image you tested: build once, promote, roll back\",\"description\":\"Our LLM chatbot ships to production the exact image UAT tested, named after its git SHA, so a rollback is one git revert in the infra repo.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"mlops, agents\",\"url\":\"https://fadhilmch.github.io/posts/build-once-promote-everywhere/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/build-once-promote-everywhere/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",["$L1f"]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$10"}}]]
 16:[["children",{"s":{"n":"slug","t":"d","k":"build-once-promote-everywhere","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3y2pr7i5qtuh9.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1lya7yp9dm5sg.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2m4bj6cn5ph5u.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/22rmiozo3zn-o.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2zmkqchhbq3du.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ship the image you tested: build once, promote, roll back · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"How we release an LLM chatbot: one image per commit, named after the git SHA, copied to production without a rebuild, with each environment's config kept outside..."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Ship the image you tested: build once, promote, roll back"}],["$","meta","10",{"property":"og:description","content":"How we release an LLM chatbot: one image per commit, named after the git SHA, copied to production without a rebuild, with each environment's config kept outside..."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$10"}},"a":"$@3c","u":"$@3d","b":"QDmRJ250pplaJXfZaMTyX"}
-3e:I[78881,["$2","$6","$7","$9","$a"],"default"]
-40:I[79520,["$2","$6","$7","$9","$a"],""]
-41:I[97367,["$2"],"OutletBoundary"]
-43:I[27201,["$2"],"IconMark"]
+13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ship the image you tested: build once, promote, roll back · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Our LLM chatbot ships to production the exact image UAT tested, named after its git SHA, so a rollback is one git revert in the infra repo."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Ship the image you tested: build once, promote, roll back"}],["$","meta","10",{"property":"og:description","content":"Our LLM chatbot ships to production the exact image UAT tested, named after its git SHA, so a rollback is one git revert in the infra repo."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38"]}]}],null]}],"$L39"]}],"p":"$@3a","v":null,"s":"$10"}},"u":"$@3b","b":"2AcWf_Afm4WpUTQH5Kzlr"}
+3c:I[78881,["$2","$6","$7","$9","$a"],"default"]
+3e:I[79520,["$2","$6","$7","$9","$a"],""]
+3f:I[97367,["$2"],"OutletBoundary"]
+41:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
 1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",13," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3e",null,{"title":"Ship the image you tested: build once, promote, roll back","url":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}]]}],["$","p",null,{"className":"series-line","children":["$","$Lb",null,{"href":"/posts/#series-agentic-chatbot","children":["Part ",10," of ",10," · ","Building an agentic chatbot"]}]}],["$","h1",null,{"children":"Ship the image you tested: build once, promote, roll back"}],["$","p",null,{"className":"standfirst","children":"How we release an LLM chatbot: one image per commit, named after the git SHA, copied to production without a rebuild, with each environment's config kept outside the image. Where our pipeline still rebuilds, what an LLM service adds to a version, and why rollback is a git revert."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}],["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents & LLMs"}]]}]]}]
-3f:T6b74,<p>In June we moved our chatbot’s production environment to a newer model. The pull request changed two lines in each of two config files: the model deployment name and the model name, for UAT and for production. No Python file changed.</p>
+1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",13," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3c",null,{"title":"Ship the image you tested: build once, promote, roll back","url":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/"}]]}],["$","h1",null,{"children":"Ship the image you tested: build once, promote, roll back"}],["$","p",null,{"className":"standfirst","children":"Our LLM chatbot ships to production the exact image UAT tested, named after its git SHA, so a rollback is one git revert in the infra repo."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}],["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents & LLMs"}]]}]]}]
+3d:T7149,<p>In June we moved our chatbot’s production environment to a newer model. The pull request changed two lines in each of two config files: the model deployment name and the model name, for UAT and for production. No Python file changed.</p>
 <p>It still went to production the same way a code change does. It merged, deployed to UAT, got a version tag and waited for an approval. Then the production deploy copied an image that UAT had already run, and pointed the cluster at it together with the new config. Nothing was built for production.</p>
-<p>This post is about that release model. You build the container image once, name it after the commit, and move that exact image from one environment to the next. Everything that differs between environments stays outside the image. This is usually called <strong>image promotion</strong>, or “build once, deploy many”. To roll back, you point back at an older image. I’ll go through how our pipeline does it, where it still falls short, and what an LLM service adds. I’ll leave out the names of registries, repositories and models, which aren’t mine to share.</p>
+<p>That is our release model. You build the container image once, name it after the commit, and move that exact image from one environment to the next. Everything that differs between environments stays outside the image. This is usually called <strong>image promotion</strong>, or “build once, deploy many”. To roll back, you point back at an older image.</p>
 <h2>A build, a release and a run</h2>
 <p>The Twelve-Factor App splits shipping into three stages [1]. The build turns code into an executable bundle. The release combines that build with the config of one deploy. The run starts the release in its environment. Every release has a unique ID and is never changed after it is created. If you need a change, you make a new release.</p>
 <p>For a container service, the build is the image. The release is the image plus one environment’s config. In our setup, a release is one commit in a Git repo that Argo CD watches. More on that below.</p>
@@ -129,6 +129,31 @@ e:I[68872,["$2"],"UmamiTracker"]
 <p>A tag is still only a name. The Kubernetes documentation says: “Tags can be moved to point to different images, but digests are fixed” [4]. A <strong>digest</strong> is the SHA-256 hash of the image manifest. If a manifest pins <code>app@sha256:...</code>, the cluster runs the same bytes even if someone pushes a new image under the old tag. We pin tags, and they stay fixed by convention. Nothing in the workflows I read locks them.</p>
 <h2>Config stays outside the image</h2>
 <p>If one image runs everywhere, everything that differs must come from outside: endpoints, model deployment names, index names, log levels and secrets. Twelve-Factor defines config as “everything that is likely to vary between deploys” [1].</p>
+<figure class="fig">
+<svg viewBox="0 0 680 220" role="img" aria-labelledby="bo-cfg-t bo-cfg-d">
+  <title id="bo-cfg-t">Same image, different config</title>
+  <desc id="bo-cfg-d">Two environments, UAT and production. The image row is the same in both. The config row differs: the model deployment name, search index and log level. The secrets row differs too, and comes from each environment's key vault.</desc>
+  <defs><marker id="bo-cfg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="150" y="20">UAT</text>
+  <text class="t" x="420" y="20">production</text>
+  <text class="t" x="10" y="60">image</text>
+  <text class="t" x="10" y="122">config</text>
+  <text class="t" x="10" y="190">secrets</text>
+  <rect class="box" x="150" y="34" width="520" height="42" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="162" y="56">app:a1b2c3d, the same bytes in both</text>
+  <rect class="box" x="150" y="88" width="250" height="62" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="162" y="110">chat-uat</text>
+  <text class="m" x="162" y="127">index: docs-uat</text>
+  <rect class="box" x="420" y="88" width="250" height="62" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="432" y="110">chat-prod</text>
+  <text class="m" x="432" y="127">index: docs-prod</text>
+  <rect class="box" x="150" y="162" width="250" height="42" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="162" y="184">from the UAT key vault</text>
+  <rect class="box" x="420" y="162" width="250" height="42" rx="6" style="stroke:var(--fig-b)"></rect>
+  <text class="t" x="432" y="184">from the prod key vault</text>
+</svg>
+<figcaption>Only the lower rows change between environments. The names and the SHA are made up.</figcaption>
+</figure>
 <p>Ours lives in the app repo, in one plain YAML file per environment:</p>
 <pre><code class="hljs language-yaml"><span class="hljs-comment"># config/uat.yaml (values are placeholders)</span>
 <span class="hljs-attr">ENVIRONMENT:</span> <span class="hljs-string">"uat"</span>
@@ -151,7 +176,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>The annotation is needed because a Deployment doesn’t restart its pods when a ConfigMap changes. Helm’s docs show the usual fix: put a checksum of the ConfigMap in the pod template, so a config change also changes the template [6]. Ours writes a timestamp instead, and only when the config changed.</p>
 <p>Two of our choices differ from the textbook. First, Twelve-Factor says not to group config into named environments, because that “does not scale cleanly” [1]. We do group it, in three files. With three fixed environments, that has been fine so far.</p>
 <p>Second, the config file comes from the same commit as the image. So the image and its config go through review and promotion together. Google’s SRE book describes this option: teams “snapshot and release configuration files alongside their binaries”. It also warns that config read from the head of the main branch “often leads to skew” with what is running [3].</p>
-<p>The cost is that every config change needs a commit, a new SHA and a new release. The model change at the top of this post went through UAT and a version tag like any code change. I think that is right for an LLM service. One config line can change the model, and that changes behaviour as much as code does.</p>
+<p>The cost is that every config change needs a commit, a new SHA and a new release. The June model change went through UAT and a version tag like any code change. I think that is right for an LLM service. One config line can change the model, and that changes behaviour as much as code does.</p>
 <h2>What a version means for an LLM service</h2>
 <p>For a plain web service, the image SHA and the config describe most of what runs. An LLM service has more parts that change.</p>
 <p>Prompts are code. Ours are TOML files in the image, one per model, picked by the model name in config. So a config change that switches the model needs the prompt file for that model to be in the image already. The image has to ship first, or in the same release.</p>
@@ -199,20 +224,19 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <p>This is also what Argo CD expects. Its docs say “Rollback cannot be performed against an application with automated sync enabled” [7]. Git is the source of truth, so the undo happens in Git. A side effect is a free deploy log: <code>git log -- k8s/prod/deployment.yaml</code> lists every production release.</p>
 <p>A revert only undoes what is in that commit. It doesn’t undo a refreshed knowledge base, or data that the new release wrote in a new shape. If a release changes what the app stores between turns, the older image must still be able to read it, or the rollback breaks open conversations.</p>
 <h2>An LLM step in CI should fail soft</h2>
-<p>One small story. Our promotion PRs used to start with a generated summary. A workflow step sent the commit list to a hosted model and wrote a short summary into the PR body. At some point the model API began to answer with HTTP 410, <em>Gone</em>.</p>
+<p>Our promotion PRs used to start with a generated summary. A workflow step sent the commit list to a hosted model and wrote a short summary into the PR body. At some point the model API began to answer with HTTP 410, <em>Gone</em>.</p>
 <p>The step had been written to degrade. On any status other than 200, it wrote one line instead: “AI summary unavailable (HTTP 410). See raw commits below.” So the promotion PRs still opened and deploys were never blocked. However, that line sat at the top of every promotion PR from late August until 22 October. Then we removed the step and kept the plain commit list.</p>
 <p>A model call in CI is a call to a service you don’t control. Make it optional, as this one was. But a soft failure is also a quiet one. If nothing reports it, it can stay broken for weeks.</p>
-<h2>Things to watch</h2>
+<h2>Where a promotion can still go wrong</h2>
 <ul>
 <li><strong>Environment tags move.</strong> Tags like <code>:uat</code> point somewhere new on every deploy. Never deploy from them.</li>
 <li><strong>Short SHAs can clash.</strong> Our infra build named the tag with <code>git rev-parse --short=7</code>, which adds characters when 7 are ambiguous. The promotion cut the full SHA to exactly 7. In the rare case of a clash, the two would disagree.</li>
 <li><strong>Tagging a commit UAT never built.</strong> Production copies an existing image. On purpose, a merge into <code>main</code> builds nothing unless it comes from <code>development</code> or a hotfix branch. If you tag one of those, there is nothing to copy, and the promotion fails.</li>
 <li><strong>A break-glass path.</strong> We keep a manual workflow that deploys to dev with Helm directly, for when the infra repo or Argo CD is down. That deploy is not in Git. Redeploy through the normal path once it is back.</li>
 <li><strong>Moving workflow references.</strong> Our callers use the shared workflows at <code>@v1</code>, a tag that moves with each release of the shared repo. Until July they used <code>@main</code>. GitHub’s hardening guide recommends a full commit SHA, because “a tag can be moved or deleted” [8]. <code>@v1</code> trades some of that safety for getting fixes without editing every caller.</li>
-<li><strong>Config ahead of the image.</strong> A config value that needs code the image doesn’t have yet fails at runtime, not at build time. Ship the code first.</li>
 </ul>
-<h2>What I would try next</h2>
-<p>Reading how others do this showed me a few things our pipeline doesn’t do yet.</p>
+<h2>Steps our pipeline does not take yet</h2>
+<p>Other teams and guides go further than we do. We haven’t built any of these.</p>
 <ul>
 <li><strong>Promote the dev image to UAT.</strong> If <code>main</code> took the exact commit from <code>development</code> instead of a new merge commit, the SHA would stay the same. Then UAT could copy the dev image. Today the promotion PR is merged with a merge commit, so this needs a change in how we merge.</li>
 <li><strong>Pin by digest.</strong> Record the digest at build time and pin <code>app@sha256:...</code> in the manifests. The SHA tag can stay for people [4].</li>
@@ -220,7 +244,7 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li><strong>Build provenance.</strong> SLSA provenance is a record of how an artifact was built: which builder, which inputs and which dependencies [9]. With it, production could check that an image came from our pipeline before it runs.</li>
 <li><strong>An eval gate before the tag.</strong> Run the golden set against the frozen index on UAT, and put the scores next to the approval. I wrote about <a href="/posts/golden-datasets-without-the-gold-rush/">golden datasets</a> before.</li>
 </ul>
-<p>If you run an LLM service on Kubernetes, start with two rules. Tag each image with its commit and never build for production. Then make each deploy one commit that pins the image and its config together, so a rollback is one revert.</p>
+<p>Most of this comes down to two rules. Each image is tagged with its commit, and production never builds one. Each deploy is one commit that pins the image and its config together, so a rollback is one revert.</p>
 <h2>References</h2>
 <ol>
 <li><a href="https://12factor.net/">The Twelve-Factor App</a>, sections <a href="https://12factor.net/build-release-run">“Build, release, run”</a> and <a href="https://12factor.net/config">“Config”</a>. The three stages, release IDs, and config as everything that varies between deploys.</li>
@@ -232,39 +256,37 @@ git commit -am <span class="hljs-string">"deploy(prod): app:<span class="hljs-va
 <li>Argo CD, <a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/">“Automated sync policy”</a>. Self-heal and prune are off by default, and rollback is not possible with automated sync on.</li>
 <li>GitHub, <a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions">“Security hardening for GitHub Actions”</a>. Pinning actions to a full commit SHA instead of a tag.</li>
 <li>SLSA, <a href="https://slsa.dev/spec/v1.0/provenance">“Provenance”</a>, specification v1.0. What a build provenance records: builder, external parameters and resolved dependencies.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3f"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents"}],["$","$Lb","mlops",{"className":"tag-chip","href":"/posts/?lane=mlops","style":{"--lane":"var(--l3)"},"children":"ML platform"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination series-pagination","aria-label":"Building an agentic chatbot","children":[["$","small",null,{"className":"series-pagination__label","children":["Building an agentic chatbot"," · part ",10," of ",10]}],["$","$Lb",null,{"className":"prev","href":"/posts/deploying-agents-on-kubernetes/","children":[["$","small",null,{"children":["← part ",9]}],"Running an agentic chatbot on Kubernetes when a request takes a minute"]}],"$undefined"]}]
-1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/circuit-breakers-from-the-fuse-box/","children":[["$","small",null,{"children":"← older"}],"Circuit breakers, from the fuse box to a Go service"]}],"$undefined"]}]
-20:["$","$L40","/assets/posts/widgets/bo-pipeline.js",{"src":"/assets/posts/widgets/bo-pipeline.js","strategy":"afterInteractive"}]
-21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-22:["$","script","script-0",{"src":"/_next/static/chunks/2kagsvljmpygq.js","async":true}]
-23:["$","$L41",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2d:["$","meta","18",{"property":"og:type","content":"article"}]
-2e:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
-2f:["$","meta","20",{"property":"article:tag","content":"mlops"}]
-30:["$","meta","21",{"property":"article:tag","content":"agents"}]
-31:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
-32:["$","meta","23",{"name":"twitter:title","content":"Ship the image you tested: build once, promote, roll back"}]
-33:["$","meta","24",{"name":"twitter:description","content":"How we release an LLM chatbot: one image per commit, named after the git SHA, copied to production without a rebuild, with each environment's config kept outside..."}]
-34:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-35:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
-36:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
-37:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
-38:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
-39:["$","$L43","30",{}]
-3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3d"}}]
+1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents"}],["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}]]]}]]}]
+1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/circuit-breakers-from-the-fuse-box/","children":[["$","small",null,{"children":"← older"}],"Circuit breakers, from the fuse box to a Go service"]}],"$undefined"]}]
+1f:["$","$L3e","/assets/posts/widgets/bo-pipeline.js",{"src":"/assets/posts/widgets/bo-pipeline.js","strategy":"afterInteractive"}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L3f",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+29:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:type","content":"article"}]
+2d:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
+2e:["$","meta","20",{"property":"article:tag","content":"mlops"}]
+2f:["$","meta","21",{"property":"article:tag","content":"agents"}]
+30:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+31:["$","meta","23",{"name":"twitter:title","content":"Ship the image you tested: build once, promote, roll back"}]
+32:["$","meta","24",{"name":"twitter:description","content":"Our LLM chatbot ships to production the exact image UAT tested, named after its git SHA, so a rollback is one git revert in the infra repo."}]
+33:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/build-once-promote-everywhere/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+34:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+35:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+36:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+37:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
+38:["$","$L41","30",{}]
+39:["$","meta",null,{"name":"next-size-adjust","content":""}]
 10:300
-42:null
-3d:true
+40:null
+3b:true
 10:C
-3c:0
 17:"$undefined"
 15:"$undefined"
 12:"$undefined"
 f:"$undefined"
-3b:"$undefined"
-24:"$undefined"
+3a:"$undefined"
+23:"$undefined"

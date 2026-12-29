@@ -1,48 +1,48 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/2zmkqchhbq3du.js"
+2:"/_next/static/chunks/325lk-ek96g4q.js"
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/1lya7yp9dm5sg.js"
-7:"/_next/static/chunks/2m4bj6cn5ph5u.js"
+6:"/_next/static/chunks/3dxg-zig544u3.js"
+7:"/_next/static/chunks/3n9i01emirgmy.js"
 8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/3y2pr7i5qtuh9.js"
-a:"/_next/static/chunks/2kagsvljmpygq.js"
+9:"/_next/static/chunks/0f4ekj97-kqa8.js"
+a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
 b:I[22016,["$2","$6","$7","$9","$a"],""]
 c:I[8745,["$2","$6","$7"],"SiteFooter"]
 d:I[33362,["$2","$6","$7"],"SmoothDetails"]
 e:I[68872,["$2"],"UmamiTracker"]
 14:I[65773,["$2","$6","$7","$9"],"default"]
-25:"ViewportBoundary"
-26:I[97367,["$2"],"$25"]
-27:"MetadataBoundary"
-28:I[97367,["$2"],"$27"]
-29:"$Sreact.suspense"
-:HL["/_next/static/chunks/22rmiozo3zn-o.css","style"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
 :HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/3592us050eatx.css","style"]
+:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
 10:X
 18:X
 18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Writing prompts for a multi-step chatbot, from basic to advanced\",\"description\":\"Every step of an agentic chatbot runs on its own prompt. Seven levels I went through while fixing those prompts: one job per step, inputs as data, a schema that agrees with the prompt, decision lists instead of rule piles, loose scope, tests that sample, and a prompt per model.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, models\",\"url\":\"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f",["$L20"]]}],["$L21","$L22"],"$L23"]}],"p":"$@24","v":null,"s":"$10"}}]]
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Writing prompts for a multi-step chatbot, from basic to advanced\",\"description\":\"Each step of a multi-step chatbot runs on its own prompt. Seven levels of what I learned fixing ours, from one clear job per step to a prompt per model.\",\"datePublished\":\"2026-10-27\",\"keywords\":\"agents, models\",\"url\":\"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",["$L1f"]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$10"}}]]
 16:[["children",{"s":{"n":"slug","t":"d","k":"writing-prompts-for-agentic-workflows","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3y2pr7i5qtuh9.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1lya7yp9dm5sg.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2m4bj6cn5ph5u.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/22rmiozo3zn-o.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2zmkqchhbq3du.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"tag-chip","href":"/","children":"Home"}],["$","$Lb",null,{"className":"tag-chip","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"tag-chip","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3592us050eatx.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L26",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L28",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$29",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Writing prompts for a multi-step chatbot, from basic to advanced · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Every step of an agentic chatbot runs on its own prompt. Seven levels I went through while fixing those prompts: one job per step, inputs as data, a schema that a..."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Writing prompts for a multi-step chatbot, from basic to advanced"}],["$","meta","10",{"property":"og:description","content":"Every step of an agentic chatbot runs on its own prompt. Seven levels I went through while fixing those prompts: one job per step, inputs as data, a schema that a..."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$10"}},"a":"$@3c","u":"$@3d","b":"QDmRJ250pplaJXfZaMTyX"}
-3e:I[78881,["$2","$6","$7","$9","$a"],"default"]
-40:I[79520,["$2","$6","$7","$9","$a"],""]
-41:I[97367,["$2"],"OutletBoundary"]
-43:I[27201,["$2"],"IconMark"]
+13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
+11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Writing prompts for a multi-step chatbot, from basic to advanced · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Each step of a multi-step chatbot runs on its own prompt. Seven levels of what I learned fixing ours, from one clear job per step to a prompt per model."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Writing prompts for a multi-step chatbot, from basic to advanced"}],["$","meta","10",{"property":"og:description","content":"Each step of a multi-step chatbot runs on its own prompt. Seven levels of what I learned fixing ours, from one clear job per step to a prompt per model."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38"]}]}],null]}],"$L39"]}],"p":"$@3a","v":null,"s":"$10"}},"u":"$@3b","b":"2AcWf_Afm4WpUTQH5Kzlr"}
+3c:I[78881,["$2","$6","$7","$9","$a"],"default"]
+3e:I[79520,["$2","$6","$7","$9","$a"],""]
+3f:I[97367,["$2"],"OutletBoundary"]
+41:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
 1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",15," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3e",null,{"title":"Writing prompts for a multi-step chatbot, from basic to advanced","url":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}]]}],["$","p",null,{"className":"series-line","children":["$","$Lb",null,{"href":"/posts/#series-agentic-chatbot","children":["Part ",5," of ",10," · ","Building an agentic chatbot"]}]}],["$","h1",null,{"children":"Writing prompts for a multi-step chatbot, from basic to advanced"}],["$","p",null,{"className":"standfirst","children":"Every step of an agentic chatbot runs on its own prompt. Seven levels I went through while fixing those prompts: one job per step, inputs as data, a schema that agrees with the prompt, decision lists instead of rule piles, loose scope, tests that sample, and a prompt per model."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents & LLMs"}],["$","$Lb","models",{"className":"tag-chip","href":"/posts/?lane=exp","style":{"--lane":"var(--l1)"},"children":"Modelling"}]]}]]}]
-3f:T6f2d,<p>A user asks our chatbot: “Can I get a company phone?” The search finds nothing about company phones. It does find a laptop loan program. So the answer says: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.” The user writes back: “Really nothing on it? Who qualifies for it?”</p>
-<p>Before the bot searches again, one step rewrites that message into a standalone search query. It wrote a query about the laptop loan program. The user was clearly still asking about the company phone.</p>
+1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2026-10-27","children":"27 Oct 2026"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",15," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3c",null,{"title":"Writing prompts for a multi-step chatbot, from basic to advanced","url":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/"}]]}],["$","h1",null,{"children":"Writing prompts for a multi-step chatbot, from basic to advanced"}],["$","p",null,{"className":"standfirst","children":"Each step of a multi-step chatbot runs on its own prompt. Seven levels of what I learned fixing ours, from one clear job per step to a prompt per model."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents & LLMs"}],["$","$Lb","models",{"className":"ui-tag","style":{"--lane":"var(--l1)"},"href":"/posts/?lane=exp","children":"Modelling"}]]}]]}]
+3d:T79fb,<p>“Really nothing on it? Who qualifies for it?” That was a user’s reply to our chatbot. They had asked “Can I get a company phone?”, and the search found nothing about company phones. It did find a laptop loan program. So the answer said: “I couldn’t find a company phone policy. I found the laptop loan program, which lends a laptop for up to two weeks.”</p>
+<p>Before the bot searches again, one step rewrites the user’s reply into a standalone search query. It wrote a query about the laptop loan program. The user was clearly still asking about the company phone.</p>
 <p>The cause was one rule in the rewrite prompt. A few days earlier I had added a rule that “it” points to the item the last answer was about. That rule fixed a different case, where a user asked “who’s eligible for that” right after an answer about the laptop loan program. The two cases pull in opposite directions. I rewrote that rule several times before it held.</p>
-<p>Each step of a multi-step chatbot is a small program, and its prompt is most of the source code. The input format, the output schema and the model are the rest. This post goes through what I learned writing those prompts, as levels. The first levels apply to any prompt. The last ones only matter once you test seriously and run more than one model. I’ll leave out the real prompts and any numbers that aren’t mine to share. The prompt fragments below are paraphrased.</p>
+<p>Each step of a multi-step chatbot is a small program, and its prompt is most of the source code. The input format, the output schema and the model are the rest. What I learned writing those prompts falls into seven levels. The first levels apply to any prompt. The last ones only matter once you test seriously and run more than one model. The prompt fragments below are paraphrased.</p>
 <h2>The pipeline</h2>
 <p>Our chatbot answers one question in several steps. It detects the language, rewrites the last message into a standalone query, and classifies the question. Then it searches, filters each document it found, writes the answer, and checks the answer before it is sent.</p>
 <figure class="fig">
@@ -133,7 +133,7 @@ messages = [
 </svg>
 <figcaption>The prompt and the schema are two contracts for the same output. When they disagree, the strict schema wins, and nothing raises an error.</figcaption>
 </figure>
-<p>Constrained decoding cannot produce “none”, so the model had to pick a violation for every reply. The evaluator then replaced safe replies, such as a polite clarifying question, with its own rewrite. Nothing raised an exception or a parse error. The replies just got worse.</p>
+<p>Constrained decoding cannot produce “none”, so the model had to pick a violation for every reply. The evaluator then replaced safe replies, such as a polite clarifying question, with its own rewrite. The replies just got worse.</p>
 <p>The fix was one word in the schema. The more useful part is a test that keeps the two contracts in sync:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">test_prompt_verdicts_fit_the_schema</span>():
     prompt = load_prompt(<span class="hljs-string">"reception.evaluator"</span>)
@@ -176,6 +176,52 @@ Examples:
   "Really nothing on it? Who qualifies for it?" -> about item A.
   "Who qualifies for the B you mentioned?" -> about item B.
 </code></pre>
+<figure class="fig">
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="pt-list-t pt-list-d">
+  <title id="pt-list-t">The rewrite rules as an ordered list of questions</title>
+  <desc id="pt-list-d">Four questions asked in order. Is it a complete question with its own subject? Then start a new query. Is it a fragment that answers a clarifying question? Then combine the pending subject with the detail. Does it say it or that? Then resolve it from the whole message. Is it yes or no? Then apply or drop the offered option. The first match wins.</desc>
+  <defs><marker id="pt-list-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+  <text class="t" x="10" y="18">latest message</text>
+  <rect class="box" x="10" y="30" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="52">1. Complete question with</text>
+  <text class="m" x="46" y="69">its own subject?</text>
+  <rect class="box" x="370" y="30" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="52">start a new query</text>
+  <text class="m" x="382" y="69">copy nothing from before</text>
+  <path class="sa" fill="none" d="M280,55 L368,55" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="48" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,80 L60,95" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="93">no</text>
+  <rect class="box" x="10" y="97" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="119">2. Fragment that answers a</text>
+  <text class="m" x="46" y="136">clarifying question?</text>
+  <rect class="box" x="370" y="97" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="119">pending subject</text>
+  <text class="m" x="382" y="136">plus the new detail</text>
+  <path class="sa" fill="none" d="M280,122 L368,122" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="115" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,147 L60,162" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="160">no</text>
+  <rect class="box" x="10" y="164" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="194">3. Says "it" or "that"?</text>
+  <rect class="box" x="370" y="164" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="186">use the whole message</text>
+  <text class="m" x="382" y="203">a complaint means their subject</text>
+  <path class="sa" fill="none" d="M280,189 L368,189" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="182" text-anchor="middle">yes</text>
+  <path class="ln" fill="none" d="M60,214 L60,229" marker-end="url(#pt-list-a)"></path>
+  <text class="m" x="72" y="227">no</text>
+  <rect class="box" x="10" y="231" width="270" height="50" rx="6"></rect>
+  <text class="m" x="22" y="253">4. "Yes" or "no" to an</text>
+  <text class="m" x="46" y="270">offered option?</text>
+  <rect class="box" x="370" y="231" width="300" height="50" rx="6" style="stroke:var(--fig-a)"></rect>
+  <text class="t" x="382" y="253">apply the option</text>
+  <text class="m" x="382" y="270">or drop it</text>
+  <path class="sa" fill="none" d="M280,256 L368,256" marker-end="url(#pt-list-a)"></path>
+  <text class="ta" x="322" y="249" text-anchor="middle">yes</text>
+</svg>
+<figcaption>The same rules, asked in order. The first yes decides, so no rule has to mention another one.</figcaption>
+</figure>
 <p>That change removed 177 lines across the two prompt files and added 38. It was not the last fix. Three small changes followed later the same day. However, each one edited a single line of the list instead of adding another exception. The intent classifier uses the same shape, with a heading that says “apply in order; stop at the first rule that matches.”</p>
 <p>Examples need care, because the model copies them. Our clarifying-question prompt once had a placeholder phrase in it. The model returned that phrase word for word: “Could you provide the specific topic or context of the question?” The example opening line in the old answer prompt had the same effect. So I now write examples that show a decision, not a sentence to reuse. A pair works best: the same setup with two different endings, and the reason it ends that way. Anthropic’s guide asks for examples that are relevant and diverse enough that the model doesn’t pick up unintended patterns [4].</p>
 <h2>Level 5: keep scope wording general</h2>
@@ -220,22 +266,15 @@ Examples:
 <p>Two of three samples had to pass, and a failure printed every sample. I took it out again before merging, when I simplified the prompt, so today each test calls the model once.</p>
 <p>Temperature 0 is not a fix for this. The document filter used to run at the default temperature, and near-identical documents got opposite verdicts from run to run. At temperature 0, a replay of 41 documents ten times each cut the wrong keeps from 4 to 0. Still, 4 of the 41 documents got different verdicts across runs. And reasoning models don’t accept a temperature at all, so our client drops it for them. The filter now runs on a reasoning model, where the setting does nothing.</p>
 <h2>Level 7: adjust the prompt to the model</h2>
-<p>When the team moved to a newer model, the prompts got their own file. The legacy file is 951 lines and about 10,500 words. The newer model’s file is 496 lines and about 6,100 words, with less than half as many all-caps words like MUST, NEVER and ONLY. It does the same jobs.</p>
+<p>When the team moved to a newer model, the prompts got their own file. The legacy file is 951 lines and about 10,500 words. The newer model’s file is about 500 lines and about 6,100 words, with less than half as many all-caps words like MUST, NEVER and ONLY. It does the same jobs.</p>
 <p>The model guides explain why shorter can be better. OpenAI’s GPT-4.1 guide says the model follows instructions “more closely and more literally than its predecessors” [2]. The GPT-5 guide says contradictory or vague instructions “can be more damaging to GPT-5 than to other models” [3]. In its Cursor example, an instruction to “be THOROUGH” made the model call search over and over, and softer wording fixed it. Anthropic’s guide gives the same advice for its newer models: where you once wrote “CRITICAL: You MUST use this tool”, write “Use this tool when…” [4]. Defensive rules written for an older model can work against a model that follows each rule literally, including the rules that conflict.</p>
 <p>Our newer file still has some all-caps rules from the legacy one. I haven’t measured whether removing them changes anything.</p>
 <p><strong>Reasoning effort</strong> is part of the prompt too. It sets how much the model thinks before it answers. In our configuration, the answer and the query rewrite run at medium effort by default and their fallback at low. Small calls, such as classification and the document filter, run at none. The same prompt at a different effort is a different program, so test it at the effort you deploy. The GPT-5 guide says many workflows give consistent results at medium or even low effort [3].</p>
 <p>The plumbing stays light. A loader picks the prompt file from the model name, and a test checks that every file defines the same sections. One gap remains. When a call falls back to the second model, it reuses the messages built from the primary’s prompt. So during a fallback, the older model runs on the newer model’s prompt. The <a href="/posts/running-several-models-in-one-llm-app/">post on running several models</a> covers that part.</p>
-<h2>Things to watch</h2>
-<ul>
-<li><strong>A schema that disagrees with the prompt.</strong> A strict schema wins without an error. Test that every value the prompt mentions parses.</li>
-<li><strong>Placeholders that never render.</strong> Our answer prompts once received a literal <code>{language}</code>, because the code filled placeholders only at the top level of the prompt file. Look at the rendered prompt in a trace, not the template.</li>
-<li><strong>Copyable examples.</strong> The model reuses example wording. Show the decision, not the sentence.</li>
-<li><strong>One rule per bug.</strong> Each fix that adds an exception makes the next case harder. Fold it into the decision list instead.</li>
-<li><strong>Single-run tests.</strong> One pass says little. Repeat, and report the pass rate.</li>
-<li><strong>Temperature as determinism.</strong> It reduces variation on older models and does nothing on reasoning models.</li>
-</ul>
-<h2>What I would try next</h2>
-<p>Reading the guides showed me a few things we don’t do yet.</p>
+<h2>Read the rendered prompt</h2>
+<p>Our answer prompts once received a literal <code>{language}</code>, because the code filled placeholders only at the top level of the prompt file. So look at the rendered prompt in a trace, not the template.</p>
+<h2>Next: tagged sources and an adversarial test set</h2>
+<p>We don’t do any of these yet.</p>
 <ul>
 <li><strong>Wrap the sources in tags.</strong> The answer step gets its documents as JSON. The GPT-4.1 guide found that JSON “performed particularly poorly” for large sets of documents, and recommends XML or a simple tagged format [2]. Anthropic’s guide recommends wrapping each document in <code>&#x3C;document></code> tags with its metadata [4]. I haven’t tested this on our data.</li>
 <li><strong>Instructions at both ends.</strong> For long inputs, the GPT-4.1 guide suggests putting the instructions both above and below the context [2]. Our answer prompt has them only at the top.</li>
@@ -243,7 +282,7 @@ Examples:
 <li><strong>Bring back sampled assertions,</strong> with a pass threshold, for the tests that run on every pull request.</li>
 <li><strong>A prompt optimizer pass.</strong> OpenAI suggests running prompts through its optimizer to find contradictions [3]. It would be a cheap check on a prompt that grew rule by rule.</li>
 </ul>
-<p>If you write prompts for a multi-step pipeline, start with one job per step and inputs as named data. Add a strict schema, and a test that it matches the prompt. When a case fails, change the decision list rather than adding an exception. Then measure the change with repeated runs on the model and effort you deploy.</p>
+<p>For another pipeline I would keep the order above: one job per step, inputs as named data, and a strict schema with a test that it matches the prompt. When a case fails, change the decision list rather than adding an exception. Then measure the change with repeated runs on the model and effort you deploy.</p>
 <h2>References</h2>
 <ol>
 <li>Erik Schluntz and Barry Zhang, <a href="https://www.anthropic.com/engineering/building-effective-agents">“Building effective agents”</a>, Anthropic, 2024. Prompt chaining, gates between steps, and workflows compared with agents.</li>
@@ -252,39 +291,37 @@ Examples:
 <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">“Prompting best practices”</a>, Claude documentation. Examples that are relevant and diverse, XML tags to separate instructions from data, and softening aggressive language for newer models.</li>
 <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/structured-outputs">“Structured model outputs”</a>, OpenAI API documentation. Strict schemas, valid enum values, and refusals.</li>
 <li>OWASP Gen AI Security Project, <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">“LLM01:2025 Prompt Injection”</a>. Direct and indirect injection, and mitigations such as separating untrusted content and adversarial testing.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3f"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"tag-chip","href":"/posts/?lane=agents","style":{"--lane":"var(--l0)"},"children":"Agents"}],["$","$Lb","exp",{"className":"tag-chip","href":"/posts/?lane=exp","style":{"--lane":"var(--l1)"},"children":"Data science"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination series-pagination","aria-label":"Building an agentic chatbot","children":[["$","small",null,{"className":"series-pagination__label","children":["Building an agentic chatbot"," · part ",5," of ",10]}],["$","$Lb",null,{"className":"prev","href":"/posts/hybrid-search-for-rag/","children":[["$","small",null,{"children":["← part ",4]}],"Keyword search, vector search, and the filter that runs first"]}],["$","$Lb",null,{"className":"next","href":"/posts/running-several-models-in-one-llm-app/","children":[["$","small",null,{"children":["part ",6," →"]}],"Running several models in one LLM app, each with its own prompt"]}]]}]
-1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/etags-and-the-lost-update/","children":[["$","small",null,{"children":"← older"}],"ETags: how an API tells you the data changed under you"]}],["$","$Lb",null,{"className":"next","href":"/posts/state-in-agents/","children":[["$","small",null,{"children":"newer →"}],"Where an agentic chatbot keeps its state"]}]]}]
-20:["$","$L40","/assets/posts/widgets/pt-runs.js",{"src":"/assets/posts/widgets/pt-runs.js","strategy":"afterInteractive"}]
-21:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-22:["$","script","script-0",{"src":"/_next/static/chunks/2kagsvljmpygq.js","async":true}]
-23:["$","$L41",null,{"children":["$","$29",null,{"name":"Next.MetadataOutlet","children":"$@42"}]}]
-2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2d:["$","meta","18",{"property":"og:type","content":"article"}]
-2e:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
-2f:["$","meta","20",{"property":"article:tag","content":"agents"}]
-30:["$","meta","21",{"property":"article:tag","content":"models"}]
-31:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
-32:["$","meta","23",{"name":"twitter:title","content":"Writing prompts for a multi-step chatbot, from basic to advanced"}]
-33:["$","meta","24",{"name":"twitter:description","content":"Every step of an agentic chatbot runs on its own prompt. Seven levels I went through while fixing those prompts: one job per step, inputs as data, a schema that a..."}]
-34:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-35:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
-36:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
-37:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
-38:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
-39:["$","$L43","30",{}]
-3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3d"}}]
+1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","agents",{"className":"ui-tag","style":{"--lane":"var(--l0)"},"href":"/posts/?lane=agents","children":"Agents"}],["$","$Lb","exp",{"className":"ui-tag","style":{"--lane":"var(--l1)"},"href":"/posts/?lane=exp","children":"Data science"}]]]}]]}]
+1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/etags-and-the-lost-update/","children":[["$","small",null,{"children":"← older"}],"ETags: how an API tells you the data changed under you"]}],["$","$Lb",null,{"className":"next","href":"/posts/state-in-agents/","children":[["$","small",null,{"children":"newer →"}],"Where an agentic chatbot keeps its state"]}]]}]
+1f:["$","$L3e","/assets/posts/widgets/pt-runs.js",{"src":"/assets/posts/widgets/pt-runs.js","strategy":"afterInteractive"}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L3f",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+29:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2a:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2b:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2c:["$","meta","18",{"property":"og:type","content":"article"}]
+2d:["$","meta","19",{"property":"article:published_time","content":"2026-10-27"}]
+2e:["$","meta","20",{"property":"article:tag","content":"agents"}]
+2f:["$","meta","21",{"property":"article:tag","content":"models"}]
+30:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+31:["$","meta","23",{"name":"twitter:title","content":"Writing prompts for a multi-step chatbot, from basic to advanced"}]
+32:["$","meta","24",{"name":"twitter:description","content":"Each step of a multi-step chatbot runs on its own prompt. Seven levels of what I learned fixing ours, from one clear job per step to a prompt per model."}]
+33:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/writing-prompts-for-agentic-workflows/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+34:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+35:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+36:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+37:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
+38:["$","$L41","30",{}]
+39:["$","meta",null,{"name":"next-size-adjust","content":""}]
 10:300
-42:null
-3d:true
+40:null
+3b:true
 10:C
-3c:0
 17:"$undefined"
 15:"$undefined"
 12:"$undefined"
 f:"$undefined"
-3b:"$undefined"
-24:"$undefined"
+3a:"$undefined"
+23:"$undefined"
