@@ -3,57 +3,64 @@
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/3dxg-zig544u3.js"
+6:"/_next/static/chunks/1-sq-ysfxpkyd.js"
 7:"/_next/static/chunks/3n9i01emirgmy.js"
-8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:I[22016,["$2","$6","$7"],""]
-a:I[8745,["$2","$6","$7"],"SiteFooter"]
-b:I[33362,["$2","$6","$7"],"SmoothDetails"]
-c:I[68872,["$2"],"UmamiTracker"]
-17:"/_next/static/chunks/2e72x3o9a40vx.js"
-18:"/_next/static/chunks/0zc_sktq53plt.js"
-19:"/_next/static/chunks/24z9s-5xnezwa.js"
-1a:I[58854,["$2","$6","$7","$17","$18","$19"],"SunTool"]
-1b:I[97367,["$2"],"OutletBoundary"]
-1c:"$Sreact.suspense"
-1f:"ViewportBoundary"
-20:I[97367,["$2"],"$1f"]
-21:"MetadataBoundary"
-22:I[97367,["$2"],"$21"]
-:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
-:HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
+8:"/_next/static/chunks/0-z7a9w7tsrum.js"
+9:I[36852,["$2","$6","$7","$8"],"SiteHeader"]
+a:I[22016,["$2","$6","$7","$8"],""]
+b:I[8745,["$2","$6","$7","$8"],"SiteFooter"]
+c:I[33362,["$2","$6","$7","$8"],"SmoothDetails"]
+d:I[68872,["$2"],"UmamiTracker"]
+18:"/_next/static/chunks/0--5cn93_s5oi.js"
+19:"/_next/static/chunks/3kpi1jpn3szv3.js"
+1a:"/_next/static/chunks/0udcipwi5-f3j.js"
+1b:"/_next/static/chunks/0zc_sktq53plt.js"
+1c:I[58854,["$2","$6","$7","$8","$18","$19","$1a","$1b"],"SunTool"]
+20:"ViewportBoundary"
+21:I[97367,["$2"],"$20"]
+22:"MetadataBoundary"
+23:I[97367,["$2"],"$22"]
+24:"$Sreact.suspense"
+:HL["/_next/static/chunks/2in3p76xvtnmb.css","style"]
+:HL["/_next/static/chunks/1e2whpr70r57c.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
-:HL["/_next/static/chunks/2ujy7ascf03_e.css","style"]
-:HL["/_next/static/chunks/1h6tevjqga379.css","style"]
-e:X
-15:X
-15:C
-16:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L1a",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1h6tevjqga379.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2e72x3o9a40vx.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0zc_sktq53plt.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/24z9s-5xnezwa.js","async":true}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":"$@1e","v":null,"s":"$e"}}]]
-13:[["children",{"s":"outdoor-portrait-light-planner","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@14","v":"$15","s":"$e"},"c":"$Q16"}]]
-11:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ujy7ascf03_e.css","precedence":"next"}]],["$","div",null,{"className":"tools-shell","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]}]]}],"p":"$@12","v":null,"s":"$e"},"c":"$Q13"}]]
-f:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$L9",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$L9",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$L9",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$La",null,{}],["$","$Lb",null,{}]]]}],"p":"$@10","v":null,"s":"$e"},"c":"$Q11"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$L9",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$L9",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$L9",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$La",null,{}],["$","$Lb",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}]]}]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Outdoor portrait light planner · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/tools/outdoor-portrait-light-planner/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Outdoor portrait light planner"}],["$","meta","10",{"property":"og:description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/tools/outdoor-portrait-light-planner/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/assets/og/tools/outdoor-portrait-light-planner.png"}],["$","meta","15",{"property":"og:image:width","content":"1200"}],["$","meta","16",{"property":"og:image:height","content":"630"}],"$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d"]}]}],null]}],"$L2e"]}],"p":"$@2f","v":null,"s":"$e"}},"u":"$@30","b":"eEJFHxrIZ-ntU3k48-_od"}
-31:I[27201,["$2"],"IconMark"]
-1d:null
-23:["$","meta","17",{"property":"og:image:alt","content":"Outdoor portrait light planner by Fadhil Mochammad"}]
-24:["$","meta","18",{"property":"og:type","content":"website"}]
-25:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
-26:["$","meta","20",{"name":"twitter:title","content":"Outdoor portrait light planner"}]
-27:["$","meta","21",{"name":"twitter:description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}]
-28:["$","meta","22",{"name":"twitter:image","content":"https://fadhilmch.github.io/assets/og/tools/outdoor-portrait-light-planner.png"}]
-29:["$","meta","23",{"name":"twitter:image:alt","content":"Outdoor portrait light planner by Fadhil Mochammad"}]
-2a:["$","meta","24",{"name":"twitter:image:width","content":"1200"}]
-2b:["$","meta","25",{"name":"twitter:image:height","content":"630"}]
-2c:["$","link","26",{"rel":"icon","href":"/assets/favicon.svg"}]
-2d:["$","$L31","27",{}]
-2e:["$","meta",null,{"name":"next-size-adjust","content":""}]
-e:300
-30:true
-e:C
-14:"$undefined"
-12:"$undefined"
-10:"$undefined"
-d:"$undefined"
-2f:"$undefined"
-1e:"$undefined"
+:HL["/_next/static/chunks/3d1ckq6257hze.css","style"]
+:HL["/_next/static/chunks/0vpd6j7blfvmw.css","style"]
+:HL["/_next/static/chunks/0yh4pa3-dc5f_.css","style"]
+:HL["/_next/static/chunks/28coohip6_49r.css","style"]
+f:X
+16:X
+16:C
+17:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L1c",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/28coohip6_49r.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0--5cn93_s5oi.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3kpi1jpn3szv3.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0udcipwi5-f3j.js","async":true}],"$L1d"],"$L1e"]}],"p":"$@1f","v":null,"s":"$f"}}]]
+14:[["children",{"s":"outdoor-portrait-light-planner","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@15","v":"$16","s":"$f"},"c":"$Q17"}]]
+12:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0yh4pa3-dc5f_.css","precedence":"next"}]],["$","div",null,{"className":"tools-shell","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]}]]}],"p":"$@13","v":null,"s":"$f"},"c":"$Q14"}]]
+10:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vpd6j7blfvmw.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1-sq-ysfxpkyd.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0-z7a9w7tsrum.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L9",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$La",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$La",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$La",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3d1ckq6257hze.css","precedence":"next"}]]]}]}],["$","$Lb",null,{"builtYear":2026}],["$","$Lc",null,{}]]]}],"p":"$@11","v":null,"s":"$f"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2in3p76xvtnmb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1e2whpr70r57c.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"className":"LaTvNq_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L9",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$La",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$La",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$La",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lb",null,{"builtYear":2026}],["$","$Lc",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3d1ckq6257hze.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0vpd6j7blfvmw.css","precedence":"next"}]]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Outdoor portrait light planner · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/tools/outdoor-portrait-light-planner/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"Outdoor portrait light planner"}],["$","meta","10",{"property":"og:description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/tools/outdoor-portrait-light-planner/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/assets/og/tools/outdoor-portrait-light-planner.png"}],"$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31"]}]}],null]}],"$L32"]}],"p":"$@33","v":null,"s":"$f"}},"u":"$@34","b":"9oEwp-kP2-_9EiEStKIIA"}
+35:I[97367,["$2"],"OutletBoundary"]
+37:I[27201,["$2"],"IconMark"]
+1d:["$","script","script-3",{"src":"/_next/static/chunks/0zc_sktq53plt.js","async":true}]
+1e:["$","$L35",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@36"}]}]
+25:["$","meta","15",{"property":"og:image:width","content":"1200"}]
+26:["$","meta","16",{"property":"og:image:height","content":"630"}]
+27:["$","meta","17",{"property":"og:image:alt","content":"Outdoor portrait light planner by Fadhil Mochammad"}]
+28:["$","meta","18",{"property":"og:type","content":"website"}]
+29:["$","meta","19",{"name":"twitter:card","content":"summary_large_image"}]
+2a:["$","meta","20",{"name":"twitter:title","content":"Outdoor portrait light planner"}]
+2b:["$","meta","21",{"name":"twitter:description","content":"Pick a place and a date to find the low-sun hours for outdoor portraits, with a lighting setup and a shade backup."}]
+2c:["$","meta","22",{"name":"twitter:image","content":"https://fadhilmch.github.io/assets/og/tools/outdoor-portrait-light-planner.png"}]
+2d:["$","meta","23",{"name":"twitter:image:alt","content":"Outdoor portrait light planner by Fadhil Mochammad"}]
+2e:["$","meta","24",{"name":"twitter:image:width","content":"1200"}]
+2f:["$","meta","25",{"name":"twitter:image:height","content":"630"}]
+30:["$","link","26",{"rel":"icon","href":"/assets/favicon.svg"}]
+31:["$","$L37","27",{}]
+32:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+36:null
+34:true
+f:C
+15:"$undefined"
+13:"$undefined"
+11:"$undefined"
+e:"$undefined"
+33:"$undefined"
+1f:"$undefined"

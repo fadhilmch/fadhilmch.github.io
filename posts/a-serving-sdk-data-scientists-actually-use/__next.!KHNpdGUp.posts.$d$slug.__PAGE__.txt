@@ -3,42 +3,44 @@
 3:I[30824,["$2"],"Providers"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
-6:"/_next/static/chunks/3dxg-zig544u3.js"
+6:"/_next/static/chunks/1-sq-ysfxpkyd.js"
 7:"/_next/static/chunks/3n9i01emirgmy.js"
-8:I[36852,["$2","$6","$7"],"SiteHeader"]
-9:"/_next/static/chunks/0f4ekj97-kqa8.js"
-a:"/_next/static/chunks/1zn0ez8ih-lzs.js"
-b:I[22016,["$2","$6","$7","$9","$a"],""]
-c:I[8745,["$2","$6","$7"],"SiteFooter"]
-d:I[33362,["$2","$6","$7"],"SmoothDetails"]
-e:I[68872,["$2"],"UmamiTracker"]
-14:I[65773,["$2","$6","$7","$9"],"default"]
-23:"ViewportBoundary"
-24:I[97367,["$2"],"$23"]
-25:"MetadataBoundary"
-26:I[97367,["$2"],"$25"]
-27:"$Sreact.suspense"
-:HL["/_next/static/chunks/1dtgm165-pr6m.css","style"]
-:HL["/_next/static/chunks/2-u9mhiv6azud.css","style"]
+8:"/_next/static/chunks/0-z7a9w7tsrum.js"
+9:I[36852,["$2","$6","$7","$8"],"SiteHeader"]
+a:"/_next/static/chunks/0f4ekj97-kqa8.js"
+b:"/_next/static/chunks/1zn0ez8ih-lzs.js"
+c:I[22016,["$2","$6","$7","$8","$a","$b"],""]
+d:I[8745,["$2","$6","$7","$8"],"SiteFooter"]
+e:I[33362,["$2","$6","$7","$8"],"SmoothDetails"]
+f:I[68872,["$2"],"UmamiTracker"]
+15:I[65773,["$2","$6","$7","$8","$a"],"default"]
+24:"ViewportBoundary"
+25:I[97367,["$2"],"$24"]
+26:"MetadataBoundary"
+27:I[97367,["$2"],"$26"]
+28:"$Sreact.suspense"
+:HL["/_next/static/chunks/2in3p76xvtnmb.css","style"]
+:HL["/_next/static/chunks/1e2whpr70r57c.css","style"]
 :HL["/_next/static/chunks/2dnc-u4iux7gk.css","style"]
-:HL["/_next/static/chunks/1_hfjd0tc7fzt.css","style"]
+:HL["/_next/static/chunks/3d1ckq6257hze.css","style"]
+:HL["/_next/static/chunks/0vpd6j7blfvmw.css","style"]
 :HL["/_next/static/chunks/3ilnai7nczjfb.css","style"]
 :HL["/_next/static/chunks/34g-1oag_kv5y.css","style"]
-10:X
-18:X
-18:C
-19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"A serving SDK data scientists actually use\",\"description\":\"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit.\",\"datePublished\":\"2025-06-14\",\"keywords\":\"mlops, design\",\"url\":\"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1a","$L1b","$L1c","$L1d","$L1e",[]]}],["$L1f","$L20"],"$L21"]}],"p":"$@22","v":null,"s":"$10"}}]]
-16:[["children",{"s":{"n":"slug","t":"d","k":"a-serving-sdk-data-scientists-actually-use","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@17","v":"$18","s":"$10"},"c":"$Q19"}]]
-13:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L14",null,{}]]]}],"p":"$@15","v":null,"s":"$10"},"c":"$Q16"}]]
-11:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/3dxg-zig544u3.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]]]}],"p":"$@12","v":null,"s":"$10"},"c":"$Q13"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dtgm165-pr6m.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/2-u9mhiv6azud.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","suppressHydrationWarning":true,"className":"uDPIeW_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lb",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lb",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Lc",null,{}],["$","$Ld",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1_hfjd0tc7fzt.css","precedence":"next"}]]]}]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L24",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$27",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"A serving SDK data scientists actually use · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"A serving SDK data scientists actually use"}],["$","meta","10",{"property":"og:description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}],"$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37"]}]}],null]}],"$L38"]}],"p":"$@39","v":null,"s":"$10"}},"u":"$@3a","b":"eEJFHxrIZ-ntU3k48-_od"}
-3b:I[78881,["$2","$6","$7","$9","$a"],"default"]
-3d:I[97367,["$2"],"OutletBoundary"]
-3f:I[27201,["$2"],"IconMark"]
+11:X
+19:X
+19:C
+1a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"article-shell","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"A serving SDK data scientists actually use\",\"description\":\"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit.\",\"datePublished\":\"2025-06-14\",\"keywords\":\"mlops, design\",\"url\":\"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/\",\"mainEntityOfPage\":\"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/\",\"image\":\"https://fadhilmch.github.io/assets/og-default.png\",\"author\":{\"@type\":\"Person\",\"name\":\"Fadhil Mochammad\",\"url\":\"https://fadhilmch.github.io/\"}}"}}],"$L1b","$L1c","$L1d","$L1e","$L1f",[]]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$11"}}]]
+17:[["children",{"s":{"n":"slug","t":"d","k":"a-serving-sdk-data-scientists-actually-use","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@18","v":"$19","s":"$11"},"c":"$Q1a"}]]
+14:[["children",{"s":"posts","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ilnai7nczjfb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3d1ckq6257hze.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/34g-1oag_kv5y.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f4ekj97-kqa8.js","async":true}]],[["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}],["$","$L15",null,{}]]]}],"p":"$@16","v":null,"s":"$11"},"c":"$Q17"}]]
+12:[["children",{"s":"(site)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0vpd6j7blfvmw.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1-sq-ysfxpkyd.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3n9i01emirgmy.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0-z7a9w7tsrum.js","async":true}]],[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L9",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lc",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lc",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lc",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3d1ckq6257hze.css","precedence":"next"}]]]}]}],["$","$Ld",null,{"builtYear":2026}],["$","$Le",null,{}]]]}],"p":"$@13","v":null,"s":"$11"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2in3p76xvtnmb.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1e2whpr70r57c.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/chunks/2dnc-u4iux7gk.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/325lk-ek96g4q.js","async":true}]],["$","html",null,{"lang":"en","data-depth":"soft","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"className":"LaTvNq_variable u1UBNa_variable","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var p=new URLSearchParams(location.search);if(p.has(\"umami-disable\"))localStorage.setItem(\"umami.disabled\",\"1\");if(p.has(\"umami-enable\"))localStorage.removeItem(\"umami.disabled\")}catch(e){}"}}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","a",null,{"className":"skip-link absolute -top-[100px] left-2 z-[99] rounded-lg bg-fg px-3.5 py-2.5 text-bg focus:top-2","href":"#main","children":"Skip to content"}],["$","$L9",null,{}],["$","main",null,{"id":"main","children":["$","div",null,{"className":"article-shell","children":["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":"Error 404"}],["$","h1",null,{"children":"404: page not found"}],["$","p",null,{"className":"standfirst","children":"There is nothing at this address. It may have moved, or the link may be mistyped."}],["$","div",null,{"className":"tag-list","children":[["$","$Lc",null,{"className":"ui-tag","href":"/","children":"Home"}],["$","$Lc",null,{"className":"ui-tag","href":"/posts/","children":"Posts"}],["$","$Lc",null,{"className":"ui-tag","href":"/notes/","children":"Notes"}]]}]]}]}]}],["$","$Ld",null,{"builtYear":2026}],["$","$Le",null,{}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3d1ckq6257hze.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/0vpd6j7blfvmw.css","precedence":"next"}]]]}]}],["$","$Lf",null,{}]]}]}]]}],"p":"$@10","v":null,"s":"$11"},"c":"$Q12"},"h":{"r":["$","$1","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f5f4f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#121212","media":"(prefers-color-scheme: dark)"}],["$","meta","4",{"name":"color-scheme","content":"light dark"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"A serving SDK data scientists actually use · Fadhil Mochammad"}],["$","meta","1",{"name":"description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","link","2",{"rel":"author","href":"https://fadhilmch.github.io/"}],["$","meta","3",{"name":"author","content":"Fadhil Mochammad"}],["$","meta","4",{"name":"keywords","content":"Fadhil Mochammad,fadhilmch,Machine Learning Engineer,ML Engineer,MLOps Engineer,Data Scientist,Machine Learning,Stockholm"}],["$","meta","5",{"name":"creator","content":"Fadhil Mochammad"}],["$","link","6",{"rel":"canonical","href":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}],["$","link","7",{"rel":"alternate","type":"application/atom+xml","href":"https://fadhilmch.github.io/feed.xml","title":"Fadhil Mochammad"}],["$","meta","8",{"name":"google-site-verification","content":"isqDPfhl_ygE-BjKyXaufxOofzxuwccFMeswShdh6eU"}],["$","meta","9",{"property":"og:title","content":"A serving SDK data scientists actually use"}],["$","meta","10",{"property":"og:description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","meta","11",{"property":"og:url","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}],["$","meta","12",{"property":"og:site_name","content":"Fadhil Mochammad"}],["$","meta","13",{"property":"og:locale","content":"en_US"}],"$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39"]}]}],null]}],"$L3a"]}],"p":"$@3b","v":null,"s":"$11"}},"u":"$@3c","b":"9oEwp-kP2-_9EiEStKIIA"}
+3d:I[78881,["$2","$6","$7","$8","$a","$b"],"default"]
+3f:I[97367,["$2"],"OutletBoundary"]
+41:I[27201,["$2"],"IconMark"]
 :HL["/_next/static/chunks/06q8lm6y95ac4.css","style"]
-1a:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lb",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
-1b:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2025-06-14","children":"14 Jun 2025"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",7," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3b",null,{"title":"A serving SDK data scientists actually use","url":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}]]}],["$","h1",null,{"children":"A serving SDK data scientists actually use"}],["$","p",null,{"className":"standfirst","children":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","div",null,{"className":"tag-list","children":[["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}],["$","$Lb","design",{"className":"ui-tag","style":{"--lane":"var(--l5)"},"href":"/posts/","children":"Product design"}]]}]]}]
-3c:T3cd7,<p>I built a serving engine and SDK for an ML platform. It supported approximately 40 model deployments, and the teams behind them did not have to configure the underlying infrastructure. Some of what follows is general practice rather than what I built, and I’ll say which is which.</p>
+1b:["$","nav",null,{"className":"breadcrumb","aria-label":"Breadcrumb","children":["$","ol",null,{"children":[["$","li","/posts/",{"children":["$","$Lc",null,{"href":"/posts/","children":"Posts"}]}]]}]}]
+1c:["$","header",null,{"className":"article-header","children":[["$","p",null,{"className":"article-meta","children":[["$","time",null,{"dateTime":"2025-06-14","children":"14 Jun 2025"}]," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",7," min read"," ",["$","span",null,{"aria-hidden":"true","children":"·"}]," ",["$","$L3d",null,{"title":"A serving SDK data scientists actually use","url":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/"}]]}],["$","h1",null,{"children":"A serving SDK data scientists actually use"}],["$","p",null,{"className":"standfirst","children":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}],["$","div",null,{"className":"tag-list","children":[["$","$Lc","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}],["$","$Lc","design",{"className":"ui-tag","style":{"--lane":"var(--l5)"},"href":"/posts/","children":"Product design"}]]}]]}]
+3e:T3cd7,<p>I built a serving engine and SDK for an ML platform. It supported approximately 40 model deployments, and the teams behind them did not have to configure the underlying infrastructure. Some of what follows is general practice rather than what I built, and I’ll say which is which.</p>
 <p>The people calling this SDK are data scientists. If each of them has to learn cluster setup, authentication, tracing and deployment conventions before shipping a model, the platform hasn’t helped them much.</p>
 <h2>From notebook function to production service</h2>
 <p>A trained model in a notebook is a function: features in, prediction out. A model in production is a service, and most of what separates the two has little to do with machine learning. Someone has to:</p>
@@ -170,36 +172,37 @@ config = Config(cpu=<span class="hljs-string">"1"</span>, memory=<span class="hl
 <li>Kubernetes. <em>Resource Management for Pods and Containers</em>. <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</a>. CPU and memory requests and limits.</li>
 <li>KServe. <em>KServe documentation</em>. <a href="https://kserve.github.io/website/">https://kserve.github.io/website/</a>. An open-source model serving platform on Kubernetes.</li>
 <li>BentoML. <em>BentoML documentation</em>. <a href="https://docs.bentoml.com/en/latest/">https://docs.bentoml.com/en/latest/</a>. A Python framework for packaging and serving models.</li>
-</ol>1c:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3c"}}]
-1d:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lb","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}]]]}]]}]
-1e:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lb",null,{"className":"prev","href":"/posts/from-polling-to-push/","children":[["$","small",null,{"children":"← older"}],"From polling to push: getting experiment config to every service"]}],["$","$Lb",null,{"className":"next","href":"/posts/one-definition-of-conversion/","children":[["$","small",null,{"children":"newer →"}],"One definition of conversion"]}]]}]
-1f:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
-20:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
-21:["$","$L3d",null,{"children":["$","$27",null,{"name":"Next.MetadataOutlet","children":"$@3e"}]}]
-28:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
-29:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-2a:["$","meta","17",{"property":"og:image:height","content":"630"}]
-2b:["$","meta","18",{"property":"og:type","content":"article"}]
-2c:["$","meta","19",{"property":"article:published_time","content":"2025-06-14"}]
-2d:["$","meta","20",{"property":"article:tag","content":"mlops"}]
-2e:["$","meta","21",{"property":"article:tag","content":"design"}]
-2f:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
-30:["$","meta","23",{"name":"twitter:title","content":"A serving SDK data scientists actually use"}]
-31:["$","meta","24",{"name":"twitter:description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}]
-32:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
-33:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
-34:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
-35:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
-36:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
-37:["$","$L3f","30",{}]
-38:["$","meta",null,{"name":"next-size-adjust","content":""}]
-10:300
-3e:null
-3a:true
-10:C
-17:"$undefined"
-15:"$undefined"
-12:"$undefined"
-f:"$undefined"
-39:"$undefined"
-22:"$undefined"
+</ol>1d:["$","div",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$3e"}}]
+1e:["$","aside",null,{"className":"keep-exploring","aria-labelledby":"keep-exploring-h","children":[["$","h2",null,{"id":"keep-exploring-h","children":"Keep exploring"}],["$","div",null,{"className":"keep-exploring__row","children":[["$","span",null,{"children":"more in"}],[["$","$Lc","mlops",{"className":"ui-tag","style":{"--lane":"var(--l3)"},"href":"/posts/?lane=mlops","children":"ML platform"}]]]}]]}]
+1f:["$","nav",null,{"className":"post-pagination","aria-label":"Post navigation","children":[["$","$Lc",null,{"className":"prev","href":"/posts/from-polling-to-push/","children":[["$","small",null,{"children":"← older"}],"From polling to push: getting experiment config to every service"]}],["$","$Lc",null,{"className":"next","href":"/posts/one-definition-of-conversion/","children":[["$","small",null,{"children":"newer →"}],"One definition of conversion"]}]]}]
+20:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/06q8lm6y95ac4.css","precedence":"next"}]
+21:["$","script","script-0",{"src":"/_next/static/chunks/1zn0ez8ih-lzs.js","async":true}]
+22:["$","$L3f",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@40"}]}]
+29:["$","meta","14",{"property":"og:image","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+2a:["$","meta","15",{"property":"og:image:type","content":"image/png"}]
+2b:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+2c:["$","meta","17",{"property":"og:image:height","content":"630"}]
+2d:["$","meta","18",{"property":"og:type","content":"article"}]
+2e:["$","meta","19",{"property":"article:published_time","content":"2025-06-14"}]
+2f:["$","meta","20",{"property":"article:tag","content":"mlops"}]
+30:["$","meta","21",{"property":"article:tag","content":"design"}]
+31:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+32:["$","meta","23",{"name":"twitter:title","content":"A serving SDK data scientists actually use"}]
+33:["$","meta","24",{"name":"twitter:description","content":"A serving SDK is an interface for data scientists, and it gets used when it hides the platform work and keeps the model code small and explicit."}]
+34:["$","meta","25",{"name":"twitter:image","content":"https://fadhilmch.github.io/posts/a-serving-sdk-data-scientists-actually-use/opengraph-image-1tl6ux?2c4648a4fb9dacc8"}]
+35:["$","meta","26",{"name":"twitter:image:type","content":"image/png"}]
+36:["$","meta","27",{"name":"twitter:image:width","content":"1200"}]
+37:["$","meta","28",{"name":"twitter:image:height","content":"630"}]
+38:["$","link","29",{"rel":"icon","href":"/assets/favicon.svg"}]
+39:["$","$L41","30",{}]
+3a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+11:300
+40:null
+3c:true
+11:C
+18:"$undefined"
+16:"$undefined"
+13:"$undefined"
+10:"$undefined"
+3b:"$undefined"
+23:"$undefined"

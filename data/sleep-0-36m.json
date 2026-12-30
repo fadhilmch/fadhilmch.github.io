@@ -1,0 +1,73 @@
+{
+  "source": {
+    "aasm": {
+      "name": "AASM sleep duration advisory",
+      "url": "https://aasm.org/advocacy/position-statements/child-sleep-duration-health-advisory/",
+      "quote": "Infants 4 months to 12 months should sleep 12 to 16 hours per 24 hours (including naps). Children 1 to 2 years of age should sleep 11 to 14 hours per 24 hours (including naps)."
+    },
+    "nhs": {
+      "name": "NHS: helping your baby to sleep",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/",
+      "quote": "Most newborn babies ... total daily sleep varies, but can be around 18 hours. ... Most 2 year olds need about 12 to 14 hours sleep, including naps in the daytime."
+    }
+  },
+  "retrieved": "2026-12-30",
+  "bands": [
+    {
+      "min": 0,
+      "max": 3,
+      "total": [
+        14,
+        18
+      ],
+      "naps": [
+        4,
+        6
+      ],
+      "src": "NHS",
+      "label": "0–3 months"
+    },
+    {
+      "min": 4,
+      "max": 11,
+      "total": [
+        12,
+        16
+      ],
+      "naps": [
+        2,
+        3
+      ],
+      "src": "AASM",
+      "label": "4–11 months"
+    },
+    {
+      "min": 12,
+      "max": 23,
+      "total": [
+        11,
+        14
+      ],
+      "naps": [
+        1,
+        2
+      ],
+      "src": "AASM",
+      "label": "12–23 months"
+    },
+    {
+      "min": 24,
+      "max": 36,
+      "total": [
+        12,
+        14
+      ],
+      "naps": [
+        1,
+        1
+      ],
+      "src": "NHS",
+      "label": "24–36 months"
+    }
+  ]
+}

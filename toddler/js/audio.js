@@ -1,0 +1,220 @@
+// Sound for the toddler tools.
+//
+// Everything here is synthesised with the Web Audio API, so the tools ship with
+// no audio files and nothing to license. Each sound is a recipe: a short
+// description of the oscillators, noise and envelopes that make it. A recipe can
+// carry `src` instead, and then a recorded file plays in its place: that is the
+// one change needed to swap the synth for real recordings.
+
+let ctx = null;
+
+export function audio() {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+function master() {
+  const c = audio();
+  if (!c) return null;
+  const g = c.createGain();
+  g.gain.value = 0.7;
+  g.connect(c.destination);
+  return g;
+}
+
+function osc(c, type, freq, t0, dur, gain, out, glideTo) {
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (glideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, glideTo), t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + Math.min(0.03, dur * 0.3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(out);
+  o.start(t0);
+  o.stop(t0 + dur + 0.02);
+  return o;
+}
+
+function noise(c, t0, dur, gain, out, filterType, f0, f1, q) {
+  const n = Math.floor(c.sampleRate * dur);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const g = c.createGain();
+  g.gain.value = gain;
+  const f = c.createBiquadFilter();
+  f.type = filterType || "bandpass";
+  f.frequency.setValueAtTime(f0, t0);
+  if (f1) f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+  f.Q.value = q == null ? 1 : q;
+  src.connect(f).connect(g).connect(out);
+  src.start(t0);
+  return src;
+}
+
+// Each recipe: (ctx, t, out) => void
+const RECIPES = {
+  // ---- animals
+  Cat: (c, t, out) => {
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 2.4;
+    f.connect(out);
+    const o = osc(c, "sawtooth", 640, t, 0.42, 0.16, f, 470);
+    o.frequency.setValueAtTime(470, t + 0.3);
+    o.frequency.exponentialRampToValueAtTime(560, t + 0.42);
+  },
+  Dog: (c, t, out) => {
+    noise(c, t, 0.09, 0.35, out, "bandpass", 900, 400, 0.9);
+    osc(c, "square", 200, t, 0.11, 0.14, out, 110);
+    noise(c, t + 0.16, 0.08, 0.28, out, "bandpass", 820, 380, 0.9);
+    osc(c, "square", 190, t + 0.16, 0.1, 0.12, out, 105);
+  },
+  Cow: (c, t, out) => {
+    const f = c.createBiquadFilter(); f.type = "lowpass";
+    f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(420, t + 0.7);
+    f.connect(out);
+    osc(c, "sawtooth", 155, t, 0.72, 0.2, f, 118);
+  },
+  Duck: (c, t, out) => {
+    osc(c, "square", 330, t, 0.13, 0.12, out, 240);
+    const o2 = osc(c, "square", 320, t + 0.16, 0.12, 0.1, out, 235);
+    o2.frequency.setValueAtTime(330, t + 0.16);
+  },
+  Sheep: (c, t, out) => {
+    const o = c.createOscillator(); const g = c.createGain();
+    const lfo = c.createOscillator(); const lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(400, t);
+    lfo.frequency.value = 19; lg.gain.value = 26; lfo.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.14, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g).connect(out); o.start(t); o.stop(t + 0.52);
+    lfo.start(t); lfo.stop(t + 0.52);
+  },
+  Pig: (c, t, out) => {
+    noise(c, t, 0.1, 0.22, out, "bandpass", 700, 300, 1.2);
+    osc(c, "sawtooth", 210, t, 0.16, 0.13, out, 130);
+  },
+  // ---- vehicles
+  Car: (c, t, out) => {
+    const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 420;
+    f.connect(out);
+    osc(c, "sawtooth", 95, t, 0.6, 0.1, f, 78);
+    noise(c, t, 0.6, 0.06, out, "bandpass", 500, 700, 0.7);
+  },
+  Train: (c, t, out) => {
+    osc(c, "sine", 440, t, 0.65, 0.1, out);
+    osc(c, "sine", 660, t, 0.65, 0.07, out);
+    osc(c, "sine", 554, t + 0.34, 0.4, 0.06, out);
+  },
+  Plane: (c, t, out) => {
+    noise(c, t, 0.9, 0.18, out, "bandpass", 320, 1100, 0.6);
+    osc(c, "sawtooth", 120, t, 0.9, 0.06, out, 150);
+  },
+  Boat: (c, t, out) => {
+    osc(c, "sawtooth", 132, t, 0.75, 0.12, out);
+    osc(c, "sawtooth", 198, t, 0.75, 0.09, out);
+  },
+  Bike: (c, t, out) => {
+    [0, 0.16].forEach((d) => {
+      osc(c, "sine", 1900, t + d, 0.34, 0.07, out);
+      osc(c, "sine", 2600, t + d, 0.24, 0.045, out);
+    });
+  },
+  Bus: (c, t, out) => {
+    osc(c, "square", 262, t, 0.42, 0.1, out);
+    osc(c, "square", 330, t, 0.42, 0.08, out);
+  },
+  // ---- instruments
+  Drum: (c, t, out) => {
+    noise(c, t, 0.12, 0.3, out, "lowpass", 1400, 300, 0.7);
+    osc(c, "sine", 130, t, 0.22, 0.22, out, 62);
+  },
+  Xylophone: (c, t, out) => {
+    osc(c, "sine", 880, t, 0.5, 0.16, out);
+    osc(c, "sine", 2640, t, 0.18, 0.04, out);
+  },
+  Flute: (c, t, out) => {
+    osc(c, "sine", 659, t, 0.6, 0.13, out);
+    noise(c, t, 0.6, 0.02, out, "highpass", 2200, null, 0.6);
+  },
+  Bell: (c, t, out) => {
+    osc(c, "sine", 1046, t, 1.1, 0.1, out);
+    osc(c, "sine", 1568, t, 0.7, 0.05, out);
+    osc(c, "sine", 2093, t, 0.45, 0.03, out);
+  },
+  Shaker: (c, t, out) => {
+    noise(c, t, 0.13, 0.22, out, "highpass", 3200, null, 0.8);
+    noise(c, t + 0.15, 0.11, 0.16, out, "highpass", 3000, null, 0.8);
+  },
+  Piano: (c, t, out) => {
+    osc(c, "triangle", 523, t, 1.0, 0.14, out);
+    osc(c, "sine", 1046, t, 0.6, 0.05, out);
+    osc(c, "sine", 1570, t, 0.3, 0.025, out);
+  },
+};
+
+const files = new Map();
+
+// A recipe with `src` plays the recorded file instead of the synth. Registering a
+// file is the whole swap: registerFile("Cow", "/audio/cow.mp3").
+export function registerFile(id, src) {
+  files.set(id, src);
+}
+
+export function hasSound(id) {
+  return RECIPES[id] !== undefined || files.has(id);
+}
+
+export function play(id, when) {
+  const c = audio();
+  if (!c) return;
+  const out = master();
+  if (!out) return;
+  const t = (when || c.currentTime) + 0.01;
+  if (files.has(id)) {
+    const a = new Audio(files.get(id));
+    a.volume = 0.8;
+    a.play().catch(() => {});
+    return;
+  }
+  const r = RECIPES[id];
+  if (r) r(c, t, out);
+}
+
+export function cheer() {
+  const c = audio();
+  if (!c) return;
+  const out = master();
+  const t = c.currentTime + 0.01;
+  [523, 659, 784, 1046].forEach((freq, i) => osc(c, "sine", freq, t + i * 0.105, 0.24, 0.075, out));
+}
+
+export function note(freq, dur) {
+  const c = audio();
+  if (!c) return;
+  const out = master();
+  const t = c.currentTime + 0.01;
+  const d = dur || 0.7;
+  osc(c, "sine", freq, t, d, 0.16, out);
+  osc(c, "sine", freq * 2, t, d * 0.5, 0.05, out);
+  osc(c, "sine", freq * 3, t, d * 0.28, 0.02, out);
+}
+
+// Pop: the sound a bubble makes as it goes.
+export function pop(freq) {
+  const c = audio();
+  if (!c) return;
+  const out = master();
+  const t = c.currentTime + 0.005;
+  noise(c, t, 0.05, 0.12, out, "bandpass", 1200, 600, 1.1);
+  osc(c, "sine", freq * 2.6, t, 0.09, 0.05, out, freq * 2);
+}
