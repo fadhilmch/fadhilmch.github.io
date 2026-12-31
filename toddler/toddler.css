@@ -495,7 +495,7 @@ body.toddler .mb-bubble.is-popped::before {
   mask: radial-gradient(closest-side, transparent 50%, #000 57%, #000 74%, transparent 94%);
   opacity: 0;
 }
-body.toddler .mb-hud { display: flex; justify-content: flex-end; margin: 0 2px 10px; }
+body.toddler .mb-hud { display: flex; justify-content: flex-end; align-items: center; margin: 0 2px 10px; min-height: 26px; }
 body.toddler .mb-score {
   padding: 5px 10px 6px;
   border-radius: 8px;
@@ -539,10 +539,11 @@ body.toddler .gc-lead { stroke: color-mix(in srgb, var(--accent) 60%, transparen
 
 /* ------------------------------------------------------- full screen mode
    No site chrome, no reading, everything sized for a thumb. */
-.toddler-fs { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
-  background: var(--bg); color: var(--fg); overscroll-behavior: contain; }
+.toddler-fs { width: 100%; height: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--bg); color: var(--fg); overscroll-behavior: contain; touch-action: none; box-sizing: border-box; }
 .toddler-fs:not([open]) { display: none; }
-body.fs-locked { overflow: hidden; }
+html.fs-locked, body.fs-locked { overflow: hidden; height: 100%; overscroll-behavior: none; }
 .full-shell { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .full-bar { display: flex; align-items: center; gap: 14px; padding: 14px 18px 10px; }
 .full-name { font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: 0.12em;
@@ -555,7 +556,13 @@ body.fs-locked { overflow: hidden; }
 .full-exit { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
   padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
   color: var(--fg); font: inherit; font-size: 13px; font-weight: 650;
-  box-shadow: 0 2px 0 var(--sheet-2); }
+  box-shadow: 0 2px 0 var(--sheet-2); position: relative; overflow: hidden; isolation: isolate; }
+.full-exit > * { position: relative; z-index: 1; }
+/* The two-second hold fills the button, so a child sees the press landing. */
+.full-exit::before { content: ""; position: absolute; inset: 0; z-index: 0; transform: scaleX(0);
+  transform-origin: left center; background: color-mix(in srgb, var(--accent) 46%, transparent); opacity: 0; }
+.full-exit.is-holding::before { opacity: 1; animation: fs-hold-fill 2s linear forwards; }
+@keyframes fs-hold-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .full-exit svg { width: 15px; height: 15px; }
 .full-key, .full-hold { font-family: var(--font-geist-mono), monospace; font-size: 10px;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -670,7 +677,11 @@ body.toddler .mb-bubble.is-popped { opacity: 1; transform: none; border-style: n
 body.toddler .mb-bubble.is-bursting .mb-inner { animation: mb-disappear .4s ease-in forwards; }
 body.toddler .mb-bubble.is-returning .mb-inner { animation: mb-return .55s cubic-bezier(.2, 1.5, .5, 1) both, mb-float var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite; }
 body.toddler .mb-bubble.is-bursting::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(var(--lane) 0 14deg, transparent 14deg 38deg); mask: radial-gradient(closest-side, transparent 36%, #000 43%, transparent 82%); animation: bubble-rays .4s ease-out forwards; }
-body.toddler .mb-bubble.is-returned .mb-inner { scale: .92; }
+body.toddler .mb-bubble.is-returned .mb-inner {
+  scale: .92;
+  box-shadow: inset 0 3px 7px rgb(255 255 255 / .62), inset 0 -7px 11px rgb(0 0 0 / .15),
+    0 3px 0 color-mix(in srgb, var(--lane) 50%, #00000033), 0 8px 13px -9px rgb(0 0 0 / .38);
+}
 body.toddler .mb-sparkle { position: absolute; top: 8%; right: 5%; color: var(--lane); font-size: 20px; opacity: 0; }
 body.toddler .mb-bubble.is-returned .mb-sparkle { opacity: .85; }
 body.toddler .mb-bubble.is-celebrating:not(.is-bursting):not(.is-returning) .mb-inner { animation: mb-happy .55s ease-in-out 3; }
@@ -693,7 +704,7 @@ body.toddler .mb-bubble.is-celebrating:not(.is-bursting):not(.is-returning) .mb-
 .sb-tap svg { width: 100%; height: 100%; }
 .sb-tile, .mb-bubble, .full-exit { touch-action: manipulation; user-select: none; }
 .full-exit { touch-action: none; -webkit-touch-callout: none; }
-.full-exit.is-holding { background: var(--line); }
+
 body.toddler .full-board .sb-tile { min-height: 0; min-width: 0; }
 body.toddler .full-board .sb-word { font-size: clamp(14px, 3.8vw, 24px); }
 @media (hover: none) {

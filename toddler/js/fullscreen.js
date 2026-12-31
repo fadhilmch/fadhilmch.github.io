@@ -9,6 +9,7 @@ const HOLD_MS = 2000;
 
 export function setupFullScreen({ overlay, openBtn, exitBtn, onOpen, onClose }) {
   if (!overlay) return null;
+  const exitLabel = exitBtn ? exitBtn.getAttribute("aria-label") : null;
   let held = null;
   let mouseDown = false;
   let isOpen = false;
@@ -21,6 +22,7 @@ export function setupFullScreen({ overlay, openBtn, exitBtn, onOpen, onClose }) 
     if (el.requestFullscreen) await el.requestFullscreen().catch(() => {});
     if (!isOpen) return;
     overlay.showModal();
+    document.documentElement.classList.add("fs-locked");
     document.body.classList.add("fs-locked");
     if (onOpen) onOpen();
     if (exitBtn) exitBtn.focus({ preventScroll: true });
@@ -31,6 +33,7 @@ export function setupFullScreen({ overlay, openBtn, exitBtn, onOpen, onClose }) 
     isOpen = false;
     stop();
     overlay.close();
+    document.documentElement.classList.remove("fs-locked");
     document.body.classList.remove("fs-locked");
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     if (onClose) onClose();
@@ -43,6 +46,7 @@ export function setupFullScreen({ overlay, openBtn, exitBtn, onOpen, onClose }) 
     clearTimeout(held);
     held = null;
     exitBtn.classList.remove("is-holding");
+    exitBtn.setAttribute("aria-label", exitLabel);
   }
 
   // The dialog may close before the finger lifts. Suppress the synthetic click
@@ -53,6 +57,9 @@ export function setupFullScreen({ overlay, openBtn, exitBtn, onOpen, onClose }) 
     mouseDown = e.pointerType === "mouse";
     if (mouseDown || held !== null) return;
     exitBtn.classList.add("is-holding");
+    // Restart the fill from zero even when a previous press was cancelled mid-way.
+    void exitBtn.offsetWidth;
+    exitBtn.setAttribute("aria-label", "Keep holding to exit");
     held = window.setTimeout(close, HOLD_MS);
   });
   for (const event of ["pointerup", "pointercancel", "pointerleave"]) {

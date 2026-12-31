@@ -115,10 +115,6 @@ const RECIPES = {
     osc(c, "sine", 660, t, 0.65, 0.07, out);
     osc(c, "sine", 554, t + 0.34, 0.4, 0.06, out);
   },
-  Plane: (c, t, out) => {
-    noise(c, t, 0.9, 0.18, out, "bandpass", 320, 1100, 0.6);
-    osc(c, "sawtooth", 120, t, 0.9, 0.06, out, 150);
-  },
   Boat: (c, t, out) => {
     osc(c, "sawtooth", 132, t, 0.75, 0.12, out);
     osc(c, "sawtooth", 198, t, 0.75, 0.09, out);
@@ -163,11 +159,33 @@ const RECIPES = {
 };
 
 const files = new Map();
+const players = new Map();
 
 // A recipe with `src` plays the recorded file instead of the synth. Registering a
-// file is the whole swap: registerFile("Cow", "/audio/cow.mp3").
+// file is the whole swap: registerFile("Cow", "/toddler/audio/cow.mp3").
 export function registerFile(id, src) {
   files.set(id, src);
+  const player = new Audio();
+  player.preload = "auto";
+  player.src = src;
+  players.set(id, player);
+}
+
+export function registerFiles(map) {
+  for (const [id, src] of Object.entries(map)) registerFile(id, src);
+}
+
+// Warm the samples while the child is still looking at the page, so the first tap
+// is not the one that waits for a download. A file that will not load leaves its
+// synth recipe in place.
+export function preloadFiles() {
+  for (const [id, player] of players) {
+    player.addEventListener("error", () => {
+      players.delete(id);
+      files.delete(id);
+    }, { once: true });
+    player.load();
+  }
 }
 
 export function hasSound(id) {
@@ -180,10 +198,11 @@ export function play(id, when) {
   const out = master();
   if (!out) return;
   const t = (when || c.currentTime) + 0.01;
-  if (files.has(id)) {
-    const a = new Audio(files.get(id));
-    a.volume = 0.8;
-    a.play().catch(() => {});
+  const player = players.get(id);
+  if (player) {
+    try { player.currentTime = 0; } catch { /* not seekable yet, just play */ }
+    player.volume = 0.8;
+    player.play().catch(() => {});
     return;
   }
   const r = RECIPES[id];

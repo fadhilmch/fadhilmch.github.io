@@ -58,6 +58,11 @@ function layout(field) {
   const w = field.clientWidth;
   const h = field.clientHeight;
   if (!w || !h) return;
+  // A pop changes the score text, not the field. Re-laying out on every paint
+  // moved the bubbles under a finger that was already on its way down.
+  const key = w + "x" + h + ":" + count;
+  if (field.dataset.layoutKey === key) return;
+  field.dataset.layoutKey = key;
   let diameter = 0;
   let columns = 1;
   for (let n = 1; n <= count; n++) {

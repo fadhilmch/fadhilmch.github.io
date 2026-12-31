@@ -1,9 +1,13 @@
 import { ANIMALS, VEHICLES, INSTRUMENTS, CHIPS, ARCS } from "./art.js";
-import { audio, cheer, play } from "./audio.js";
+import { audio, cheer, play, preloadFiles, registerFiles } from "./audio.js";
 import { setupFullScreen } from "./fullscreen.js";
 
 // The board: three sets, six sounds each. `word` is what the tile says when it
 // plays; `lane` is the palette lane the picture is cut from.
+function pick(art, names) {
+  return Object.fromEntries(names.map((n) => [n, art[n]]));
+}
+
 const SETS = {
   Animals: {
     art: ANIMALS,
@@ -11,9 +15,9 @@ const SETS = {
     say: { Cat: "Meow!", Dog: "Woof!", Cow: "Moo!", Duck: "Quack!", Sheep: "Baa!", Pig: "Oink!" },
   },
   Vehicles: {
-    art: VEHICLES,
-    lane: { Car: "l6", Train: "l2", Plane: "l0", Boat: "l4", Bike: "l1", Bus: "l5" },
-    say: { Car: "Vroom!", Train: "Choo choo!", Plane: "Whoosh!", Boat: "Toot toot!", Bike: "Ring ring!", Bus: "Honk!" },
+    art: pick(VEHICLES, ["Motorcycle", "Train", "Fire truck", "Boat", "Bike", "Bus"]),
+    lane: { Motorcycle: "l0", Train: "l2", "Fire truck": "l1", Boat: "l4", Bike: "l1", Bus: "l5" },
+    say: { Motorcycle: "Vroom!", Train: "Choo choo!", "Fire truck": "Wee-oo!", Boat: "Toot toot!", Bike: "Ring ring!", Bus: "Honk!" },
   },
   Instruments: {
     art: INSTRUMENTS,
@@ -22,12 +26,38 @@ const SETS = {
   },
 };
 
+
+// Recorded clips, credited in /toddler/audio/LICENSES.md. A sound with no clip
+// keeps its synth recipe, so the board always has a voice.
+registerFiles({
+  Bell: "/toddler/audio/bell.mp3",
+  "Fire truck": "/toddler/audio/firetruck.mp3",
+  Motorcycle: "/toddler/audio/motorcycle.mp3",
+  Bike: "/toddler/audio/bike.mp3",
+  Boat: "/toddler/audio/boat.mp3",
+  Bus: "/toddler/audio/bus.mp3",
+  Cat: "/toddler/audio/cat.mp3",
+  Cow: "/toddler/audio/cow.mp3",
+  Dog: "/toddler/audio/dog.mp3",
+  Drum: "/toddler/audio/drum.mp3",
+  Duck: "/toddler/audio/duck.mp3",
+  Flute: "/toddler/audio/flute.mp3",
+  Piano: "/toddler/audio/piano.mp3",
+  Pig: "/toddler/audio/pig.mp3",
+  Shaker: "/toddler/audio/shaker.mp3",
+  Sheep: "/toddler/audio/sheep.mp3",
+  Train: "/toddler/audio/train.mp3",
+  Xylophone: "/toddler/audio/xylophone.mp3",
+});
+preloadFiles();
+
 const TOTAL = Object.values(SETS).reduce((n, s) => n + Object.keys(s.art).length, 0);
 
 const el = {
   board: document.getElementById("sb-board"),
   fsBoard: document.getElementById("sb-fs-board"),
   chips: document.getElementById("sb-chips"),
+  modes: document.getElementById("sb-modes"),
   cats: document.getElementById("sb-fs-cats"),
   count: document.getElementById("sb-count"),
   catName: document.getElementById("sb-catname"),
@@ -40,6 +70,7 @@ const el = {
 };
 
 let cat = "Animals";
+let mode = "find";
 let target = null;
 let found = false;
 let timers = new Map();
@@ -81,11 +112,24 @@ function paint() {
   document.querySelectorAll("[data-cat]").forEach((b) =>
     b.setAttribute("aria-pressed", b.dataset.cat === cat ? "true" : "false"));
 
-  newTarget();
+  if (mode === "free") clearTarget();
+  else newTarget();
+}
+
+// Free play: no target, no reward. Every tile just makes its sound.
+function clearTarget() {
+  found = false;
+  target = null;
+  clearTimeout(timers.get("hint"));
+  el.prompt.hidden = true;
+  el.fsScore.textContent = "Free play";
+  document.querySelectorAll(".sb-tile").forEach((t) => t.classList.remove("is-target", "is-hint", "is-found"));
 }
 
 function newTarget() {
+  if (mode !== "find") return;
   found = false;
+  el.prompt.hidden = false;
   const names = Object.keys(SETS[cat].art);
   const others = names.filter((n) => n !== target);
   target = others[Math.floor(Math.random() * others.length)] || names[0];
@@ -105,6 +149,7 @@ function newTarget() {
 }
 
 function playClue() {
+  if (!target) return;
   play(target);
   clueCount++;
   lastClue = target;
@@ -117,7 +162,7 @@ function clearLive(tile) {
 function tap(tile, demo = false) {
   const name = tile.dataset.name;
   if (!demo) clearTimeout(sequence);
-  const correct = !demo && !found && name === target;
+  const correct = mode === "find" && !demo && !found && name === target;
   if (!correct) play(name);
   document.querySelectorAll(".sb-tile.is-live").forEach(clearLive);
   tile.classList.add("is-live");
@@ -186,6 +231,28 @@ function bindBoard(root) {
 bindBoard(el.board);
 bindBoard(el.fsBoard);
 
+function setMode(next) {
+  mode = next;
+  document.body.dataset.sbMode = mode;
+  document.querySelectorAll("[data-mode]").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false"));
+  const lede = document.querySelector(".tools-page__lede");
+  if (lede) {
+    lede.textContent = mode === "free"
+      ? "Tap any picture to hear its sound."
+      : "Can you find the matching picture?";
+  }
+  paint();
+}
+
+if (el.modes) {
+  el.modes.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mode]");
+    if (!b || b.dataset.mode === mode) return;
+    setMode(b.dataset.mode);
+  });
+}
+
 el.chips.addEventListener("click", (e) => {
   const b = e.target.closest("[data-cat]");
   if (!b) return;
@@ -226,10 +293,10 @@ const fs = setupFullScreen({
   exitBtn: document.getElementById("sb-fs-exit"),
   onOpen: () => {
     clearTimeout(sequence);
-    if (audioUnlocked) playClue();
+    if (audioUnlocked && mode === "find") playClue();
   },
 });
 
 // A test hook: lets the harness drive the board without guessing at internals.
-window.__sb = { get cat() { return cat; }, get target() { return target; }, get clues() { return clueCount; }, get lastClue() { return lastClue; }, fs };
+window.__sb = { get cat() { return cat; }, get mode() { return mode; }, get target() { return target; }, get clues() { return clueCount; }, get lastClue() { return lastClue; }, fs };
 paint();
