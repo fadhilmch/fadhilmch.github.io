@@ -18,13 +18,42 @@ export function audio() {
   return ctx;
 }
 
+let bus = null;
+
 function master() {
   const c = audio();
   if (!c) return null;
+  if (bus) return bus;
+  // One shared output: a gentle gain, then a limiter, so three quick taps stack
+  // up without clipping and a child mashing bubbles never distorts.
   const g = c.createGain();
-  g.gain.value = 0.7;
-  g.connect(c.destination);
+  g.gain.value = 0.85;
+  const comp = c.createDynamicsCompressor();
+  comp.threshold.value = -16;
+  comp.knee.value = 4;
+  comp.ratio.value = 20;
+  comp.attack.value = 0.001;
+  comp.release.value = 0.15;
+  g.connect(comp).connect(c.destination);
+  bus = g;
   return g;
+}
+
+// A tap can land before the audio context is awake, which is how the first sound
+// on a phone goes missing: the node is scheduled on a context that is still
+// suspended and never plays. Everything audible goes through here, so a
+// suspended context resumes first and the sound is scheduled once it runs.
+function withAudio(make) {
+  const c = audio();
+  if (!c) return;
+  if (c.state === "running") {
+    make(c);
+    return;
+  }
+  const run = () => make(c);
+  const resumed = c.resume();
+  if (resumed && typeof resumed.then === "function") resumed.then(run).catch(() => {});
+  else run();
 }
 
 function osc(c, type, freq, t0, dur, gain, out, glideTo) {
@@ -210,30 +239,46 @@ export function play(id, when) {
 }
 
 export function cheer() {
-  const c = audio();
-  if (!c) return;
-  const out = master();
-  const t = c.currentTime + 0.01;
-  [523, 659, 784, 1046].forEach((freq, i) => osc(c, "sine", freq, t + i * 0.105, 0.24, 0.075, out));
+  withAudio((c) => {
+    const out = master();
+    const t = c.currentTime + 0.02;
+    [523, 659, 784, 1046].forEach((freq, i) => osc(c, "sine", freq, t + i * 0.105, 0.24, 0.075, out));
+  });
+}
+
+// A struck tone rather than a bare sine: the fundamental carries the pitch and
+// the octave, twelfth and seventeenth give it the wooden ring of a marimba. Fast
+// attack, long decay, so the note is still sounding after the pop has gone.
+function struck(c, freq, t0, dur, peak, out) {
+  const voice = c.createGain();
+  voice.gain.setValueAtTime(0.0001, t0);
+  voice.gain.exponentialRampToValueAtTime(peak, t0 + 0.006);
+  voice.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  voice.connect(out);
+  [[1, "triangle", 1], [2, "sine", 0.4], [3, "sine", 0.18], [5, "sine", 0.06]].forEach(([mult, type, amp]) => {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq * mult, t0);
+    g.gain.value = amp;
+    o.connect(g).connect(voice);
+    o.start(t0);
+    o.stop(t0 + dur + 0.02);
+  });
 }
 
 export function note(freq, dur) {
-  const c = audio();
-  if (!c) return;
-  const out = master();
-  const t = c.currentTime + 0.01;
-  const d = dur || 0.7;
-  osc(c, "sine", freq, t, d, 0.16, out);
-  osc(c, "sine", freq * 2, t, d * 0.5, 0.05, out);
-  osc(c, "sine", freq * 3, t, d * 0.28, 0.02, out);
+  withAudio((c) => struck(c, freq, c.currentTime + 0.02, dur || 0.9, 0.5, master()));
 }
 
-// Pop: the sound a bubble makes as it goes.
+// Pop: the sound a bubble makes as it goes. A short filtered noise burst for the
+// skin breaking, then a sine that falls from above the note into it, so the pop
+// lands on the same pitch the bubble is about to ring at.
 export function pop(freq) {
-  const c = audio();
-  if (!c) return;
-  const out = master();
-  const t = c.currentTime + 0.005;
-  noise(c, t, 0.05, 0.12, out, "bandpass", 1200, 600, 1.1);
-  osc(c, "sine", freq * 2.6, t, 0.09, 0.05, out, freq * 2);
+  withAudio((c) => {
+    const out = master();
+    const t = c.currentTime + 0.005;
+    noise(c, t, 0.07, 0.5, out, "bandpass", 2200, 700, 0.9);
+    osc(c, "sine", freq * 2.4, t, 0.12, 0.32, out, freq * 0.9);
+  });
 }

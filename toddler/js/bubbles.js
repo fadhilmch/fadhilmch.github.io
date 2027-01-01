@@ -119,7 +119,6 @@ function updateScore() {
   for (const field of fields) {
     [...field.children].forEach((btn, i) => {
       btn.classList.toggle("is-popped", popped.has(i));
-      btn.classList.toggle("is-returned", popped.has(i) && !btn.classList.contains("is-bursting"));
       btn.setAttribute("aria-pressed", String(popped.has(i)));
     });
   }
@@ -152,25 +151,38 @@ function popBubble(btn) {
     pop(freq);
     popped.add(i);
     setNow({ name, freq });
+    // A popped bubble stays gone for the rest of the round: the field empties
+    // as the child works through it, which is the progress they can see.
     for (const field of fields) {
-      const target = field.querySelector(`[data-i="${i}"]`);
-      target.classList.remove("is-returned");
-      target.classList.add("is-bursting");
-      burstTimers.push(setTimeout(() => {
-        target.classList.remove("is-bursting");
-        target.classList.add("is-returned", "is-returning");
-        returnTimers.push(setTimeout(() => target.classList.remove("is-returning"), 550));
-      }, 1000));
+      field.querySelector(`[data-i="${i}"]`).classList.add("is-bursting");
     }
   }
   flashWave();
   updateScore();
   if (popped.size === count && !restore) {
-    const ns = notes();
-    fields.forEach(field => field.querySelectorAll(".mb-bubble").forEach(btn => btn.classList.add("is-celebrating")));
-    ns.forEach((n, index) => celebrationTimers.push(setTimeout(() => note(n.freq), (index + 1) * 180)));
-    restore = setTimeout(reset, 1500);
+    restore = setTimeout(endRound, 700);
   }
+}
+
+// The end of a round: every bubble gone, so the whole set comes back together
+// with the rising arpeggio. That is the reward for clearing the field, and it
+// starts the next round without the child having to do anything.
+function endRound() {
+  restore = null;
+  const ns = notes();
+  popped.clear();
+  for (const field of fields) {
+    field.querySelectorAll(".mb-bubble").forEach(btn => {
+      btn.classList.remove("is-bursting", "is-returned", "is-celebrating");
+      btn.classList.add("is-returning");
+    });
+  }
+  updateScore();
+  el.now.textContent = "New round";
+  ns.forEach((n, index) => celebrationTimers.push(setTimeout(() => note(n.freq), index * 140)));
+  celebrationTimers.push(setTimeout(() => {
+    for (const field of fields) field.querySelectorAll(".mb-bubble").forEach(btn => btn.classList.remove("is-returning"));
+  }, 700));
 }
 
 function popAll() {

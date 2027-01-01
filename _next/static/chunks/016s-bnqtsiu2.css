@@ -1,0 +1,1 @@
+[data-reveal=waiting] img{opacity:0}@media (prefers-reduced-motion:no-preference){[data-reveal=ready] img{opacity:1;transition:opacity .16s var(--ease-out)}}@media (prefers-reduced-motion:reduce){[data-reveal] img{opacity:1;transition:none}}
